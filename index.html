@@ -1532,8 +1532,8 @@ function addCard(k){const u=S.cid++;S.deck.push({u,k});return u;}
 const CK=u=>(S.deck.find(c=>c.u===u)||{}).k;
 function drawN(n){for(let i=0;i<n;i++){if(!S.draw.length){if(!S.disc.length)break;S.draw=shuffle(S.disc);S.disc=[];}S.hand.push(S.draw.pop());}}
 /* chance that one offered card is rare: shop (4 cards a month), the card of the month, the card after a practice match / an official match.
-   Without the shop about three a year (12 months, some 10 official and 9 practice matches, the coach), by chance alone. coach: chance that the visiting famous coach teaches a rare card. Winning a tournament offers only rare cards */
-const RARE={shop:.03,month:.045,pm:.015,off:.03,coach:.36};
+   Of the month's cards and in the shop a rare one turns up about 0.7 times a year each, in about half of all years, by chance alone. coach: chance that the visiting famous coach teaches a rare card. Winning a tournament offers only rare cards */
+const RARE={shop:.015,month:.02,pm:.015,off:.03,coach:.36};
 /* weights [common, uncommon] for a given rare chance, keeping the common:uncommon ratio cu */
 const rw=(rare,cu)=>[cu*(1-rare),(1-cu)*(1-rare)];
 function rollCards(n,w){
@@ -5095,7 +5095,7 @@ function fsel(k,v){
   else if(s.k==='b'&&k==='p')a[v]=s.v;
   S.lineup=a.slice(0,6);S.lib=a[6];S.sel=null;
 }
-const CPRICE=[0,3000,6000,12000];
+const CPRICE=[0,3000,6000,40000];
 /* status-up items: bought for one player, raising one ability by UPI.lv levels. A player can take only one of them
    in his whole career (p.up keeps which) */
 const UPI={lv:5,c:12000};
