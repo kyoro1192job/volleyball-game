@@ -350,14 +350,14 @@ body.inmatch{overflow:hidden}
 .nwh{display:flex;align-items:center;gap:10px;background:#c4162a;padding:5px 12px;font-weight:800}.nwh b{font:italic 900 19px/1.2 "M PLUS 1p",sans-serif;background:#fff;color:#c4162a;padding:1px 9px;border-radius:3px}.nwh span{font-size:15px}.nwh em{margin-left:auto;font-style:normal;font-size:13px;color:#ffd23f}
 .nwb{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;padding:6px 14px 6px 0}
 .nwp{position:relative;display:grid;place-items:end center;background:#2f6db3;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);min-height:184px;animation:nwi .45s cubic-bezier(.2,1.2,.4,1) both}.nwp.me{background:#e4551c}.nwf .face{display:block;margin-right:14px}.nwp .fr{position:absolute;left:8px;top:8px;font-size:14px}
-.nwt{min-width:0;animation:nwj .45s .1s both}.box.nws h2{font-size:24px;margin:0 0 5px;color:#ffd23f;line-height:1.15}.nwn{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;}.nwn b{font-size:21px}.nwn span{font-size:14px;font-weight:700;opacity:.9}.box.nws .nwn,.box.nws .nwm{margin:0 0 5px}.nwm{font-size:13px;font-weight:700}
+.nwt{min-width:0;animation:nwj .45s .1s both}.box.nws h2{font-size:24px;margin:0 0 5px;color:#ffd23f;line-height:1.15}.nwn{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;}.nwn b{font-size:21px}.nwn span{font-size:14px;font-weight:700;opacity:.9}.box.nws .nwn{margin:0 0 6px}.nwn .nwm{font-size:13px;white-space:nowrap}
 .nws6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 6px}.nws6 span{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;background:#ffffff14;border-radius:3px;padding:2px 7px}.nws6 .on{background:#ffd23f33;box-shadow:inset 0 0 0 2.5px #ffd23f}
 .box.nws .nwc{margin:0;font-size:14px;line-height:1.45;font-weight:700}
 .nwk{display:flex;align-items:center;background:#fff;color:#1a2744;font-size:13px;font-weight:800;white-space:nowrap}.nwk>b{background:#c4162a;color:#fff;padding:3px 10px;z-index:1}.nwk>div{overflow:hidden;flex:1}.nwk span{display:inline-block;padding-left:100%;animation:nwk 22s linear infinite}
-.box.nws .row{margin:0;padding:5px 12px 8px}/* the buttons always stay in sight: on a low screen the middle part gives way */.box.nws{display:flex;flex-direction:column}.box.nws>*{flex:none}.box.nws>.nwb{flex:0 1 auto;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
+@media(orientation:landscape){.box.nws{max-height:calc(var(--vh) - 16px)}}.box.nws .row{margin:0;padding:5px 12px 8px}/* the buttons always stay in sight: on a low screen the middle part gives way */.box.nws{display:flex;flex-direction:column}.box.nws>*{flex:none}.box.nws>.nwb{flex:0 1 auto;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
 @keyframes nwi{from{transform:translateX(-100%)}}@keyframes nwj{from{opacity:0;transform:translateX(30px)}}@keyframes nwk{to{transform:translateX(-100%)}}
 @media(orientation:portrait){.nwb{grid-template-columns:minmax(0,1fr);padding:0 0 10px;gap:8px}.box.nws{max-width:calc(100vw - 32px);max-height:calc(var(--vh) - 24px)}.nwb{grid-auto-rows:max-content}.nwp{clip-path:none;min-height:0}.nwf .face{margin:6px 0 0;width:clamp(70px,var(--vh) - 440px,168px);height:clamp(70px,var(--vh) - 440px,168px)}.nwt{padding:0 14px}}
-@media(orientation:landscape) and (max-height:360px){.nwh{padding:3px 12px}.nwh b{font-size:16px}.nwb{padding:4px 14px 4px 0}.nwp{min-height:0;overflow:hidden}.nwf .face{width:140px;height:140px}.box.nws h2{font-size:20px;margin:0 0 3px}.nwn b{font-size:18px}.box.nws .nwn,.box.nws .nwm{margin:0 0 3px}.nws6{gap:3px;margin:0 0 4px}.nws6 span{padding:1px 7px}.box.nws .nwc{font-size:13px;line-height:1.35}.nwk{font-size:12px}.nwk>b{padding:1px 10px}.box.nws .row{padding:4px 12px 5px}.box.nws .row button{min-height:38px;padding-block:4px}}
+@media(orientation:landscape) and (max-height:360px){.nwh{padding:3px 12px}.nwh b{font-size:16px}.nwb{padding:4px 14px 4px 0}.nwp{min-height:0;overflow:hidden}.nwf .face{width:140px;height:140px}.box.nws h2{font-size:20px;margin:0 0 3px}.nwn b{font-size:18px}.box.nws .nwn{margin:0 0 4px}.nws6{gap:3px;margin:0 0 4px}.nws6 span{padding:1px 7px}.box.nws .nwc{font-size:13px;line-height:1.35}.nwk{font-size:12px}.nwk>b{padding:1px 10px}.box.nws .row{padding:4px 12px 5px}.box.nws .row button{min-height:38px;padding-block:4px}}
 @media(orientation:landscape) and (max-height:290px){.nwk{display:none}.nwf .face{width:110px;height:110px}.box.nws h2{font-size:17px}.nwn b{font-size:16px}.nwm,.nws6 span{font-size:11px!important}.box.nws .nwc{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.nwp,.nwt{animation:none}.nwk span{animation:none;padding-left:8px}}
 .box .row{margin-top:14px;justify-content:flex-end}
@@ -1998,7 +1998,7 @@ async function newsShow(){
       const x=L[i],p=x.p,last=i===L.length-1,best=i===L.length-2;
       const v=await ask(`<div class="nwh"><b>NEWS</b><span>${T.n}<i>直前特集</i></span><em>${last?'自校のエース':best?'最注目選手':'注目選手'} ${i+1}/${L.length}</em></div>
 <div class="nwb"><div class="nwp${x.s?'':' me'}"><span class="nwf">${x.s?(k=>portrait(p.face,k.f,168,k.t))(kitsOf(x.sn)[0]):face(p,168)}</span><span class="fr ${p.pos}">${PL(p.pos)}</span></div>
-<div class="nwt"><h2>${x.h}</h2><p class="nwn"><b>${esc(p.name)}</b><span>${esc(x.sn)}</span></p><p class="nwm">${d.id==='wc'&&x.s?'':`${p.grade}年・`}${POS[p.pos]}・${p.h}cm${p.lh?'・左利き':''}　総合力 ${RK(ovr(p))}</p>
+<div class="nwt"><h2>${x.h}</h2><p class="nwn"><b>${esc(p.name)}</b><span>${esc(x.sn)}</span><span class="nwm">${d.id==='wc'&&x.s?'':`${p.grade}年・`}${POS[p.pos]}・${p.h}cm${p.lh?'・左利き':''}　総合力 ${RK(ovr(p))}</span></p>
 <div class="nws6">${STK.map(k=>`<span class="${k===x.k?'on':''}">${STN[k]}${RK(p[k])}</span>`).join('')}</div><p class="nwc">${esc(newsText(x,best,d.id))}</p></div></div>
 <div class="nwk"><b>速報</b><div><span>${esc(tick)}</span></div></div>`,[{t:last?'大会へ':'次の選手',v:1},{t:'スキップ',v:0,cls:'ghost'}],'nws');
       if(!v)break;
@@ -5438,12 +5438,12 @@ const scrAt=()=>TS.auo?['auto',AU.res||0]:!S?['title',TS.look?['look',TS.dfg,TS.
    and then cannot be scrolled at all. What does not fit even so scrolls, up and down only */
 function fit(e){
   if(!e)return;const st=e.style,box=e.classList.contains('box'),set=(z,w,h)=>{st.zoom=z;if(box){st.width=st.maxWidth=w;st.maxHeight=h;}};set('','','');st.overflow='';if(innerHeight>600||innerWidth<innerHeight)return;
-  const W=e.offsetWidth,H=e.offsetHeight,over=()=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1;
+  const W=e.offsetWidth,H=e.offsetHeight,over=()=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1&&!e.classList.contains('nwb')/* the news slides in from the side */;
   for(let z=.96;over();z-=.04){if(z<.7){set('','','');return;}set(z.toFixed(2),W/z+'px',H/z+'px');}/* a dialog keeps its size on the screen */
   st.overflow='hidden';
 }
 const fitAll=()=>{const l=app.querySelector('.tlist');if(l){l.style.zoom='';l.classList.toggle('nar',l.offsetWidth<410);}app.querySelectorAll('.tview>.panel,.sview>.panel,.vfull:not(.dbg),.rview>.rco').forEach(fit);};
-addEventListener('resize',()=>{fitAll();document.querySelectorAll('.fpick,.pbox').forEach(fit);});
+addEventListener('resize',()=>{fitAll();document.querySelectorAll('.fpick,.pbox,.nwb').forEach(fit);});
 function render(){const back=keepScroll(app,scrAt);drawAll();fitAll();back();}
 function drawAll(){auBar();
   if(TS.auo){document.body.classList.remove('inmatch','hasnav');app.innerHTML=auView();return;}
@@ -5467,7 +5467,7 @@ function drawAll(){auBar();
 function showModal(html,btns,cls){
   mcb=btns;
   modalEl.innerHTML=`<div class="box ${cls||''}" role="dialog" aria-modal="true">${html}<div class="row">${btns.map((b,i)=>`<button class="${b.cls||(i===0&&btns.length<4?'big':'ghost')}" data-act="mb" data-i="${i}">${b.t}</button>`).join('')}</div></div>`;
-  modalEl.hidden=false;if(/fpick/.test(cls))fit(modalEl.firstChild);
+  modalEl.hidden=false;if(/fpick/.test(cls))fit(modalEl.firstChild);else if(cls==='nws')fit(modalEl.querySelector('.nwb'));
   modalEl.querySelector('button')?.focus({preventScroll:true});
 }
 /* ---------- the whole game by itself (自動プレイ): a year to watch ----------
