@@ -709,6 +709,7 @@ nav.bn button{font-size:12px;padding:2px}
 .ptile.st{border-top-color:var(--tl)}.ptile .fr,.ptile .rk{width:100%;min-width:0;padding:0;font-size:11px;line-height:16px;border-radius:4px;text-align:center}.ptile .fr{grid-area:1/1}.ptile .rk{grid-area:1/3;font-size:12px}.ptile .face{grid-area:1/2/3/3;width:34px;height:34px}
 .ptile .md.mot,.ptile .tgn{width:16px;height:16px;border-radius:3px;grid-area:2/1}.ptile .tgn{grid-area:2/3;border-radius:50%;display:grid;place-items:center;background:var(--yl);color:#1a2744;font-size:10px;font-weight:900;font-style:normal;line-height:1}
 .ptile>b{grid-column:1/-1;font-size:12.5px;white-space:nowrap;max-width:100%;overflow:hidden}.ptile>b small{font-size:10px;color:var(--mut);margin-left:3px}.tsk{grid-column:1/-1;display:flex;gap:3px}.tsk i{width:6px;height:6px;border-radius:50%;background:var(--sc)}
+.ptile .fp{grid-area:1/2/3/3;position:relative;display:block;line-height:0}.alh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.alh .pgr{margin:0;gap:4px}.alh .pgr button{width:32px;height:28px;min-height:0;line-height:1}.ptg.alg{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}.alg .fr,.alg .rk,.alg .tgn{position:relative;z-index:3}.alg .fp .rbg{bottom:-1px;width:16px;height:16px}.alh b{white-space:nowrap}.alh small{color:var(--mut);white-space:nowrap}.tdet.al .sta{grid-template-columns:minmax(0,1fr) 20px 29px}.tdet.al .stb{grid-column:1/-1}.tdet.al .dsm{grid-template-columns:repeat(3,1fr)}
 .ptile.on{background:#fff0b3;box-shadow:0 0 0 3px var(--ink)}
 .pd2 .apb{margin-top:5px}.pd2 .stg{margin-top:6px;gap:5px 8px}.pd2 .sta{grid-template-columns:minmax(0,1fr) 18px 24px;gap:2px 2px}.pd2 .sta>span{font-size:11px}.pd2 .sta .sic{display:none}.pd2 .sta .rk{font-size:12px;line-height:16px}.pd2 .sta em{font-size:14px}.pd2 .stb{height:5px}.pd2 .apb{gap:3px}.pd2 .apb .fr,.pd2 .apb .rk{font-size:11px;line-height:16px}
 @media(orientation:landscape) and (max-height:600px){.tdet{gap:5px}.box.pbox{padding:10px 16px}.pbox .row{margin-top:4px}.pbox .row .big{min-height:0;padding:5px 20px;font-size:15px}.dln:not(.dl2){grid-template-columns:auto 1fr;gap:6px;align-items:center}.tdet .ph .fw,.tdet .ph .fw .face{width:40px;height:40px}.tdet .ph .phn>b{font-size:16px}.tdet .skc{font-size:10px;line-height:1.4}}
@@ -1504,8 +1505,8 @@ const RL={
  capsule:{n:'酸素カプセル',i:'酸',c:'#2a9d8f',r:1,p:58000,d:'練習で体力が減る確率 -35%'},
  bag:{n:'リカバリーウェア',i:'休',c:'#6c63c9',r:1,p:50000,d:'体力を回復するカードの回復量 +1'},
  amulet:{n:'必勝のお守り',i:'守',c:'#e63946',r:1,p:50000,d:'部員のモチベーションが下がりにくい（下がるとき半分の確率で防ぐ）'},
- support:{n:'膝サポーター',i:'膝',c:'#5c5c5c',r:1,p:54000,d:'試合でボールに触れたときの体力の減り -20%'},
- bottle:{n:'給水ボトル',i:'水',c:'#3a7bd5',r:1,p:54000,d:'試合のセットの合間の体力回復 +15%（最大の25%）'},
+ support:{n:'膝サポーター',i:'膝',c:'#5c5c5c',r:1,p:54000,d:'試合中の体力の減り -10%'},
+ bottle:{n:'給水ボトル',i:'水',c:'#3a7bd5',r:1,p:54000,d:'試合のセットの合間の体力回復 +5%（最大の15%）'},
  shelf:{n:'古書店の会員証',i:'書',c:'#8d6e63',r:2,p:72000,d:'ショップに並ぶ秘伝書 +1冊'},
  coach:{n:'外部コーチ',i:'師',c:'#7b5cd6',r:2,p:90000,d:'試合の活躍で特殊能力を覚える確率 2倍'},
  uniform:{n:'新しいユニフォーム',i:'服',c:'#f77f00',r:2,p:85000,d:'全員の経験値 +10%'},
@@ -1885,6 +1886,14 @@ const tSch=(t,i)=>(t?t.sc||field(t.id):S.schools)[i];
 const tName=(t,i)=>i==='me'?S.school:tSch(t,i).name;
 const tLv=(t,i)=>schLv(tSch(t,i));
 const RNDN=n=>n>=16?'1回戦':n===8?'準々決勝':n===4?'準決勝':'決勝';
+/* one of S.alu as a player again, to be drawn like the others */
+const aluP=a=>({id:a.i,name:a.n,grade:3,pos:a.p,h:a.h,per:a.r,face:a.f,gen:!!a.g,lh:a.l?1:0,sk:a.k||[],apt:Object.fromEntries(APTO.map((k,i)=>[k,a.a[i]])),...Object.fromEntries(STK.map((k,i)=>[k,a.s[i]]))});
+/* 記録 → 卒業生: a page for each year (S.aly: the one shown, else the last), the best first */
+function aluHTML(){
+  const ys=[...new Set((S.alu||[]).map(a=>a.y))];if(!ys.length)return '<p class="hint">これから引退・卒業する部員が、ここに残ります。</p>';
+  const i=ys.includes(S.aly)?ys.indexOf(S.aly):ys.length-1,y=ys[i],L=S.alu.filter(a=>a.y===y).map(a=>[a,aluP(a)]).sort((a,b)=>ovr(b[1])-ovr(a[1])),b=(j,t,n)=>`<button data-act="aly" data-v="${ys[j]||''}" ${j<0||j>=ys.length?'disabled':''} aria-label="${n}">${t}</button>`;
+  return `<div class="alh"><div class="pgr">${b(i-1,'◀','前の年')}<b>${y}年目の3年生</b>${b(i+1,'▶','次の年')}</div><small>${L.length}人／全${S.alu.length}人</small></div><div class="ptg alg">${L.map(([a,p])=>{const o=ovr(p);return `<button class="ptile" data-act="alo" data-v="${a.i}" aria-label="${esc(p.name)} ${POS[p.pos]} 総合${rank(o)}"><span class="fr ${p.pos}">${PL(p.pos)}</span><span class="fp">${face(p,38)}${roleB(p.id,a.e?p.id:-1,a.c?p.id:-1)}</span><span class="rk r${rank(o)}">${rank(o)}</span>${p.gen?'<i class="tgn" title="天才">天</i>':''}<b>${esc(p.name.split(' ')[0])}</b><span class="tsk">${p.sk.map(k=>`<i style="--sc:${SKL[k].c}" title="${SKL[k].n}"></i>`).join('')}</span></button>`;}).join('')}</div>`;
+}
 const RESN=['1回戦敗退','ベスト8','ベスト4','準優勝'];
 /* how far opponents stray from their rank's usual level, wider for higher ranks (a + b x rank levels):
    team: a school's yearly form, up or down by up to that much.
@@ -2058,7 +2067,7 @@ function ensureTurn(){
   if(S.turn||S.match||S.pend)return;const d=today();if(d.t==='m')return;
   const camp=d.t==='c';
   const em=(camp?4:3)+(has('whistle')?1:0);
-  S.turn={en:em,max:em,mul:1,rep:0,ld:0,tr:0,pl:0,up:{},hp0:Object.fromEntries(S.players.map(p=>[p.id,p.hp])),mo0:Object.fromEntries(S.players.map(p=>[p.id,motOf(p)])),camp};
+  S.turn={en:em,max:em,mul:1,rep:0,ld:0,tr:0,camp};
   drawN(handSize());
   if(scSeason()&&!camp&&rnd()<SCT.handP){const u=addCard('sct');S.hand.push(u);}
   if(S.pmAdd){const u=S.pmAdd;S.pmAdd=null;['draw','disc'].forEach(n=>S[n]=S[n].filter(x=>x!==u));if(!S.hand.includes(u))S.hand.push(u);}
@@ -2105,11 +2114,16 @@ async function playCard(i){
   if(c.ex&&!c.keep){S.deck=S.deck.filter(x=>x.u!==u);}else S.disc.push(u);
   const reps=c.t==='tr'&&T.rep?2:1;if(c.t==='tr')T.rep=0;
   const nxNow=c.t==='tr'&&T.nx?T.nx:1;if(c.t==='tr')T.nx=0;
+  /* what this card changed is told at once. T.up, T.apu: the levels and aptitudes it brought; T.lv: all the levels of the turn */
+  const by=f=>Object.fromEntries(S.players.map(p=>[p.id,f(p)])),hp0=by(p=>p.hp),mo0=by(motOf);T.up={};T.apu=[];
   for(let r=0;r<reps;r++)cardEffect(c,pid,T,nxNow);
+  const ms=chgMsgs({up:T.up,apu:T.apu,hp0,mo0});T.lv=(T.lv||0)+upSum(T.up);
   if(c.rep)T.rep=1;
   if(c.nx)T.nx=c.nx;
   fxCard();save();render();
+  if(ms.length){busy=true;try{await showMsgs(ms);}finally{busy=false;}}
 }
+const upSum=up=>Object.values(up||{}).reduce((s,u)=>s+Object.values(u).reduce((a,b)=>a+b,0),0);
 function cardEffect(c,pid,T,nx){
   const tg=c.wa?[P(S.ace),P(pid)].filter(Boolean):pid!=null?[P(pid)]:c.kohai?S.players.filter(p=>p.grade<3):[...S.players];
   const m=T.mul*(T.camp?2+(has('tent')?.5:0):1)*(nx||1);
@@ -2148,7 +2162,6 @@ function cardEffect(c,pid,T,nx){
     });
   }
   if(c.t==='tr')T.tr++;
-  T.pl=1;
 }
 function fxCard(){if(S.mute)return;try{ac();sfx('set',.6);}catch(e){}}
 
@@ -2197,7 +2210,7 @@ function watchUps(){
   const by=f=>Object.fromEntries(S.players.map(p=>[p.id,f(p)])),hp0=by(p=>p.hp),mo0=by(motOf),st0=by(p=>STK.map(k=>p[k]));
   return async()=>{
     const up=by(p=>Object.fromEntries(STK.map((k,i)=>[k,p[k]-(st0[p.id]?st0[p.id][i]:p[k])])));
-    if(Object.values(up).some(u=>STK.some(k=>u[k]>0)))await showMsgs(turnMsgs({up,hp0,mo0},1));};
+    if(Object.values(up).some(u=>STK.some(k=>u[k]>0)))await showMsgs(chgMsgs({up,hp0,mo0}));};
 }
 async function goOut(){
   const ops=locOptions();
@@ -2227,19 +2240,17 @@ async function goOut(){
 }
 /* the family name, or the whole name if somebody else in the club has the same one */
 const shortNm=p=>{const s=p.name.split(' ')[0];return [...S.players,...S.mgrs].some(q=>q!==p&&q.name.split(' ')[0]===s)?p.name:s;};
-/* what the turn brought, as lines [text, 1 bad (red) / 2 good (light blue)]: those of each player who got better or whose motivation changed, then the stamina of the club.
-   ev: after an event, where only what changed is told */
-function turnMsgs(T,ev){
+/* what a card or an event changed, as lines [text, 1 bad (red) / 2 good (light blue)]: those of each player who got better or whose motivation changed, then the stamina of the club */
+function chgMsgs(T){
   const l7=L7(),nm=shortNm,out=[],hp0=T.hp0||{},ap=(T.apu||[]).filter(Array.isArray);
   [...S.players].sort((a,b)=>(l7.includes(b.id)-l7.includes(a.id))||b.grade-a.grade).forEach(p=>{
     const u=(T.up||{})[p.id]||{},L=[...STK.filter(k=>u[k]).map(k=>[`${nm(p)}の${STN[k]}が${u[k]}上がった。`]),...ap.filter(a=>a[0]===p.id).map(a=>[nm(p)+a[1]])],mo=motOf(p)-((T.mo0||{})[p.id]??motOf(p));
     if(mo)L.push([`${nm(p)}のモチベーションが${mo>0?'上':'下'}がった。`,mo<0?1:2]);
     out.push(...L);});
-  if(!out.length&&!ev)out.push([T.tr?'能力は上がらなかったが、経験値が貯まった。':T.pl?'今日は練習をせず、体のケアに充てた。':'今日は何もせずに終えた。']);
   const by=f=>S.players.filter(p=>p.id in hp0&&f(p.hp-hp0[p.id])),dn=by(d=>d<0),hu=by(d=>d>0),who=L=>L.length>1?'複数人':nm(L[0]);
   if(hu.length)out.push([`${who(hu)}の体力が回復した。`,2]);
   if(dn.length)out.push([`${who(dn)}の体力が下がった。`,1]);
-  if(!ev&&S.players.some(p=>p.hp<2))out.push(['体力が残り少ない部員がいるようだ、、、',1]);
+  if(dn.some(p=>p.hp<2))out.push(['体力が残り少ない部員がいるようだ、、、',1]);
   return out;
 }
 /* shows them at the bottom of the screen: a tap adds the next line below the others (the oldest move out at the top), holding runs through them. Holding stops at the last line, so that one tap closes it.
@@ -2275,10 +2286,8 @@ async function endTurn(){
     await wait(320+left*40);
   }
   S.disc.push(...S.hand);S.hand=[];
-  const ms=turnMsgs(T);
-  if(T.tr)addLog(`${dStr(S.hw)}：練習（レベル合計+${Object.values(T.up||{}).reduce((s,u)=>s+Object.values(u).reduce((a,b)=>a+b,0),0)}）`);
+  if(T.tr)addLog(`${dStr(S.hw)}：練習（レベル合計+${T.lv||0}）`);
   S.turn=null;S.pend='adv';save();render();
-  await showMsgs(ms);
   await goOut();
   if(rnd()<RNDEV)await runEvent();
   const n2=[];advanceHalf(n2);S.pend=null;
@@ -2388,24 +2397,26 @@ const skillChip=k=>`<span class="skc" style="--sc:${SKL[k].c}" title="${SKL[k].d
 /* match stamina (試合の体力): a player starts each match with his スタミナ (at least MSTA.min) and loses 1 every MSTA.per
    ball touches (a set counts MSTA.toss of a touch) and MSTA.rally of a touch for every rally played on court. Below MSTA.low of the maximum his match abilities drop (MSTA.pen: a little, at MSTA.tired or less, at 0),
    counted on at least MSTA.ref so that tiredness hurts a weak team as much as a strong one.
-   Between sets everyone gets MSTA.rest of the maximum back (回復力 x SKB.rec, 給水ボトル +15%). The practice stamina (p.hp) has nothing to do with it. */
-const MSTA={min:5,per:3.5,rally:.4,toss:.5,rest:.1,low:.3,tired:.1,pen:[.06,.1,.3],ref:60};
+   our: our own players tire that much slower than the opponent's. The numbers are such that a team that never changes its players wins less
+   often than one that uses its bench: a tired starter is weaker than a somewhat worse player who is fresh, and he recovers on the bench.
+   Between sets everyone gets MSTA.rest of the maximum back (回復力 x SKB.rec, 給水ボトル +5%). The practice stamina (p.hp) has nothing to do with it. */
+const MSTA={min:5,per:1.2,our:.7,rally:.4,bench:1,toss:.5,rest:.1,low:.5,warn:.35,tired:.1,pen:[.15,.2,.35],ref:60};
 const fatP=a=>{if(!a.hm)return 0;const r=a.hp/a.hm;return a.hp<=0?MSTA.pen[2]:r<=MSTA.tired?MSTA.pen[1]:r<MSTA.low?MSTA.pen[0]*(MSTA.low-r)/(MSTA.low-MSTA.tired):0;};
-const fatW=a=>!a.hm?0:a.hp<=0?2:a.hp/a.hm<=MSTA.tired?1:0;
+const fatW=a=>!a.hm?0:a.hp<=0?2:a.hp/a.hm<=MSTA.warn?1:0;
 const hpPct=a=>a.hm?Math.round(a.hp/a.hm*100):100;
 /* colour of a match stamina bar: green from 50%, yellow below, orange at 25% or less, red at 10% or less */
 const hpCol=pc=>pc<=10?'#e23b3b':pc<=25?'#f08c00':pc<50?'#e9c400':'#3fbf5f';
 /* one ball touch (wt: its weight): スタミナ自慢, キャプテンシー on court and the relic 膝サポーター make it cost less */
 function tch(m,a,wt=1){
   if(!a||!a.hm)return;const T=m.sides[a.t];
-  a.tc+=wt*(hs(a,'tgh')?SKB.tgh:1)*(crew(m,T).some(x=>hs(x,'cap'))?SKB.cap:1)*(a.t===0&&has('support')?.8:1);
+  a.tc+=wt*(hs(a,'tgh')?SKB.tgh:1)*(crew(m,T).some(x=>hs(x,'cap'))?SKB.cap:1)*(a.t===0?MSTA.our*(has('support')?.9:1):1);
   while(a.tc>=MSTA.per){a.tc-=MSTA.per;a.hp=Math.max(0,a.hp-1);}
-  const w=fatW(a);if(w>a.tw){a.tw=w;if(a.t===0)sys(m,w>1?`${a.sn}の体力が尽きた…能力が大きく下がっている。交代を考えよう`:`${a.sn}に疲れが見える（体力 残りわずか）`);}
+  const w=fatW(a);if(w>a.tw){a.tw=w;if(a.t===0)sys(m,w>1?`${a.sn}の体力が尽きた…能力が大きく下がっている。交代を考えよう`:`${a.sn}に疲れが見える（体力${hpPct(a)}%）。控えと交代して休ませよう`);}
 }
-/* a bench player gets back what a court player spends in a rally (MSTA.rally of a touch) for every rally */
+/* a bench player gets back MSTA.bench of a touch for every rally */
 function benchRest(a){
   if(!a||!a.hm)return;if(a.hp>=a.hm){a.tc=Math.max(0,a.tc);return;}
-  a.tc-=MSTA.rally;while(a.tc<=-MSTA.per&&a.hp<a.hm){a.tc+=MSTA.per;a.hp++;}
+  a.tc-=MSTA.bench;while(a.tc<=-MSTA.per&&a.hp<a.hm){a.tc+=MSTA.per;a.hp++;}
   if(a.hp>=a.hm)a.tc=0;a.tw=Math.min(a.tw,fatW(a));
 }
 /* エース (T.ace): gets ACE.tos times the sets (ACE.ace under エース頼み), +ACE.spk spike, and is the one エース警戒 marks.
@@ -3106,7 +3117,7 @@ function checkSet(m){
 /* opponent substitutions. Its bench has one player per position.
    During a set a player at OSUB.out of his match stamina or less goes off for the freshest bench player of his position
    who has OSUB.in or more (uses one of the 6 subs). At a set break a starter who has OSUB.back or more comes back. */
-const OSUB={out:.15,in:.5,back:.6,fit:.75};
+const OSUB={out:.1,own:.4,in:.6,back:.6,fit:.75};
 const hpR=a=>a.hm?a.hp/a.hm:1;
 function oppSubs(m,brk){
   const B=m.sides[1];if(!B.bench||!B.bench.length)return;
@@ -3124,7 +3135,7 @@ function oppSubs(m,brk){
   });
 }
 /* own team while a match is skipped (セット終了まで / 結果まで, and the simulation): the same rule as the opponent.
-   A tired player (OSUB.out) makes way for the fittest bench player who plays the slot nearly as well (OSUB.fit of
+   A tired player (OSUB.own) makes way for the fittest bench player who plays the slot nearly as well (OSUB.fit of
    the tired one's strength there), and at a set break the starter comes back once rested (OSUB.back) */
 function ownSubs(m,brk){
   const A=m.sides[0];if(!A.bench||!A.bench.length)return;
@@ -3132,7 +3143,7 @@ function ownSubs(m,brk){
     const op=i===6?A.lib:A.rot[i];if(!op||(!brk&&A.subs<=0))continue;
     const role=i===6?'L':op.pos;let np=null;
     if(brk&&op.sub0)np=A.bench.find(b=>b.id===op.sub0&&hpR(b)>=OSUB.back);
-    else if(!brk&&hpR(op)<=OSUB.out){const need=effAs(P(op.id),role)*OSUB.fit;
+    else if(!brk&&hpR(op)<=OSUB.own){const need=effAs(P(op.id),role)*OSUB.fit;
       np=A.bench.filter(b=>hpR(b)>=OSUB.in&&P(b.id)&&effAs(P(b.id),role)>=need).sort((x,y)=>effAs(P(y.id),role)-effAs(P(x.id),role))[0];}
     if(!np)continue;
     const s0=np.id===op.sub0?0:op.sub0||op.id;
@@ -3141,7 +3152,7 @@ function ownSubs(m,brk){
 }
 /* set break recovery, given as soon as a set ends so the lineup view at the break already shows it */
 function setRest(m){
-  m.sides.forEach((T,t)=>allA(T).concat(T.bench).forEach(a=>{if(!a.hm)return;a.hp=Math.min(a.hm,a.hp+Math.ceil(a.hm*(MSTA.rest*(hs(a,'rec')?SKB.rec:1)+(t===0&&has('bottle')?.15:0))));a.tw=fatW(a);}));
+  m.sides.forEach((T,t)=>allA(T).concat(T.bench).forEach(a=>{if(!a.hm)return;a.hp=Math.min(a.hm,a.hp+Math.ceil(a.hm*(MSTA.rest*(hs(a,'rec')?SKB.rec:1)+(t===0&&has('bottle')?.05:0))));a.tw=fatW(a);}));
 }
 function resumeSet(m){
   const [A,B]=m.sides;A.q=[];m.set++;m.rrc=0;A.score=B.score=0;A.streak=B.streak=0;A.to=B.to=2;A.tmq=0;A.subs=B.subs=6;
@@ -4790,11 +4801,12 @@ const VHELP={
 const helpBtn=k=>`<button class="qbtn" data-act="help" data-k="${k}" aria-label="説明">？</button>`;
 /* one player's details: used by the team screen (with controls) and by the pop-up player card (read only) */
 const foName=p=>p.fo?STN[p.fo]:p.fap?`${PL(p.fap)}適性`:'おまかせ';
-function playerDetail(p,ctl){
-  const o=ovr(p),sl=slotOf(p);
-  return `<div class="tdet"><div class="ph"><span class="fw">${face(p,52)}</span><div class="phn"><b>${esc(p.name)}</b><small><span class="fr ${sl.k}">${sl.s}</span>${p.grade}年・${p.h}cm${p.lh?'<span class="lhd">左利き</span>':''}${p.gen?'<span class="gen" title="天才：全能力の経験値+50%">天才</span>':''}</small></div><span class="ova r${rank(o)}"><small>総合</small><b>${rank(o)}</b><em>${o}</em></span></div>
-   <div class="dsm"><span><small>モチベ</small><b class="mot m${motOf(p)}">${MOTN[motOf(p)]}</b></span><span><small>体力 ${p.hp}/${HPMAX}</small>${hpBar(p)}</span><span><small>練習指示</small><b>${foName(p)}</b></span><span><small>性格 ${PERS[p.per].n}</small><b>${STN[PERS[p.per].k]}+20%</b></span></div>
-   ${statGrid(p,1)}
+/* al: he has left the club (S.alu), as he was then */
+function playerDetail(p,ctl,al){
+  const o=ovr(p),sl=al?{k:p.pos,s:PL(p.pos)}:slotOf(p);
+  return `<div class="tdet${al?' al':''}"><div class="ph"><span class="fw">${face(p,52)}</span><div class="phn"><b>${esc(p.name)}</b><small><span class="fr ${sl.k}">${sl.s}</span>${al?'':`${p.grade}年・`}${p.h}cm${p.lh?'<span class="lhd">左利き</span>':''}${p.gen?'<span class="gen" title="天才：全能力の経験値+50%">天才</span>':''}</small></div><span class="ova r${rank(o)}"><small>総合</small><b>${rank(o)}</b><em>${o}</em></span></div>
+   ${al?`<div class="dsm"><span><small>3年生の年</small><b>${al.y}年目</b></span><span><small>役割</small><b>${[al.c&&'キャプテン',al.e&&'エース'].filter(Boolean).join('・')||'なし'}</b></span><span><small>性格</small><b>${PERS[p.per].n}</b></span></div>`:`<div class="dsm"><span><small>モチベ</small><b class="mot m${motOf(p)}">${MOTN[motOf(p)]}</b></span><span><small>体力 ${p.hp}/${HPMAX}</small>${hpBar(p)}</span><span><small>練習指示</small><b>${foName(p)}</b></span><span><small>性格 ${PERS[p.per].n}</small><b>${STN[PERS[p.per].k]}+20%</b></span></div>`}
+   ${statGrid(p,al?0:1)}
    <div class="dln"><small>適性</small>${aptBar(p,p.pos)}</div>
    <div class="dln dl2"><small>特殊能力 ${(p.sk||[]).length}/${SKMAX}</small><div class="dsk">${(p.sk||[]).map(skillChip).join('')||'<i>特殊能力なし</i>'}</div>${ctl?`<button class="ghost lkb" data-act="lko" data-id="${p.id}">見た目を変える</button>`:''}</div></div>`;
 }
@@ -5005,7 +5017,7 @@ function drawLook(dt){
   V.cam.position.set(0,1.28,(w<h?4.8:4.35)+V.u*.62);V.cam.lookAt(0,.93+V.u*.115,0);G.uL.value=1;G.upx.value=2*Math.tan(V.cam.fov*Math.PI/360)/h*.5;G.r.render(V.sc,V.cam);
 }
 /* pop-up player card, drawn above any open modal */
-function showPlayer(id){const p=P(id);if(!p)return;pdlgEl.innerHTML=`<div class="box pbox" role="dialog" aria-modal="true" aria-label="${esc(p.name)}の詳細">${playerDetail(p,0)}<div class="row"><button class="big" data-act="pdx">閉じる</button></div></div>`;pdlgEl.hidden=false;fit(pdlgEl.firstChild);pdlgEl.querySelector('button').focus({preventScroll:true});}
+function showPlayer(id,al){const p=al?aluP(al):P(id);if(!p)return;pdlgEl.innerHTML=`<div class="box pbox" role="dialog" aria-modal="true" aria-label="${esc(p.name)}の詳細">${playerDetail(p,0,al)}<div class="row"><button class="big" data-act="pdx">閉じる</button></div></div>`;pdlgEl.hidden=false;fit(pdlgEl.firstChild);pdlgEl.querySelector('button').focus({preventScroll:true});}
 const closePlayer=()=>{pdlgEl.hidden=true;pdlgEl.innerHTML='';if(LK){LK=null;if(G)G.w=0;}};
 function teamView(){
   const ps=[...S.players].sort((a,b)=>b.grade-a.grade||POSO.indexOf(a.pos)-POSO.indexOf(b.pos));
@@ -5143,7 +5155,7 @@ const HELP=`<details><summary>遊び方</summary><ul>
 <li>あなたは高校バレー部の監督。1年は4月から3月までの96ターン（各週の前半・後半）です。</li>
 <li>練習の日は、デッキから引いた手札（学校ランクが上がるほど多い）をエネルギー3の範囲で使い、部員に経験値を与えて育てます。最初のデッキは基礎練習（各2枚）と練習休み3枚だけ。試合の勝利（3枚から1枚）、大会優勝（レア）、イベント、ショップで新しいカードを集めましょう。</li>
 <li>能力はパワー・スピード・テクニック・ブロック・スタミナ・スピリットの6つ。性格に合った能力は経験値+20%、天才は+50%（1.5倍）。毎月のはじめに、部員ごとの練習指示で能力かポジションを1つ選びます。能力なら伸びやすくなり、ポジションならその適性が上がっていきます。モチベーションが高いほど伸び（低い -10%〜最高 +20%）、体力が2未満だと経験値が半分になります。疲労●のある練習カードを使うたびに、対象の部員ごとに体力が減るかどうかの抽選があります（基本の確率は疲労●1つで15%、2つで35%、3つで60%。合宿中は上がる）。体力は「練習休み」などの回復カードを使うか、イベントで回復します。この練習の体力は試合には影響しません。</li>
-<li>試合では、別に「試合の体力」があります。試合開始時の体力はスタミナの値と同じで（スタミナ50なら50）、ボールに触れるたび（トスは半分）と、コートに立ってラリーを1本終えるたびに少しずつ減ります。最大の30%を切ると能力が少し、10%以下で10%、0になると30%下がります。セットをまたぐと、最大の10%ぶん回復します。スタミナが低いと試合の後半に疲れやすくなります。ベンチの選手は、コートの選手がラリーで減るのと同じペースで回復していきます。疲れた選手は交代させましょう（試合中の「編成」に体力が出ます）。</li>
+<li>試合では、別に「試合の体力」があります。試合開始時の体力はスタミナの値と同じで（スタミナ50なら50）、ボールに触れるたび（トスは半分）と、コートに立ってラリーを1本終えるたびに少しずつ減ります。最大の50%を切ると少しずつ能力が下がりはじめ、10%で15%、0になると35%下がります。35%まで減ると「疲れが見える」と知らせが出ます。セットをまたぐと、最大の10%ぶん回復します。スタミナが低い選手ほど早く疲れ、5セットの試合では先発だけで戦い抜くのは難しくなります。ベンチに下げた選手はラリーのたびに回復するので、疲れた選手を控えと交代させ、元気になったら戻しましょう（試合中の「編成」に体力が出ます）。</li>
 <li>部員は特殊能力（ジャンプサーブ・ジャンプフローター・鉄壁・守備職人・パワースパイカー・2アタックなど18種）を1人5つまで持てます。最初から持っている部員もいて、試合で活躍するとまれに新しく覚えます。ショップの秘伝書を買えば、選んだ部員に覚えさせられます（5つ持っている部員は1つ忘れて覚えます）。相手校の選手も、ランクが高いほど多く持っています。</li>
 <li>部員にはモチベーション（低い・ふつう・高い・最高）があり、矢印のアイコンで表示します（下向きが低い、真上が最高）。モチベーションが高いほど練習の経験値が増え（低い -10%・ふつう ±0・高い +10%・最高 +20%）、試合が始まるときの調子もモチベーションから抽選されます（低い：絶不調〜普通、ふつう：不調〜好調、高い：普通〜絶好調、最高：好調か絶好調）。調子は試合での能力に効きます（絶好調 +3%・好調 +1.5%・不調 -4%・絶不調 -8%）。相手校の選手の調子は、試合ごとに絶不調〜絶好調から決まります。モチベーションはイベント・カード（ミニゲーム、試合観戦、地獄のシリーズなど）・ショップの差し入れ・試合の勝ち負けで上下します。上がったモチベーションはずっとは続かず、月が変わるたびに、半分くらいの確率でふつうへ一段階戻ります。選手の顔マークは、試合中は調子、それ以外はモチベーションを表します。</li>
 <li>レリック（部の備品）は持っているだけで効果が続きます。体力が減りにくい、経験値アップなど。ショップ・一部のイベント・大会優勝で手に入ります。</li>
@@ -5154,7 +5166,7 @@ const HELP=`<details><summary>遊び方</summary><ul>
 <li>公式戦（練習試合以外）の結果で学校ランクのポイントが増減します。格上に勝つほど多く増え、格下に負けるほど多く減り、ポイントが尽きるとランクが下がります。ランクが上がると毎月の部費と練習の手札が増えます。</li>
 <li>「編成」でポジションとローテーションを決め、試合は3Dで観戦しながら作戦と交代で流れを変えます。試合の前には両チームの編成が並んで表示され、相手を見てから自分の編成と基本作戦を変えられます（変えた編成は試合のあとも残ります）。「準備完了・試合開始」を押すと試合が始まります。試合中の「編成」で今のコートの並びと選手ごとの体力を確かめて交代でき、「相手」で相手校の並びと体力も見られます。「作戦」はいつでも開けます。ラリー中に選ぶと予約になり、次のラリーから切り替わります（予約したカードをもう一度押すと取り消し）。開いている間は次のサーブが始まらないので、落ち着いて選べます。作戦は攻撃と守備の相性で決まります。攻撃も守備も5つずつで、どれも勝てる相手が1つずつあります（攻撃：強打▶レシーブ重視、速攻▶ブロック重視、軟攻▶エース警戒、エース頼み▶リードブロック、時間差▶速攻マーク。守備：ブロック重視▶強打、速攻マーク▶速攻、レシーブ重視▶軟攻、エース警戒▶エース頼み、リードブロック▶時間差）。作戦のボーナスが入るのは自分のチームだけで、相性で負けても損はありません。相手校がよく選ぶ作戦は、試合前の画面と作戦カードの下に表示されます。それに勝てる作戦を選べば、格上にも勝つチャンスがあります。相手校には得意な攻撃と守備の組み合わせの型（強打・リード型、速攻・レシーブ型など25通り）があり、試合はその作戦で始めます。セットを落としたときや連続で失点したときに作戦を選び直しますが、こちらの作戦を読んでくることはなく、得意な攻撃・守備をそれぞれ4割の確率で選びます。</li>
 <li>「タイムアウト」は1セットに2回まで取れます。スタメンが監督のまわりに集まり、そのあとの3ラリーの間、コートと控えの全員の能力が上がり、調子も一段階良くなります（絶好調の選手はそのまま）。ラリー中に押すと、そのラリーが終わってから取ります。相手校は、こちらが4点続けて取るとタイムアウトを取ります。相手の能力は上がりませんが、こちらの連続得点の勢いが止まります。自校のタイムアウトと重なったときは、相手校のタイムアウトは取り消しになります。</li>
-<li>「記録」画面の「試合の記録」で、最近の60試合の相手・スコア・得点した選手を見られます。</li>
+<li>「記録」画面の「試合の記録」で、最近の60試合の相手・スコア・得点した選手を見られます。「卒業生」では、引退・卒業した部員を年ごとに見られます（押すと能力などの詳細）。</li>
 <li>監督とマネージャーは、「部員」画面の上にある名前を押すと見た目を変えられます。監督は名前も変えられます。</li>
 <li>試合の1プレーごとの成否は、当たった2人の能力を比べて決まります（左が攻める側、右が止める側）。サーブ：パワー+テクニック VS テクニック+スピード（サーブミス・エース・返球の乱れ）。スパイク：パワー+テクニック VS ブロック+スピリット（スパイクミス・ブロックされるか）、その先で拾う人はテクニック+スピード。速攻：スピード+テクニック VS ブロック+スピード。時間差：テクニック+スピード VS ブロック+スピリット。バックアタック：パワー+スピリット VS ブロック+スピリット。フェイント：テクニック+スピリット VS 拾う人のスピード+スピリット。トス：セッターのテクニック+スピリット VS 相手ミドルのスピード+スピリット（勝つと相手のブロックが1枚遅れる）。スタミナは試合の体力になります。実力差がどれだけ大きくても、試合で効く差には上限があるので、格下に負けることも、最強校に勝つこともあります。</li>
 <li>サーブが打たれるまでは両チームともローテーションの順に並びます。サーブカットは、セッター以外の5人がW字に並んで受けます。セッターは、後衛のときは前衛の後ろで、前衛のときはネット際で待ち、サーブが打たれたらトスを上げる位置へ走ります。セッターがスパイクを拾ったときは、ボールへの近さやトスのうまさを見て、ほかの選手が代わりにトスを上げます（打つ役のエースはなるべく避けます）。打たれたあと、前衛はレフトにWS、中央にMB、ライトにOPかセッターが移ります。左利きの選手（およそ10人に1人）は、ライト側から打つスパイクが少し強く（+5）、レフト側からは少し弱くなります（−3）。速攻とフェイントは変わりません。ブロックの中心になるのは正面の前衛です。相手のWSにはうちのOPかセッター、MBにはMB、OPにはWSが当たり、前衛に誰がいるかは両校のローテーションで決まります。試合前とセットの合間、最初のサーブの前なら、「編成」で自分のチームの並びを回せます。相手のエースが前衛に来るときに、背の低いセッターではなく、ブロックの高い選手が正面に来るようにしよう。</li>
@@ -5163,7 +5175,7 @@ const HELP=`<details><summary>遊び方</summary><ul>
 <li>3年生は新春全国大会予選で負けた時点で引退します。新春全国大会予選で優勝したときは1月の新春全国大会が終わるまで、新春全国大会でも優勝したときは2月の世界大会が終わるまで残り、そのあとは1・2年生の新チームになります。相手校も、12月の新人戦と1月の練習試合は1・2年生だけで出場し、新人戦の相手はいつもの大会より少し弱くなります。3月が終わると新入部員が入ります。スカウトしていない新入生は、チームで適性（B以上）を持つ選手が足りないポジションの適性を持って入ってきます（学校ランクGで4人、F・Eで5人、D・Cで6人、B・Aで7人、Sで8人）。監督生活に年数の終わりはなく、何年でも続けられます。データはこのブラウザに自動保存されます。</li></ul></details>`;
 function recView(){
   const ys=[...S.hist].reverse(),rt=S.rtab||'hist';
-  return `<main class="wrap main fit"><div class="rview"><section class="panel rls"><div class="vtabs rtb">${[['hist','あゆみ'],['match','試合の記録']].map(([k,n])=>`<button class="${rt===k?'on':''}" data-act="rtab" data-v="${k}" aria-pressed="${rt===k}">${n}</button>`).join('')}</div>${rt==='match'?mrecHTML():`<ul class="hist">${ys.map(h=>`<li class="${h.big?'big':''}">${h.y}年目　${esc(h.t)}</li>`).join('')}</ul>`}</section>
+  return `<main class="wrap main fit"><div class="rview"><section class="panel rls"><div class="vtabs rtb">${[['hist','あゆみ'],['match','試合の記録'],['alu','卒業生']].map(([k,n])=>`<button class="${rt===k?'on':''}" data-act="rtab" data-v="${k}" aria-pressed="${rt===k}">${n}</button>`).join('')}</div>${rt==='alu'?aluHTML():rt==='match'?mrecHTML():`<ul class="hist">${ys.map(h=>`<li class="${h.big?'big':''}">${h.y}年目　${esc(h.t)}</li>`).join('')}</ul>`}</section>
   <section class="panel rco"><div class="vhd cvh"><span class="fw">${coachPic(44)}</span><h2>監督 ${esc(S.coach.name)}</h2><button class="ghost" data-act="lko" data-id="coach" aria-label="監督の名前・見た目を変える">編集</button></div><div class="kpis"><div>監督年数<b>${S.year}年目</b></div><div>通算成績<b>${S.rec.w}勝${S.rec.l}敗</b></div><div>優勝回数<b>${S.rec.t}</b></div><div>学校ランク<b>${RANKS[S.rk]}</b></div></div>${HELP}<div class="row" style="margin-top:12px"><button class="ghost" data-act="totitle">タイトルに戻る</button><button class="ghost" data-act="tab" data-t="dbg">デバッグ</button></div></section></div></main>`;
 }
 /* the lineup during a match, drawn like the 編成 screen: court positions of the current rotation, the libero,
@@ -5940,7 +5952,9 @@ document.addEventListener('click',e=>{
   else if(a==='otab'){OT=b.dataset.v;if(OT==='t')S.sel=null;render();}
   else if(a==='tsel'){S.tsel=+b.dataset.v;render();}
   else if(a==='stab'){S.stab=b.dataset.v;render();}
-  else if(a==='rtab'){S.rtab=b.dataset.v;render();}
+  else if(a==='rtab'){S.rtab=b.dataset.v;delete S.aly;render();}
+  else if(a==='aly'){S.aly=+b.dataset.v;render();}
+  else if(a==='alo')showPlayer(0,S.alu.find(x=>x.i===+b.dataset.v));
   else if(a==='dtab'){S.dtab=b.dataset.v;S.dpg=0;render();}
   else if(a==='dpg'){S.dpg=(S.dpg||0)+(+b.dataset.v);render();}
   else if(a==='help'){showModal(VHELP[b.dataset.k]||'',[{t:'閉じる'}]);}
