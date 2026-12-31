@@ -1746,8 +1746,14 @@ function advanceHalf(notes){
 /* the 3rd years leave the club once our run is over in 新春全国大会予選 → 新春全国大会 → 世界大会: after the first of them we do not win, or after
    the 世界大会 */
 const RETIRE=['hk','hkn','wc'];
+/* the players who have left the club (S.alu, oldest first), as they were on their last day; kept small, since the whole save has to fit in one document.
+   y: the year of their last season, i id, n name, p position, h height, r personality, f face, s abilities (STK order), a aptitudes (APTO order);
+   only when they apply: k special abilities, g genius, l left-handed, c captain, e ace */
+function keepAlu(g,y){(S.alu=S.alu||[]).push(...g.map(p=>({y,i:p.id,n:p.name,p:p.pos,h:p.h,r:p.per,f:p.face,s:STK.map(k=>p[k]),a:APTO.map(k=>apt(p,k)),
+  ...((p.sk||[]).length?{k:p.sk}:{}),...(p.gen?{g:1}:{}),...(p.lh?{l:1}:{}),...(S.capt===p.id?{c:1}:{}),...(S.ace===p.id?{e:1}:{})})));}
 function retire3(notes){
   const g=S.players.filter(p=>p.grade>=3);if(!g.length)return;
+  keepAlu(g,S.year);
   S.players=S.players.filter(p=>p.grade<3);S.retN=(S.retN||0)+g.length;
   if(!P(S.ace))S.ace=null;if(!P(S.capt))S.capt=null;
   autoLineup();
@@ -1802,6 +1808,7 @@ const FRN=[4,5,5,6,6,7,7,8];
 function newYear(notes){
   S.year++;
   const g=S.players.filter(p=>p.grade>=3),gn=g.length+(S.retN||0);delete S.retN;
+  keepAlu(g,S.year-1);
   S.players=S.players.filter(p=>p.grade<3);
   S.players.forEach(p=>p.grade++);
   const mo=S.mgrs.filter(m=>m.grade>=3),mn=newMgr(1);S.mgrs=S.mgrs.filter(m=>m.grade<3);S.mgrs.forEach(m=>m.grade++);S.mgrs.push(mn);
