@@ -2967,6 +2967,18 @@ const closeCut=(m,p,lp,Tf)=>{
 };
 const closeOn=(p,lp,Tf)=>{const d=Math.hypot(p.x-lp.x,p.z-lp.z),[a,b]=Tf?CLOSE.dig:CLOSE.srv;return d>a&&d<b&&(!Tf||runT(p,d-.6)>Tf);};
 const isSlow=m=>!!(m.fl&&m.fl.ev.cl&&m.fl.T-m.fl.el<CLOSE.t&&m.speed<=4);
+/* ブロックアウト: a share of the spikes that score with a blocker there go off his hands and out. p: the share when the hitter's
+   technique equals the blocker's ability, d: what a difference is divided by, lo, hi: its limits. It takes nothing from the other results */
+const BOUT={p:.2,d:300,lo:.06,hi:.4};
+/* off the hands of b: over the nearer side line, or high over the end line behind him. The nearest of his team runs after it */
+function blkOut(m,t,ap,b,from,ev){
+  const s=Math.abs(b.z)>1?Math.sign(b.z):rnd()<.5?1:-1,side=rnd()<.7,u=side&&rnd()<.4?t:1-t,/* u: the half it comes down beside */
+    to=side?{x:sg(u)*(1+rnd()*4),y:BR,z:s*(5.1+rnd()*1.1)}:{x:sg(1-t)*(9.7+rnd()*1.4),y:BR,z:cl(b.z+(rnd()-.5)*4,-4.5,4.5)},hy=from.y+(side?.25+rnd()*.5:1+rnd()*.8);
+  const Tf=fly(m,{x:sg(1-t)*.25,y:from.y,z:b.z},to,side?.75:1.05,hy,ev,{net:1});
+  fx('bump',{v:1,x:sg(1-t)*.25,y:from.y,z:b.z});
+  const p=nearest(crew(m,m.sides[1-t]).filter(a=>a!==b),to),d=Math.hypot(p.x-to.x,p.z-to.z),k=Math.min(.7,2.6/Math.max(.1,d));
+  if(u!==t){setT(p,{x:p.x+(to.x-p.x)*k,z:p.z+(to.z-p.z)*k});if(d<4)act(p,'dive',m,Tf+1.1,{c:Tf});}
+}
 function doHit(m,ev){
   const t=ev.t,att=m.sides[t],def=m.sides[1-t],ap=findA(m,t,ev.id);if(!ap)return randomPoint(m);
   const tac=att.tac.atk;m.touch=[t,ap.id];m.hits++;
@@ -3008,6 +3020,11 @@ function doHit(m,ev){
   }
   if(y<bP+kP){
     ap.st.k++;{const sa=ev.sid!=null&&ev.sid!==ap.id?findA(m,t,ev.sid):null;if(sa)sa.st.s=(sa.st.s||0)+1;}
+    const bo=bls.length>1&&rnd()<.3?bls[1]:b0;
+    if(bo&&!soft&&rnd()<cl(BOUT.p+(ap.e.tec-bo.e.blk)/BOUT.d,BOUT.lo,BOUT.hi)){
+      blkOut(m,t,ap,bo,from,{k:'dead',w:t,txt:`${ap.sn}の${kind}が${bo.sn}の手に当たって外へ！ ブロックアウト${vsT(pw,blk,bo.sn)}`,actor:ap.id,at:t,flash:'ブロックアウト!'});
+      hitStop(m,stOf(ap,'pow'),{s:'hsS',...from,t});return;
+    }
     const lp=soft?wp(1-t,1.4+rnd()*2.2,(rnd()-.5)*2.7):inCourt(1-t,{x:dp.x+(rnd()-.5)*4.4,z:dp.z+(rnd()-.5)*4});
     const near=soft?nearest(ocd,lp):dp;
     const big=two||ev.bk||tac==='power'&&rnd()<.4||rnd()<.18;
@@ -5175,7 +5192,7 @@ const HELP=`<details><summary>遊び方</summary><ul>
 <li>「タイムアウト」は1セットに2回まで取れます。スタメンが監督のまわりに集まり、そのあとの3ラリーの間、コートと控えの全員の能力が上がり、調子も一段階良くなります（絶好調の選手はそのまま）。ラリー中に押すと、そのラリーが終わってから取ります。相手校は、こちらが4点続けて取るとタイムアウトを取ります。相手の能力は上がりませんが、こちらの連続得点の勢いが止まります。自校のタイムアウトと重なったときは、相手校のタイムアウトは取り消しになります。</li>
 <li>「記録」画面の「試合の記録」で、最近の60試合の相手・スコア・得点した選手を見られます。「卒業生」では、引退・卒業した部員を年ごとに見られます（押すと能力などの詳細）。</li>
 <li>監督とマネージャーは、「部員」画面の上にある名前を押すと見た目を変えられます。監督は名前も変えられます。</li>
-<li>試合の1プレーごとの成否は、当たった2人の能力を比べて決まります（左が攻める側、右が止める側）。サーブ：パワー+テクニック VS テクニック+スピード（サーブミス・エース・返球の乱れ）。スパイク：パワー+テクニック VS ブロック+スピリット（スパイクミス・ブロックされるか）、その先で拾う人はテクニック+スピード。速攻：スピード+テクニック VS ブロック+スピード。時間差：テクニック+スピード VS ブロック+スピリット。バックアタック：パワー+スピリット VS ブロック+スピリット。フェイント：テクニック+スピリット VS 拾う人のスピード+スピリット。トス：セッターのテクニック+スピリット VS 相手ミドルのスピード+スピリット（勝つと相手のブロックが1枚遅れる）。スタミナは試合の体力になります。実力差がどれだけ大きくても、試合で効く差には上限があるので、格下に負けることも、最強校に勝つこともあります。</li>
+<li>試合の1プレーごとの成否は、当たった2人の能力を比べて決まります（左が攻める側、右が止める側）。サーブ：パワー+テクニック VS テクニック+スピード（サーブミス・エース・返球の乱れ）。スパイク：パワー+テクニック VS ブロック+スピリット（スパイクミス・ブロックされるか）、その先で拾う人はテクニック+スピード。決まるときは、ブロックの手に当たって外へ出るブロックアウトになることもあり、打つ人のテクニックが高いほど増えます。速攻：スピード+テクニック VS ブロック+スピード。時間差：テクニック+スピード VS ブロック+スピリット。バックアタック：パワー+スピリット VS ブロック+スピリット。フェイント：テクニック+スピリット VS 拾う人のスピード+スピリット。トス：セッターのテクニック+スピリット VS 相手ミドルのスピード+スピリット（勝つと相手のブロックが1枚遅れる）。スタミナは試合の体力になります。実力差がどれだけ大きくても、試合で効く差には上限があるので、格下に負けることも、最強校に勝つこともあります。</li>
 <li>サーブが打たれるまでは両チームともローテーションの順に並びます。サーブカットは、セッター以外の5人がW字に並んで受けます。セッターは、後衛のときは前衛の後ろで、前衛のときはネット際で待ち、サーブが打たれたらトスを上げる位置へ走ります。セッターがスパイクを拾ったときは、ボールへの近さやトスのうまさを見て、ほかの選手が代わりにトスを上げます（打つ役のエースはなるべく避けます）。打たれたあと、前衛はレフトにWS、中央にMB、ライトにOPかセッターが移ります。左利きの選手（およそ10人に1人）は、ライト側から打つスパイクが少し強く（+5）、レフト側からは少し弱くなります（−3）。速攻とフェイントは変わりません。ブロックの中心になるのは正面の前衛です。相手のWSにはうちのOPかセッター、MBにはMB、OPにはWSが当たり、前衛に誰がいるかは両校のローテーションで決まります。試合前とセットの合間、最初のサーブの前なら、「編成」で自分のチームの並びを回せます。相手のエースが前衛に来るときに、背の低いセッターではなく、ブロックの高い選手が正面に来るようにしよう。</li>
 <li>10月〜2月は、練習の手札にときどきカード「スカウト」が出ます（使わなければそのターンで消えます）。ショップでお金を払って、好きなときにスカウトに行くこともできます。スカウトに行くと県を選び（そこでスカウト1回分を使います）、その県の中学生10人（10月の初めに決まり、ふつうの新入生と同じ強さ）から1人に声をかけられます。成功率は学校ランクで決まり、Gで10%、ランクが1つ上がるごとに+10%、Sで80%。失敗しても、また同じ県に行けば同じ選手にもう一度声をかけられ、そのたびに成功率が10%上がります。行った県には✓が付きます。成功した選手は4月に入部し、新入生の定員より多いときは抽選になります。</li>
 <li>学校ランクは、その年に一度上がったランクより下には、年度が変わるまで下がりません。</li>
