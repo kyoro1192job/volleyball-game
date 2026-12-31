@@ -2907,9 +2907,9 @@ function hitStop(m,v,o){
 function stopHit(m,o){if(SKIP||m.speed>4||RMQ.matches)return false;HST=HSTP.t;if(o.s)FXQ.forEach(e=>{if(e.k==='hit')e.s='';});fx('hstop',o);return true;}
 /* a ball the receiver p can only just reach, or only just not, by how far (m) he is from where it lands: a spike in the
    range CLOSE.dig that lands sooner than he can run there, a serve in the range CLOSE.srv.
-   Its last CLOSE.t s before the floor are shown at CLOSE.k of the speed (loop). There are some 18 of these in a set, so only a few are shown: a ball that
+   Its last CLOSE.t s before the floor are shown at CLOSE.k of the speed (loop). There are some 18 of these in a set, so only some are shown, 5 in a set: a ball that
    is saved with the chance CLOSE.p[0], one that is lost with p[1], and never two within CLOSE.gap points */
-const CLOSE={dig:[1.25,2.1],srv:[2.1,4.5],t:.16,k:.25,p:[.25,.1],gap:5};
+const CLOSE={dig:[1.25,2.1],srv:[2.1,4.5],t:.16,k:.25,p:[.6,.3],gap:3};
 const closeCut=(m,p,lp,Tf)=>{
   if(SKIP||!closeOn(p,lp,Tf))return false;
   m.fl.ev.ne=1;/* the stand gasps at all of them (onLand) */
