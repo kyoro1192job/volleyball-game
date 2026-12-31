@@ -575,7 +575,7 @@ body.inmatch .top{display:none}
 .eff{background:var(--soft);border-radius:3px;padding:6px 10px;font-weight:700}
 
 /* formation screen (reference-style) */
-html,body{overscroll-behavior:none}html,body,*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+html,body{overscroll-behavior:none}*{touch-action:manipulation}/* two quick taps are two taps: the page is not zoomed (iPhone) */html,body,*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
 .sbt{display:grid;justify-items:center;gap:2px;background:var(--soft);border:3px solid transparent;border-radius:4px;padding:6px 0 3px;font-size:12px;font-weight:700;min-width:0}
 .sbt .fp,.sbt .fp .face{width:34px;height:34px}
 .sbt b{white-space:nowrap;overflow:hidden;max-width:100%}
@@ -4948,6 +4948,7 @@ function drawGym(dt){
 }
 /* a touch beside the cards takes away what lies over the practice, the next one brings it back */
 function gySee(v){GY.see=v?1:0;document.body.classList.toggle('gymsee',!!v);}
+document.addEventListener('dblclick',e=>{if(!e.target.closest('input,textarea'))e.preventDefault();});
 document.addEventListener('click',e=>{if(!GY.on)return;if(GY.see){if(!e.target.closest('.top,nav.bn'))gySee(0);}else if(e.target.matches('.main.home,.deckp,.hcards,.dleft,.dright'))gySee(1);});
 /* the little stage of the look editor, drawn with the renderer of the match */
 function mkPv(g){
