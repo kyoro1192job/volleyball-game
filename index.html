@@ -739,6 +739,10 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 @media(orientation:landscape) and (max-height:600px){.tf2 input,.tf2 .pkb{padding:0 6px}}
 .pkb{position:relative;text-align:left;font-weight:400;white-space:nowrap;overflow:hidden;padding-right:20px!important}
 .pkb::after{content:"";position:absolute;right:7px;top:50%;margin-top:-3px;border:5px solid transparent;border-top:7px solid var(--tl);border-bottom:0}
+.mvq .pfb small{margin-left:2px;font-size:11.5px;color:var(--mut)}.mvq .row .mvn,.mvq .mvn small{background:var(--yl);color:var(--ink)}.mvc{background:var(--soft);border-radius:3px;padding:8px 12px;margin:0 0 8px;font-size:17px}.mvc p{margin:0}.mvc b{font-size:20px}
+@media(orientation:landscape) and (max-width:740px){.mvq .pfb{padding:0;letter-spacing:-.06em}.mvq .pfb small{margin-left:1px;font-size:11px}}
+@media(orientation:landscape) and (max-height:350px){.box.mvs{padding:12px 16px}.mvs .row{margin-top:8px}}
+@media(orientation:portrait){.box.mvq{padding:12px}.mvq .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}.mvq .row button{min-height:40px;margin:0;padding:2px 0;font-size:14px;line-height:1.15}.mvq .pfb{background:#efe9dc;border-radius:3px}.mvq .pfb small{display:block;margin:0}.mvq .row .pfx{grid-column:-4/-1}}
 .box.pkbox{max-width:min(760px,96vw);width:100%;padding:12px 14px}.pkh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.pkh h2{margin:0;color:var(--tl)}.pkh button{min-height:36px;padding:3px 14px}
 .pkbox h3{margin:8px 0 4px;font-size:13px;color:var(--mut)}.pkg{display:grid;gap:4px}.pkg button{min-height:0;padding:5px 2px;background:#efe9dc;border:0;border-radius:3px;display:grid;justify-items:center;gap:1px;font-size:14px;line-height:1.25;white-space:nowrap}.pkg small{font-size:12px;color:var(--mut)}.pkg button.on{background:var(--yl);color:var(--ink)}.pkg button.on small{color:var(--ink)}.pkg button:disabled{opacity:.45}
 .pkp{grid-template-columns:repeat(10,minmax(0,1fr))}.pk3{grid-template-columns:repeat(3,minmax(0,1fr))}.pk5{grid-template-columns:repeat(5,minmax(0,1fr))}.pk1{margin-top:8px}
@@ -1649,6 +1653,28 @@ function newGame(school,pf,coach){
   addLog((S.pf==null?'':PREF[S.pf]+'の'+school+'の')+'監督に就任！ 6月の夏の全国大会予選を目指そう');
   S.hist.push({y:1,t:'監督に就任'});
 }
+/* the school may move to another prefecture every MOVE.y years, in April (4年目, 7年目 …; S.mvY: the year it was last asked). The players, cards, money,
+   rank and records stay; the 15 other schools are new ones, of the level of the new prefecture. Its place among the national schools goes
+   to one of the prefecture left behind */
+const MOVE={y:3};
+const mvDue=()=>S.year>1&&(S.year-1)%MOVE.y===0&&S.mvY!==S.year&&SCH[S.hw].m===4;
+function moveTo(pf){
+  const old=S.pf,used=natUsed(S.nat||[]),rks=PRKS[PLV[pf]];
+  S.pf=pf;S.schools=rks.map(rk=>{let n;do n=schoolName();while(used.has(n));used.add(n);return {name:n,rk,b:rk,v:schoolV(rk)};});
+  if(S.nat){const ps=S.nat.map(x=>x.p);S.nat=S.nat.map(s=>s.p!==pf?s:natSchool(s.rk,prefOk(old)&&!ps.includes(old)?old:natNear(pf,ps),used));}
+  S.pm=null;S.tour=null;
+  const t=`${prefOk(old)?PREF[old]+'から':''}${PREF[pf]}へ学校を移転`;S.hist.push({y:S.year,t,big:1});addLog(t+'した');
+}
+async function movePick(){
+  const pl=i=>`${PREF[i]} ★${PLV[i]}`,nx=S.year+MOVE.y,lv=i=>`<b>${PREF[i]}</b>　★${PLV[i]} ${PLVN[PLV[i]]}`;
+  for(;;){
+    const v=await ask(`<h2>学校の移転：どこに移る？</h2><p class="hint">${prefOk(S.pf)?`今は${pl(S.pf)}。`:''}★が多いほど県大会のライバルが強くなります。次に移転できるのは${nx}年目の4月</p>`,
+      [...PREF.map((n,i)=>({t:`${n}<small>★${PLV[i]}</small>`,v:i,cls:'pfb'+(i===S.pf?' mvn':'')})),{t:'移転しない',v:-1,cls:'ghost pfx'}],'wide prq mvq');
+    if(v<0)break;if(v===S.pf)continue;
+    if(await ask(`<h2>${PREF[v]}に移転する？</h2><div class="mvc">${prefOk(S.pf)?`<p>今　${lv(S.pf)}</p>`:''}<p>移転先　${lv(v)}</p></div><p>${prefNote(v).split('：')[1]}</p><p class="hint">ライバル15校は新しい学校に変わります。部員・カード・部費・学校ランク・記録はそのままです。</p>`,[{t:'移転する',v:1},{t:'選び直す',v:0,cls:'ghost'}],'mvs')){moveTo(v);sfx('ui');break;}
+  }
+  S.mvY=S.year;save();cloudSave(true);render();
+}
 /* the second- and third-years already in the club at a new game have had a year or two of practice: GRADEUP.all
    levels in every ability and GRADEUP.key more in the position's key abilities, for each year above the first */
 const GRADEUP={all:3,key:2};
@@ -1840,10 +1866,11 @@ const WNM=Object.fromEntries(Object.entries({
 const worldField=()=>Object.keys(WCT).map((n,i)=>({name:n+'代表',c:n,rk:WRK[i],v:schoolV(WRK[i])+WUP}));
 /* the 15 opponents of a tournament; those of the national ones and of the 世界大会 are made the first time they are needed, and kept */
 const field=id=>id==='wc'?S.wf=S.wf||worldField():TOURS[id].nt?S.nat=S.nat||natField():S.schools;
+const natNear=(p,ps)=>shuffle(PREF.map((x,i)=>i).filter(i=>i!==S.pf&&!ps.includes(i))).sort((a,b)=>Math.abs(PLV[a]-PLV[p])-Math.abs(PLV[b]-PLV[p]))[0];/* a prefecture not in ps, of about the level of p */
 function nextFields(){
   if(S.nat){const used=natUsed(S.nat),ps=S.nat.map(x=>x.p);S.nat=S.nat.map(s=>{
     if(rnd()<NATK){s.v=nextV(s.v,s.rk,0);nextPl(s);return s;}
-    const p=shuffle(PREF.map((x,i)=>i).filter(i=>i!==S.pf&&!ps.includes(i))).sort((a,b)=>Math.abs(PLV[a]-PLV[s.p])-Math.abs(PLV[b]-PLV[s.p]))[0];ps.push(p);return natSchool(s.rk,p,used);});}
+    const p=natNear(s.p,ps);ps.push(p);return natSchool(s.rk,p,used);});}
   if(S.wf)S.wf.forEach(s=>{s.v=nextV(s.v-WUP,s.rk,0)+WUP;nextPl(s);});
 }
 /* one of them (t.sc: the field of a tournament begun before it was kept in S) */
@@ -1954,6 +1981,7 @@ async function monthIn(){
   if(!S||busy||S.match)return;
   if(S.frNew){const fr=S.frNew.map(P).filter(Boolean),sn=S.scN||[];S.frNew=null;S.scN=null;save();
     if(fr.length){busy=true;try{await ask(`<h2>新入部員がやってきた！</h2><p class="hint">${S.year}年目の新入部員${fr.length}人です。</p><div class="frg">${fr.map(p=>frCard(p,sn.includes(p.id)?'<small class="scd">スカウトで入部</small>':'')).join('')}</div>`,[{t:'OK'}],'fresh');}finally{busy=false;}}}
+  if(mvDue()){busy=true;try{await movePick();}finally{busy=false;}}
   if(!S.mpick)return;
   if(S.fresh){busy=true;try{await freshmenPick();}finally{busy=false;}}
   const mo=S.mpick;
@@ -5115,7 +5143,7 @@ const HELP=`<details><summary>遊び方</summary><ul>
 <li>練習のあとは監督の行き先を3か所から選びます。選手・マネージャー・先生・OBがいる場所ではイベントが起き、誰もいない場所ではごくまれに珍しいことが起きます。そのあと、ときどきランダムイベント（合同練習、差し入れ、風邪の流行など）も起きます。</li>
 <li>1年目の4月が終わると、カード「練習試合」がデッキに加わります。使うとその日は練習の代わりに練習試合ができます。練習試合の相手は、自校の戦力と比べて格下・普通・格上の3校から選べ、勝ったときの経験値は格上なら×1.5、格下なら×0.8になります。</li>
 <li>7月と11月の合宿はエネルギー4・経験値2倍。</li>
-<li>県大会のライバル15校の強さは、ゲーム開始時に選んだ都道府県で変わります（難易度★1〜5）。★が多いほどランクの高い学校が増え、予選を勝ち抜くのが難しくなります。</li><li>6月 夏の全国大会予選、9月 秋の全国大会予選、10月 新春全国大会予選、12月 新人戦（各16校トーナメント）と、8月・1月の練習試合があります。勝つと試合ボーナス。</li><li>夏・秋・新春の予選で優勝すると、それぞれの全国大会に出場できます（8月1〜2週 夏の全国大会、10月1〜2週 秋の全国大会、1月1〜2週 新春全国大会。各都道府県の代表16校のトーナメントで、相手はランクD〜Sの強豪）。新春全国大会で優勝すると、2月2〜3週の世界大会に出場できます（世界16か国のトーナメントで、相手はランクA〜Sで、新春全国大会より手ごわい）。全国大会と世界大会は賞金とランクポイントが大きく、出場しない年は練習の日になります。</li>
+<li>県大会のライバル15校の強さは、ゲーム開始時に選んだ都道府県で変わります（難易度★1〜5）。★が多いほどランクの高い学校が増え、予選を勝ち抜くのが難しくなります。</li><li>3年ごと（4年目・7年目・10年目…）の4月に、学校を別の都道府県へ移転できます。部員・カード・部費・学校ランク・記録はそのままで、ライバル15校が移転先の難易度の新しい学校に変わります。移転しないこともできます。</li><li>6月 夏の全国大会予選、9月 秋の全国大会予選、10月 新春全国大会予選、12月 新人戦（各16校トーナメント）と、8月・1月の練習試合があります。勝つと試合ボーナス。</li><li>夏・秋・新春の予選で優勝すると、それぞれの全国大会に出場できます（8月1〜2週 夏の全国大会、10月1〜2週 秋の全国大会、1月1〜2週 新春全国大会。各都道府県の代表16校のトーナメントで、相手はランクD〜Sの強豪）。新春全国大会で優勝すると、2月2〜3週の世界大会に出場できます（世界16か国のトーナメントで、相手はランクA〜Sで、新春全国大会より手ごわい）。全国大会と世界大会は賞金とランクポイントが大きく、出場しない年は練習の日になります。</li>
 <li>公式戦（練習試合以外）の結果で学校ランクのポイントが増減します。格上に勝つほど多く増え、格下に負けるほど多く減り、ポイントが尽きるとランクが下がります。ランクが上がると毎月の部費と練習の手札が増えます。</li>
 <li>「編成」でポジションとローテーションを決め、試合は3Dで観戦しながら作戦と交代で流れを変えます。試合の前には両チームの編成が並んで表示され、相手を見てから自分の編成と基本作戦を変えられます（変えた編成は試合のあとも残ります）。「準備完了・試合開始」を押すと試合が始まります。試合中の「編成」で今のコートの並びと選手ごとの体力を確かめて交代でき、「相手」で相手校の並びと体力も見られます。「作戦」はいつでも開けます。ラリー中に選ぶと予約になり、次のラリーから切り替わります（予約したカードをもう一度押すと取り消し）。開いている間は次のサーブが始まらないので、落ち着いて選べます。作戦は攻撃と守備の相性で決まります。攻撃も守備も5つずつで、どれも勝てる相手が1つずつあります（攻撃：強打▶レシーブ重視、速攻▶ブロック重視、軟攻▶エース警戒、エース頼み▶リードブロック、時間差▶速攻マーク。守備：ブロック重視▶強打、速攻マーク▶速攻、レシーブ重視▶軟攻、エース警戒▶エース頼み、リードブロック▶時間差）。作戦のボーナスが入るのは自分のチームだけで、相性で負けても損はありません。相手校がよく選ぶ作戦は、試合前の画面と作戦カードの下に表示されます。それに勝てる作戦を選べば、格上にも勝つチャンスがあります。相手校には得意な攻撃と守備の組み合わせの型（強打・リード型、速攻・レシーブ型など25通り）があり、試合はその作戦で始めます。セットを落としたときや連続で失点したときに作戦を選び直しますが、こちらの作戦を読んでくることはなく、得意な攻撃・守備をそれぞれ4割の確率で選びます。</li>
 <li>「タイムアウト」は1セットに2回まで取れます。スタメンが監督のまわりに集まり、そのあとの3ラリーの間、コートと控えの全員の能力が上がり、調子も一段階良くなります（絶好調の選手はそのまま）。ラリー中に押すと、そのラリーが終わってから取ります。相手校は、こちらが4点続けて取るとタイムアウトを取ります。相手の能力は上がりませんが、こちらの連続得点の勢いが止まります。自校のタイムアウトと重なったときは、相手校のタイムアウトは取り消しになります。</li>
@@ -5615,6 +5643,7 @@ function auPick(){
   if(has('rwd')){AU.say='カードを選ぶ';const v=o=>CD[o.x.v].r*10+(CD[o.x.v].t==='tr'?3:0)+rnd()*4,o=yes.sort((a,b)=>v(b)-v(a))[0];/* a deck that grows too big gives the good cards too seldom */return !o||CD[o.x.v].r<(S.deck.length>24?3:S.deck.length>17?2:1)?at(''):o.i;}
   if(has('rmv')){const v=o=>{const c=CD[CK(o.x.v)];return c.r*10+(c.t==='cr'?5:0);},o=yes.sort((a,b)=>v(a)-v(b))[0];return !o||S.deck.length<11?at(-1):o.i;}
   if(has('locs')){AU.say='練習後の行き先を選ぶ';const g=L.filter(o=>!/t-e/.test(o.x.cls));return pick(g.length?g:L).i;}
+  if(has('mvq'))return at(-1);
   if(has('prq')){AU.say='スカウトに行く';const sp=scPool().pf,n=L.filter(o=>o.x.v>=0&&!sp[o.x.v]);AU.pf=pick(n.length?n:yes).x.v;return at(AU.pf);}
   if(has('scq')){const ps=scPref(AU.pf),o=ps.map((p,i)=>[p.st==='ok'?-1:ovr(p)+(p.gen?15:0),i]).sort((a,b)=>b[0]-a[0])[0];return at(o[0]<0?-1:o[1]);}
   if(has('pmq'))return at(rnd()<.3?2:1);
