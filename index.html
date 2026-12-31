@@ -2776,13 +2776,13 @@ function doServe(m){
   if(rnd()<cl(JB.ace+d/JD.ace,0.005,0.3)){
     sv.st.a++;const good=js&&rnd()<JSV.good;if(good){kmh=Math.max(kmh,jsvKmh(stOf(sv,'pow')));spd=kmh/3.6;}
     const Tf=fly(m,from,{...lp,y:BR},Math.hypot(lp.x-from.x,lp.z-from.z)/spd,0,{k:'dead',w:t,txt:`${sv.sn}のサービスエース！${vsT(svv,rv,rp.sn)}`,actor:sv.id,flash:'サービスエース!',big:1},fo);
-    setT(rp,{x:rp.x+(lp.x-rp.x)*0.55,z:rp.z+(lp.z-rp.z)*0.55});act(rp,'dive',m,Tf+1.1,{c:Tf});m.fl.ev.cl=closeOn(rp,lp);m.fl.ev.wb=jf;
+    setT(rp,{x:rp.x+(lp.x-rp.x)*0.55,z:rp.z+(lp.z-rp.z)*0.55});act(rp,'dive',m,Tf+1.1,{c:Tf});m.fl.ev.cl=closeCut(m,rp,lp);m.fl.ev.wb=jf;
     show(good);return;
   }
   const q=cl(JB.pass-d/JD.pass-(jf?SKB.jflQ:0)+(rnd()-0.5)*0.35,0.08,1);
   const Ts=o=>Math.hypot(o.x-from.x,o.z-from.z)/spd,rl=inReach(rp,lp,Ts);
   stand(rp,rl,1-t);
-  fly(m,from,{...rl,y:0.7},Ts(rl),0,{k:'pass',t:1-t,id:rp.id,q,kind:'recv'},fo);m.fl.ev.cl=closeOn(rp,rl);m.fl.ev.wb=jf;
+  fly(m,from,{...rl,y:0.7},Ts(rl),0,{k:'pass',t:1-t,id:rp.id,q,kind:'recv'},fo);m.fl.ev.cl=closeCut(m,rp,rl);m.fl.ev.wb=jf;
   show(false);
 }
 /* the setter had to dig: who sets instead depends on the moment. Everyone but him and the libero (his overhand set in front
@@ -2800,7 +2800,7 @@ function doPass(m,ev){
   const t=ev.t,T=m.sides[t],pa=findA(m,t,ev.id);if(!pa)return randomPoint(m);
   m.touch=[t,pa.id];m.hits++;tch(m,pa);
   const from={x:m.ball.x,y:m.ball.y,z:m.ball.z};fx('bump',{v:ev.kind==='dig'?1:.7,...from});
-  if(ev.kind==='dig'){pa.st.d++;m.digs=(m.digs||0)+1;if(ev.cl||m.digs>1)fx('cr',{c:'oo',t,v:Math.min(1.2,(ev.cl?.75:.35)+m.digs*.12)});fx('cr',{c:'amb',v:Math.min(1,m.digs*.25)});}
+  if(ev.kind==='dig'){pa.st.d++;m.digs=(m.digs||0)+1;if(ev.ne||m.digs>1)fx('cr',{c:'oo',t,v:Math.min(1.2,(ev.ne?.75:.35)+m.digs*.12)});fx('cr',{c:'amb',v:Math.min(1,m.digs*.25)});}
   if(ev.q<0.12&&ev.kind!=='free'){
     const o=1-t,lp=wp(o,2.5+rnd()*5,(rnd()-.5)*2.2),oc=crew(m,m.sides[o]);
     const s2=setterOf(oc),dg=nearest(oc.filter(a=>a!==s2),lp);form(m,o,'free');/* the setter leaves a chance ball to the others */stand(dg,lp,o);form(m,t,'def');
@@ -2907,8 +2907,15 @@ function hitStop(m,v,o){
 function stopHit(m,o){if(SKIP||m.speed>4||RMQ.matches)return false;HST=HSTP.t;if(o.s)FXQ.forEach(e=>{if(e.k==='hit')e.s='';});fx('hstop',o);return true;}
 /* a ball the receiver p can only just reach, or only just not, by how far (m) he is from where it lands: a spike in the
    range CLOSE.dig that lands sooner than he can run there, a serve in the range CLOSE.srv.
-   Its last CLOSE.t s before the floor are shown at CLOSE.k of the speed (loop) */
-const CLOSE={dig:[1.25,2.1],srv:[2.1,4.5],t:.16,k:.25};
+   Its last CLOSE.t s before the floor are shown at CLOSE.k of the speed (loop). There are some 18 of these in a set, so only a few are shown: a ball that
+   is saved with the chance CLOSE.p[0], one that is lost with p[1], and never two within CLOSE.gap points */
+const CLOSE={dig:[1.25,2.1],srv:[2.1,4.5],t:.16,k:.25,p:[.25,.1],gap:5};
+const closeCut=(m,p,lp,Tf)=>{
+  if(SKIP||!closeOn(p,lp,Tf))return false;
+  m.fl.ev.ne=1;/* the stand gasps at all of them (onLand) */
+  const at=m.set*100+m.sides[0].score+m.sides[1].score;if(at-(m.clp??-99)<CLOSE.gap||rnd()>=CLOSE.p[m.fl.ev.k==='dead'?1:0])return false;
+  m.clp=at;return true;
+};
 const closeOn=(p,lp,Tf)=>{const d=Math.hypot(p.x-lp.x,p.z-lp.z),[a,b]=Tf?CLOSE.dig:CLOSE.srv;return d>a&&d<b&&(!Tf||runT(p,d-.6)>Tf);};
 const isSlow=m=>!!(m.fl&&m.fl.ev.cl&&m.fl.T-m.fl.el<CLOSE.t&&m.speed<=4);
 function doHit(m,ev){
@@ -2957,14 +2964,14 @@ function doHit(m,ev){
     const big=two||ev.bk||tac==='power'&&rnd()<.4||rnd()<.18;
     const Tf=fly(m,from,{...lp,y:BR},T_(lp),soft?from.y+(two?.1:.35):0,{k:'dead',w:t,txt:`${ap.sn}の${kind}が決まる！${b0?vsT(pw,blk,b0.sn):''}`,actor:ap.id,at:t,flash:two?'2アタック!':ft?'ナイスフェイント!':'ナイスキー!',big});
     if(near&&Math.hypot(near.x-lp.x,near.z-lp.z)<3.2){setT(near,{x:near.x+(lp.x-near.x)*0.5,z:near.z+(lp.z-near.z)*0.5});act(near,'dive',m,Tf+1.1,{c:Tf});}
-    if(near)m.fl.ev.cl=closeOn(near,lp,Tf);
+    if(near)m.fl.ev.cl=closeCut(m,near,lp,Tf);
     if(!soft)hitStop(m,stOf(ap,'pow'),{s:'hsS',...from,t});
     return;
   }
   const lp=inReach(dp,inCourt(1-t,{x:dp.x+(rnd()-.5)*2.4,z:dp.z+(rnd()-.5)*2.6}),T_);
   stand(dp,lp,1-t);
   say(m,t,`${ap.sn}の${kind}を${dp.sn}が拾う`);
-  const Td=fly(m,from,{...lp,y:0.62},T_(lp),soft?from.y+(two?.1:.35):0,{k:'pass',t:1-t,id:dp.id,q:cl(JB.dig+(dg-pw)/JD.dig+rnd()*0.3,0.08,0.9),kind:'dig'});m.fl.ev.cl=closeOn(dp,lp,Td);
+  const Td=fly(m,from,{...lp,y:0.62},T_(lp),soft?from.y+(two?.1:.35):0,{k:'pass',t:1-t,id:dp.id,q:cl(JB.dig+(dg-pw)/JD.dig+rnd()*0.3,0.08,0.9),kind:'dig'});m.fl.ev.cl=closeCut(m,dp,lp,Td);
 }
 /* the title across the screen, for every point: what decided it and the player who did it, or who missed (with whose point it is) */
 const ms=(a,flash)=>({flash,miss:a.id});
