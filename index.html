@@ -1599,7 +1599,8 @@ function newPlayer(lv,grade,pos,id,ap){
   p.sk=[];SKSTART.forEach(c=>{if(rnd()<c+(p.gen?.2:0))addSkill(p,rollSkill(p));});
   return p;
 }
-const benchPs=()=>S.players.filter(p=>!L7().includes(p.id)).sort((a,b)=>ovr(b)-ovr(a)).slice(0,8);
+/* the bench: the best 8 who do not start, or those chosen in 編成 (S.bn: ids, null = the best 8; a place left free goes to the best of the others) */
+const benchPs=()=>{const r=S.players.filter(p=>!L7().includes(p.id)).sort((a,b)=>ovr(b)-ovr(a)),c=S.bn?r.filter(p=>S.bn.includes(p.id)):[],b=[...c,...r.filter(p=>!c.includes(p))].slice(0,8);return r.filter(p=>b.includes(p));};
 const P=id=>S.players.find(p=>p.id===id);
 function addLog(t){S.log.unshift(t);S.log.length=Math.min(S.log.length,30)}
 
@@ -1621,7 +1622,7 @@ function autoLineup(){
   };
   const ids=[];
   const fr=[0,1,2,3,4,5];['S','OP','WS','WS','MB','MB'].forEach(r=>{const i=fr.find(i=>ids[i]===undefined&&roleAt(i)===r);ids[i]=best(r);});
-  S.lineup=ids;S.lib=best('L');S.sel=null;
+  S.lineup=ids;S.lib=best('L');S.sel=null;S.bn=null;
 }
 function teamPower(){
   if(!validLineup())autoLineup();
@@ -1933,7 +1934,7 @@ function simRound(t,meWon){
 const PMT=[{n:'格下',d:[-20,-7,-12],x:.8},{n:'普通',d:[-4,4,0],x:1},{n:'格上',d:[6,16,11],x:1.5}];
 const pmSch=i=>i<100?S.schools[i]:field('ihn')[i-100];
 /* the strength of the best line-up, whatever is set now: weakening the line-up must not make a weak school a stronger one */
-function bestPower(){const k=[S.lineup,S.lib,S.sel];autoLineup();const v=teamPower();[S.lineup,S.lib,S.sel]=k;return Math.max(v,teamPower());}
+function bestPower(){const k=[S.lineup,S.lib,S.sel,S.bn];autoLineup();const v=teamPower();[S.lineup,S.lib,S.sel,S.bn]=k;return Math.max(v,teamPower());}
 function pmOpts(){
   if(S.pm&&S.pm.x&&S.pm.hw===S.hw&&S.pm.y===S.year)return S.pm.o;
   const p=bestPower(),used=[],df=i=>schPw(pmSch(i),'pm')-p,own=S.schools.map((x,i)=>i),nat=field('ihn').map((x,i)=>i+100);
@@ -4796,7 +4797,7 @@ const aptBar=(p,hl)=>`<div class="apb" role="group" aria-label="ポジション�
 const VHELP={
  team:'<h2>部員について</h2><p>能力の下のバーは能力の数値（最大100）、×の数字は経験値の伸び率です。黄色の部分は練習指示の能力。一覧で上に青い線がある部員は先発、下の点は特殊能力です。</p><p>能力は練習カードで得た経験値でレベルが上がります（レベルが高いほど次に必要な経験値が増加）。</p><p>毎月のはじめに決める「練習指示」で伸ばしたい能力を1つ選ぶと、その能力の伸び率が+50%になり、代わりに適性を上げたいポジションを選ぶと練習するたびにその適性が少しずつ上がり、練習カードに参加するたびにその能力にも経験値が入ります。</p><p>「×」は経験値の伸び率です。性格に合った能力は+20%、練習指示した能力は+50%、天才は全能力+50%、調子で±10〜20%、体力が2未満だと半分になります。</p><p>特殊能力は1人3つまで。試合で活躍するとまれに覚え、ショップの秘伝書でも覚えさせられます。名前にカーソルを合わせると効果が出ます。</p><p>「適性」はポジションごとの向き不向き（G〜S）。入部したときのポジションの適性は必ずS。適性が低いポジションで出ると、試合での全能力が下がります（A -3%、B -6%、C -10%、D -15%、E -20%、F -25%、G -30%）。</p>',
  deck:'<h2>デッキについて</h2><p>練習日は毎ターン山札から手札を引き（学校ランクが上がるほど枚数が増えます）、エネルギー3を使ってカードを出します。使ったカードと残った手札は捨札へ。山札が尽きたら捨札を混ぜて山札に戻します。</p><p>カードは試合の勝利・毎月の選択・イベント・ショップで手に入ります。レリックは持っているだけで効果が続きます。</p>',
- order:'<h2>編成について</h2><p>選手をタップすると適性と能力が出ます。「入れ替え」を押すか、同じ選手をもう一度タップしてから、相手をタップすると入れ替わります（コート上どうしは位置の交換）。赤枠は適性D以下です。</p><p>★でエース（トスが集まる・スパイク+4）、Cでキャプテン（コートにいると味方全員の能力+2）に指名できます。コートの左下の◀▶はローテーションです。</p>',
+ order:'<h2>編成について</h2><p>選手をタップすると適性と能力が出ます。「入れ替え」を押すか、同じ選手をもう一度タップしてから、相手をタップすると入れ替わります（コート上どうしは位置の交換）。控えとベンチ外も、入れ替えの途中で「控え」「ベンチ外」のタブを切り替えれば入れ替えられます。「おまかせ」を押すか年度が替わると、控えは総合値の高い8人に戻ります。赤枠は適性D以下です。</p><p>★でエース（トスが集まる・スパイク+4）、Cでキャプテン（コートにいると味方全員の能力+2）に指名できます。コートの左下の◀▶はローテーションです。</p>',
  shop:'<h2>ショップについて</h2><p>カード・レリック・秘伝書の品ぞろえは毎月入れ替わります。秘伝書は買ったときに覚えさせる部員を選びます。「メニュー整理」ではデッキからカードを1枚外せます（1回 ¥50,000）。</p>'};
 const helpBtn=k=>`<button class="qbtn" data-act="help" data-k="${k}" aria-label="説明">？</button>`;
 /* one player's details: used by the team screen (with controls) and by the pop-up player card (read only) */
@@ -5081,8 +5082,12 @@ function fsel(k,v){
   const s=S.sel;if(OT==='t')OT='b';
   if(!s||!s.sw){S.sel=s&&s.k===k&&s.v===v?{k,v,sw:true}:{k,v};return;}
   if(s.k===k&&s.v===v){S.sel={k,v};return;}
-  if(s.k==='b'&&k==='b'){toast('控えどうしは入れ替えられない');S.sel=null;return;}
-  const a=L7();
+  const a=L7(),bn=benchPs().map(p=>p.id),put=(x,y)=>{S.bn=bn.map(i=>i===x?y:i);};
+  if(s.k==='b'&&k==='b'){
+    const i=bn.includes(s.v);S.sel=null;
+    if(i===bn.includes(v))toast(i?'控えどうしは入れ替えても変わらない':'ベンチ外どうしは入れ替えても変わらない');else if(i)put(s.v,v);else put(v,s.v);
+    return;}
+  if(s.k!==k){const x=k==='b'?v:s.v;if(S.bn||!bn.includes(x))put(x,a[k==='b'?s.v:v]);}/* the starter takes the other one's place, on the bench or outside it */
   if(s.k==='p'&&k==='p'){[a[s.v],a[v]]=[a[v],a[s.v]];}
   else if(s.k==='p'&&k==='b')a[s.v]=v;
   else if(s.k==='b'&&k==='p')a[v]=s.v;
