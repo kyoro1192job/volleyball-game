@@ -731,7 +731,7 @@ nav.bn button{font-size:12px;padding:2px}
 .scn{grid-area:n;display:flex;flex-wrap:wrap;align-items:center;gap:1px 7px;line-height:1.2}.scn b{font-size:16px}.scn small{font-size:12px;color:var(--mut)}.scn .gen,.scn .lhd{font-size:12px;padding:0 5px}.scn .rk{display:flex;align-items:center;gap:5px;margin-left:auto;font-size:14px;line-height:1.5}.scn .rk small{color:inherit;font-size:12px;margin:0}
 .scs{grid-area:s;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px 8px}.scs>span{display:grid;grid-template-columns:20px 1fr;gap:0 4px;align-items:center;font-size:11px;font-weight:700;line-height:1.3;white-space:nowrap}.scs i{grid-column:1/-1;font-style:normal;letter-spacing:-.03em}.scs .rk{min-width:0;padding:0;font-size:12px;line-height:17px}.scs em{font-style:normal;font-weight:800;font-size:15px;line-height:17px}
 .scr .apb{grid-area:a}.scr .apb .fr,.scr .apb .rk{line-height:16px;font-size:11px}
-.scr .scb{grid-area:b;min-height:0;padding:9px 4px;font-size:14px;line-height:1.25}.scb small{display:block;font-size:12px}.scok{grid-area:b;font-style:normal;font-weight:800;text-align:center;color:var(--tl)}.scr.on{background:#fff0b3}
+.scr .scb{grid-area:b;min-height:0;padding:9px 4px;font-size:14px;line-height:1.25}.scb small{display:block;font-size:12px}.scok{grid-area:b;font-style:normal;font-weight:800;text-align:center;color:var(--tl)}.scr.on{background:#fff0b3}.scr .scn .rk,.scr .scs .rk{background:#8b918c!important;color:#fff!important}.scs em{color:#6a706b}
 @media(orientation:landscape) and (max-height:600px){.box.scq{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;column-gap:10px;max-height:94vh;padding:8px 10px}.scq h2{margin-bottom:4px}.scq .hint{grid-column:1/-1;margin:0 0 4px}.scq .scl{grid-column:1/-1}.scq .row{grid-area:1/2;margin:0}.scq .row .ghost{padding:4px 12px;min-height:0}}
 @media(max-width:700px){.scs{column-gap:4px}.scs i{letter-spacing:-.07em}.scs .sic{margin-right:1px}.scr{column-gap:7px}}
 @media(orientation:portrait){.scr{grid-template:"f n" auto "s s" auto "a a" auto "b b" auto/54px minmax(0,1fr)}.scs{grid-template-columns:repeat(3,minmax(0,1fr))}.scr .scb{padding:6px 4px}.scb small{display:inline;margin-left:8px}}
@@ -1791,8 +1791,9 @@ function retire3(notes){
    rank of that moment (S.scp.rk; each prefecture's list is made the first time it is visited and then kept).
    A scouting right (the card 「スカウト」, SCT.handP a practice turn, or bought in the shop for SCT.cost) is spent on
    choosing a prefecture; there one prospect may be asked, succeeding with SCT.rate[school rank]. A failed one can be
-   asked again on a later visit, each time with SCT.again more (p.ask: how often he has turned the school down). In April the promised ones join; more than the intake → drawn by lot. */
-const SCT={per:10,gen:.01,rate:[.1,.2,.3,.4,.5,.6,.7,.8],again:.1,handP:.2,cost:20000};
+   asked again on a later visit, each time with SCT.again more (p.ask: how often he has turned the school down). In April the promised ones join; more than the intake → drawn by lot.
+   The abilities in the list are only an estimate (grey): each is settled when he joins, up to SCT.err points up or down. */
+const SCT={per:10,gen:.01,err:5,rate:[.1,.2,.3,.4,.5,.6,.7,.8],again:.1,handP:.2,cost:20000};
 const PREF='北海道 青森 岩手 宮城 秋田 山形 福島 茨城 栃木 群馬 埼玉 千葉 東京 神奈川 新潟 富山 石川 福井 山梨 長野 岐阜 静岡 愛知 三重 滋賀 京都 大阪 兵庫 奈良 和歌山 鳥取 島根 岡山 広島 山口 徳島 香川 愛媛 高知 福岡 佐賀 長崎 熊本 大分 宮崎 鹿児島 沖縄'.split(' ');
 const scSeason=()=>{const m=SCH[S.hw].m;return m>=10||m<=2;};
 const scRate=p=>Math.min(1,SCT.rate[S.rk]+(p&&p.st==='ng'?(p.ask||1)*SCT.again:0));
@@ -1815,7 +1816,7 @@ async function scoutTrip(src){
     [...PREF.map((n,i)=>({t:`${n}${vis.includes(i)?'<i class="pvis" title="調査済み">✓</i>':''}${okN(i)?`<i class="pok">★${okN(i)}</i>`:''}`,v:i,cls:'pfb'})),{t:'やめる',v:-1,cls:'ghost pfx'}],'wide prq');
   if(pi<0){busy=false;return null;}
   const ps=scPref(pi);save();
-  const v=await ask(`<h2>${PREF[pi]}の中学生 ${ps.length}人</h2><p class="hint">声をかけるのは1人だけ。断られても、また来て声をかけるたびに成功率が10%上がります。</p><div class="scl">${scList(ps)}</div>`,
+  const v=await ask(`<h2>${PREF[pi]}の中学生 ${ps.length}人</h2><p class="hint">声をかけるのは1人だけ。断られるたび成功率+10%。能力は目安で、入学時に±${SCT.err}で決まる。</p><div class="scl">${scList(ps)}</div>`,
     [...ps.map((p,i)=>({t:'',v:i,cls:'hide'})),{t:'今回は声をかけない',v:-1,cls:'ghost'}],'wide scq');
   busy=false;
   if(v<0){addLog(`${PREF[pi]}を調査した`);return '';}
@@ -1845,7 +1846,7 @@ function newYear(notes){
   const cap=Math.min(FRN[S.rk],20-S.players.length),okp=scOk(S.year-1);S.scp=null;
   const sc=okp.length>cap?shuffle(okp).slice(0,cap):okp;
   if(okp.length>cap)notes.push(`入部を約束した${okp.length}人は定員${cap}人を超えたので、抽選で${cap}人が入部した`);
-  sc.forEach(p=>{delete p.st;delete p.ask;p.grade=1;S.players.push(p);});
+  sc.forEach(p=>{delete p.st;delete p.ask;p.grade=1;STK.forEach(k=>setLv(p,k,p[k]+R(-SCT.err,SCT.err)));S.players.push(p);});
   const n=cap-sc.length,fr=[...sc],need=aptNeed(n);
   for(let i=0;i<n;i++){const p=newPlayer(20,1,need[i]);freshStats(p,S.rk);S.players.push(p);fr.push(p);}
   S.frNew=fr.map(p=>p.id);S.scN=sc.map(p=>p.id);S.rkTop=S.rk;
@@ -6077,7 +6078,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='06e1efb705',t0=Date.now();let at=0;
+<script>(()=>{const V='5856fccf28',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
