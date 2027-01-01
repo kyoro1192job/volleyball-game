@@ -6047,5 +6047,15 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 }
 </script>
 
+<style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
+<script>(()=>{const V='ecff9da67a',t0=Date.now();let at=0;
+const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
+async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
+  let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
+  if(!/^[0-9a-f]{10}$/.test(v)||v===V)return;
+  let d=null;try{d=sessionStorage.getItem('upd')}catch(e){}if(d===v)return;/* tried already: never go round in circles */
+  const c=document.body.classList;if(Date.now()-t0<10000&&!c.contains('hasnav')&&!c.contains('inmatch')){go(v);return;}
+  const b=document.createElement('button');b.id='upd';b.textContent='新しい版があります（押すと更新）';b.onclick=()=>go(v);document.body.append(b);}
+chk();addEventListener('pageshow',chk);document.addEventListener('visibilitychange',chk);setInterval(chk,300000);})();</script>
 </body>
 </html>
