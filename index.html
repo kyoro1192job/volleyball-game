@@ -2121,8 +2121,8 @@ async function playCard(i){
     if(tdu===-1||S.turn!==T)return;
   }
   if(c.one){
-    const ps=[...S.players].filter(p=>(!c.sk||(p.sk||[]).length<SKMAX)&&(!c.wa||p.id!==S.ace)&&(!c.mu1||motOf(p)<3)).sort((a,b)=>L7().indexOf(b.id)-L7().indexOf(a.id)||ovr(b)-ovr(a));
-    if(!ps.length){toast(c.mu1?'全員のモチベーションがもう最高だ':'対象にできる部員がいない');return;}
+    const ps=[...S.players].filter(p=>(!c.sk||(p.sk||[]).length<SKMAX)&&(!c.wa||p.id!==S.ace)&&(!c.mu1||motOf(p)<3)&&(!c.gen||!p.gen)).sort((a,b)=>L7().indexOf(b.id)-L7().indexOf(a.id)||ovr(b)-ovr(a));
+    if(!ps.length){toast(c.mu1?'全員のモチベーションがもう最高だ':c.gen?'全員がもう天才だ':'対象にできる部員がいない');return;}
     busy=true;
     pid=await ask(`<h2>${esc(c.n)}</h2><p>${esc(descOf(c))}</p><p class="hint">対象の部員を選ぼう</p>`,[...ps.map(p=>({t:`<span class="fw">${face(p,36)}</span><span><b>${esc(p.name)}</b><small>${c.hpOne?`${slotOf(p).s} 体力 ${hpBar(p)} <b>${p.hp}/${HPMAX}</b>`:c.mu1?motLine(p):`${slotOf(p).l}・${PERS[p.per].n}${p.gen?'・天才':''}`}</small></span>${RK(ovr(p))}`,v:p.id,cls:'prow'})),{t:'やめる',v:-1,cls:'ghost'}],'plist2');
     busy=false;
@@ -2147,9 +2147,9 @@ async function playCard(i){
   const reps=c.t==='tr'&&T.rep?2:1;if(c.t==='tr')T.rep=0;
   const nxNow=c.t==='tr'&&T.nx?T.nx:1;if(c.t==='tr')T.nx=0;
   /* what this card changed is told at once. T.up, T.apu: the levels and aptitudes it brought; T.lv: all the levels of the turn */
-  const by=f=>Object.fromEntries(S.players.map(p=>[p.id,f(p)])),hp0=by(p=>p.hp),mo0=by(motOf);T.up={};T.apu=[];
+  const by=f=>Object.fromEntries(S.players.map(p=>[p.id,f(p)])),hp0=by(p=>p.hp),mo0=by(motOf);T.up={};T.apu=[];T.gn=null;
   for(let r=0;r<reps;r++)cardEffect(c,pid,T,nxNow);
-  const ms=chgMsgs({up:T.up,apu:T.apu,hp0,mo0});T.lv=(T.lv||0)+upSum(T.up);
+  const ms=chgMsgs({up:T.up,apu:T.apu,gn:T.gn,hp0,mo0});T.lv=(T.lv||0)+upSum(T.up);
   if(c.rep)T.rep=1;
   if(c.nx)T.nx=c.nx;
   fxCard();save();render();
@@ -2163,7 +2163,7 @@ function cardEffect(c,pid,T,nx){
   if(c.x)tg.forEach(p=>Object.entries(c.x).forEach(([k,v])=>g(p,k,v)));
   if(c.key){const p=tg[0];KEYST[p.pos].forEach(k=>g(p,k,c.key));}
   if(c.t==='tr')tg.forEach(p=>{if(p&&p.fo)g(p,p.fo,FOCUS.ex);if(p)aptTrain(p,T);});
-  if(c.gen&&tg[0])tg[0].gen=true;
+  if(c.gen&&tg[0]){tg[0].gen=true;T.gn=tg[0].id;addLog(`${tg[0].name}が「天才」になった`);}
   if(c.sk&&tg[0]){const k=rollSkill(tg[0]);if(addSkill(tg[0],k)){addLog(`${tg[0].name}が「${SKL[k].n}」を覚えた`);toast(`${tg[0].name}が特殊能力「${SKL[k].n}」を覚えた！`);sfx('learn');}}
   const hb=has('bag')?1:0;/* recovery wear: every recovery card heals 1 more */
   if(c.hp)S.players.forEach(p=>p.hp=Math.min(HPMAX,p.hp+c.hp+hb));
@@ -2279,6 +2279,7 @@ function chgMsgs(T){
   const l7=L7(),nm=shortNm,out=[],hp0=T.hp0||{},ap=(T.apu||[]).filter(Array.isArray);
   [...S.players].sort((a,b)=>(l7.includes(b.id)-l7.includes(a.id))||b.grade-a.grade).forEach(p=>{
     const u=(T.up||{})[p.id]||{},L=[...STK.filter(k=>u[k]).map(k=>[`${nm(p)}の${STN[k]}が${u[k]}上がった。`]),...ap.filter(a=>a[0]===p.id).map(a=>[nm(p)+a[1]])],mo=motOf(p)-((T.mo0||{})[p.id]??motOf(p));
+    if(T.gn===p.id)L.unshift([`${nm(p)}が「天才」になった！`,2]);
     if(mo)L.push([`${nm(p)}のモチベーションが${mo>0?'上':'下'}がった。`,mo<0?1:2]);
     out.push(...L);});
   const by=f=>S.players.filter(p=>p.id in hp0&&f(p.hp-hp0[p.id])),dn=by(d=>d<0),hu=by(d=>d>0),who=L=>L.length>1?'複数人':nm(L[0]);
@@ -5053,10 +5054,12 @@ function drawGym(dt){
   {const V=G.ven;V.sd[0].visible=V.sd[1].visible=true;V.front.visible=false;V.roof.visible=true;}
   G.upx.value=2*Math.tan(c.fov*Math.PI/360)/h*.5;G.r.render(G.sc,c);c.clearViewOffset();
 }
-/* a touch beside the cards takes away what lies over the practice, the next one brings it back */
+/* a touch on the practice itself takes away what lies over it, the next one brings it back. Not within GYGAP ms of another touch: those are the last taps on a message that has just closed */
+const GYGAP=600;let ckAt=-1e9,ckGap=0;
+document.addEventListener('click',()=>{const t=performance.now();ckGap=t-ckAt;ckAt=t;},true);
 function gySee(v){GY.see=v?1:0;document.body.classList.toggle('gymsee',!!v);}
 document.addEventListener('dblclick',e=>{if(!e.target.closest('input,textarea'))e.preventDefault();});
-document.addEventListener('click',e=>{if(!GY.on)return;if(GY.see){if(!e.target.closest('.top,nav.bn'))gySee(0);}else if(e.target.matches('.main.home,.deckp,.hcards,.dleft,.dright'))gySee(1);});
+document.addEventListener('click',e=>{if(!GY.on)return;if(GY.see){if(!e.target.closest('.top,nav.bn'))gySee(0);}else if(ckGap>=GYGAP&&e.target.matches('.main.home'))gySee(1);});
 /* the little stage of the look editor, drawn with the renderer of the match */
 function mkPv(g){
   const T=THREE,sc=new T.Scene();sc.background=new T.Color('#8fd3f2');
@@ -5582,8 +5585,10 @@ function drawAll(){auBar();
   const tabs=[['home','ホーム'],['team','部員'],['deck','デッキ'],['order','編成'],['shop','ショップ'],['rec','記録']];
   app.innerHTML=header()+v()+`<nav class="bn">${tabs.map(([k,n])=>`<button class="${k===tab?'on':''}" data-act="tab" data-t="${k}">${NICO[k]||''}${n}</button>`).join('')}</nav>`;
 }
+/* MGAP: ms in which a dialog that has just opened takes no press: the second tap of a quick double tap would choose what came up under the finger */
+const MGAP=450;let mAt=0;
 function showModal(html,btns,cls){
-  mcb=btns;
+  mcb=btns;mAt=performance.now();
   modalEl.innerHTML=`<div class="box ${cls||''}" role="dialog" aria-modal="true">${html}<div class="row">${btns.map((b,i)=>`<button class="${b.cls||(i===0&&btns.length<4?'big':'ghost')}" data-act="mb" data-i="${i}">${b.t}</button>`).join('')}</div></div>`;
   modalEl.hidden=false;if(/fpick/.test(cls))fit(modalEl.firstChild);else if(cls==='nws')fit(modalEl.querySelector('.nwb'));else fitRes();
   modalEl.querySelector('button')?.focus({preventScroll:true});
@@ -5993,6 +5998,7 @@ document.addEventListener('click',e=>{
   if(a==='lko'){openLook(b.dataset.id);return;}
   if(LK&&a.startsWith('lk')){if(a!=='lkk')sfx('ui',.7);lookClick(a,b);return;}
   if(a==='mb'){
+    if(e.isTrusted&&performance.now()-mAt<MGAP)return;
     /* two: the first press only picks it, the second one on the same button counts */
     if(mcb[+b.dataset.i]?.two&&!b.classList.contains('pk')){modalEl.querySelectorAll('.pk').forEach(e=>{e.classList.remove('pk');e.setAttribute('aria-pressed','false');});b.classList.add('pk');b.setAttribute('aria-pressed','true');return;}
     modalEl.hidden=true;const f=mcb[+b.dataset.i]?.f;mcb=[];f&&f();return;}
@@ -6078,7 +6084,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='5856fccf28',t0=Date.now();let at=0;
+<script>(()=>{const V='63fc568cda',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
