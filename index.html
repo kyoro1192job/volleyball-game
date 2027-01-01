@@ -238,10 +238,10 @@ body.inmatch{overflow:hidden}
 .prv .prs .fcourt{aspect-ratio:auto;width:100%;height:100%;max-width:none;margin:0;box-shadow:none;border-radius:0}.prs.op .crt{left:4%;right:20%;border-right:3px solid #fff;border-left:0;transform:none;background:linear-gradient(270deg,transparent 66%,#fff 66% calc(66% + 2px),transparent 0),#e8743b}.prs .crt{right:0}.prs.op .crt{left:0}
 .prs .net{right:0;width:4px}.prs.op .net{right:auto;left:0}
 .prv .fc{min-height:0;min-width:50px}.prv .fc b{font-size:11px}
-.prb{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding:3px 8px 0}.prv .sbt .fp,.prv .sbt .fp .face{width:24px;height:24px}.prv .sbt b{font-size:10px}.prv .sbt .fr{font-size:9px;left:auto;right:-10px}.prv .sbt .rk{font-size:10px;right:-9px}.prv .sbt .md{width:14px;height:14px;font-size:9px}.prv .fc .rbg{left:-14px;bottom:2px}.prv .fc .ra+.rcp{left:0;bottom:-4px}
+.prb{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding:3px 8px 0}
 .tbk{position:absolute;right:14px;top:12px;min-height:0;padding:4px 12px;font-size:13px;border:2.5px solid var(--ink);background:#fff;color:var(--ink)}
 @media(orientation:portrait){.tbk{top:auto;right:auto;left:16px;bottom:18px}}
-.prf{grid-area:f;display:flex;gap:8px;align-items:center;justify-content:flex-end}.prf button{min-height:0;padding:6px 14px;font-size:14px}.prf .big{padding:7px 22px}
+.prf{grid-area:f;display:flex;gap:8px;align-items:center;justify-content:flex-end}.prf button{min-height:0;padding:6px 14px;font-size:14px}.prf .big{padding:7px 22px}@media(orientation:landscape){.prf button,.prf .big{white-space:nowrap;padding-inline:14px}}
 @media(orientation:portrait){.mordw>.prv{grid-template:"title" auto "a" minmax(0,1fr) "b" minmax(0,1fr) "f" auto/minmax(0,1fr)}.prf{flex-wrap:wrap}}
 .fhp{display:block;width:80%;height:4px;border-radius:2px;background:#0007;overflow:hidden;margin-top:1px}.fhp>i{display:block;height:100%}
 
@@ -506,10 +506,14 @@ body.inmatch .top{display:none}
 .sc2 .big{font-size:15px;padding:6px 12px}
 .lhd{background:#1f7a5c;color:#fff;border-radius:3px;padding:0 4px;font-weight:800;font-size:.92em;display:inline!important}.gen{background:var(--yl);color:#1a2744;border-radius:3px;padding:0 6px;font-weight:800}
 .box.pick,.box.wide,.box.plist2{max-width:min(760px,96vw)}
-.box.fresh{max-width:min(900px,98vw);padding:12px 14px;align-self:start;display:grid;grid-template:auto auto auto minmax(0,1fr)/minmax(0,1fr);overflow:hidden}.box.fresh .row{grid-row:3;margin:4px 0}.box.fresh .frg{grid-row:4;overflow:hidden auto;overscroll-behavior:contain;align-content:start}/* the buttons above the cards, always in the same place */.frg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:6px 0}.frt{background:var(--soft);border-radius:4px;padding:5px 6px;display:grid;gap:3px;min-width:0}.frh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px;align-items:center}.frh b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frh small,.frt>small{display:block;font-size:11px;color:var(--mut);line-height:1.25}.frs{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:2px 4px}.frs i{font-style:normal;font-size:11px;display:flex;align-items:center;gap:2px}
-@media(orientation:landscape) and (max-height:600px){.box.fresh{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;column-gap:10px;padding:8px 10px}.box.fresh h2{font-size:17px;margin:0}.box.fresh .hint{margin:2px 0}.box.fresh .row{grid-area:1/2/3/3;margin:0;flex-wrap:nowrap}.box.fresh .row button{padding-block:6px}.box.fresh .frg{grid-area:3/1/4/3;grid-template-columns:repeat(5,minmax(0,1fr));margin:6px 0 0}.frt .fw .face{width:32px;height:32px}.s2r{display:grid;grid-template-columns:1fr 1fr;gap:6px}.s2r .sitem{min-width:0}.s2r .sitem .big{padding:4px 10px;font-size:14px}.prq .row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.prq .row button{min-height:0;height:28px;line-height:1;margin:0}.prq .pfb{padding:0 2px;font-size:13px;background:#efe9dc;border-radius:3px;white-space:nowrap}.prq .pfx{grid-column:-4/-1}.pvis{display:inline-block;font-style:normal;background:var(--tl);color:#fff;border-radius:50%;width:15px;height:15px;line-height:15px;font-size:10px;text-align:center;margin-left:2px;vertical-align:1px}.pok{font-style:normal;color:var(--or2);font-size:11px;margin-left:2px}.frt .scd{color:var(--yl)!important;font-weight:800}}
+.box.fresh{max-width:min(900px,98vw);padding:12px 14px;align-self:start;display:grid;grid-template:auto auto auto minmax(0,1fr)/minmax(0,1fr);overflow:hidden}.box.fresh .row{grid-row:3;margin:4px 0}.box.fresh .frg{grid-row:4;min-height:0;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;align-content:start}/* the buttons above the cards, always in the same place */.frg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0}.frt{background:var(--soft);border-radius:3px;padding:5px 7px;display:grid;gap:4px;min-width:0;align-content:start}.frh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center}.frh .fw .face{display:block;width:36px;height:36px}.frn{display:grid;white-space:nowrap}.frn b{font-size:15px;line-height:1.25}.frn small{font-size:11px;line-height:1.25;color:var(--mut)}.frh>.rk{display:flex;align-items:center;gap:4px;padding:2px 7px;font-size:15px}.frh>.rk small{font-size:13px;line-height:1;opacity:1;margin:0}
+.frs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.frs i{display:block;font-style:normal;text-align:center;min-width:0}.frs i>small{display:block;font-size:9.5px;line-height:1.2;color:var(--mut);white-space:nowrap;letter-spacing:-.06em}.frs .rk{display:block;min-width:0;padding:0;font-size:12px;line-height:1.35;border-radius:3px}.frs .rk em{font-style:normal;margin-left:4px;font-size:13px}
+.frt .apb{gap:2px}.frt .apb i{grid-template-columns:1fr}.frt .apb .fr,.frt .apb .rk{font-size:10.5px;line-height:1.3}.frf{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;font-size:10.5px;line-height:1.3;color:var(--mut)}.frf b{font-size:10px;padding:0 4px;margin:0;line-height:1.4}.frf .scd{font-size:11px;color:#b3261e;font-weight:800}
+@media(orientation:landscape) and (max-height:600px){.box.fresh{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto;column-gap:10px;padding:8px 10px}.box.fresh h2{font-size:17px;margin:0}.box.fresh .hint{margin:2px 0}.box.fresh .row{grid-area:1/2/3/3;margin:0;flex-wrap:nowrap}.box.fresh .row button{padding-block:6px}.box.fresh .frg{grid-area:3/1/4/3;gap:5px;margin:4px 0 0}.frt{padding:3px 6px;gap:2px}.frh .fw .face{width:30px;height:30px}.frt .frs{gap:1px 3px}.frt .frs i>small{line-height:1.1}.frt .frs .rk{line-height:1.2}.frt .apb .fr,.frt .apb .rk{font-size:10px;line-height:1.15}.frf{line-height:1.15}.frn b{line-height:1.15}.frn small{font-size:10px;line-height:1.15}.s2r{display:grid;grid-template-columns:1fr 1fr;gap:6px}.s2r .sitem{min-width:0}.s2r .sitem .big{padding:4px 10px;font-size:14px}.prq .row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.prq .row button{min-height:0;height:28px;line-height:1;margin:0}.prq .pfb{padding:0 2px;font-size:13px;background:#efe9dc;border-radius:3px;white-space:nowrap}.prq .pfx{grid-column:-4/-1}.pvis{display:inline-block;font-style:normal;background:var(--tl);color:#fff;border-radius:50%;width:15px;height:15px;line-height:15px;font-size:10px;text-align:center;margin-left:2px;vertical-align:1px}.pok{font-style:normal;color:var(--or2);font-size:11px;margin-left:2px}}
 @media(orientation:portrait){.box.fresh{max-height:calc(var(--vh) - 32px)}.box.fresh h2{font-size:20px;margin:0}.box.fresh .hint{font-size:13px;margin:2px 0}}
-@media(orientation:landscape) and (max-height:600px) and (max-width:780px){.box.fresh .frs{grid-template-columns:auto auto;justify-content:space-evenly;gap:0 4px}.box.fresh .hint{font-size:12px}.box.fresh .frh{gap:3px}.box.fresh .frh .fw .face{width:26px;height:26px}.box.fresh .frh b{font-size:12px;letter-spacing:-.05em}.box.fresh .row button{padding-inline:10px;font-size:14px}.box.fresh .frt{padding:4px}}
+@media(orientation:landscape) and (max-height:600px) and (max-width:780px){.box.fresh .hint{font-size:12px}.box.fresh .row button{padding-inline:10px;font-size:14px}}
+@media(orientation:landscape) and (max-height:600px) and (max-width:780px),(orientation:portrait){.frt{padding:3px 4px}.frh{gap:3px}.frh .fw .face{width:24px;height:24px}.frn{display:contents}.frn b{grid-area:1/2;font-size:12px;letter-spacing:-.06em;white-space:nowrap}.frn small{grid-area:2/1/3/4;font-size:10.5px}.frh>.rk{grid-area:1/3;display:grid;gap:0;padding:1px 4px;font-size:12px;line-height:1.1;text-align:center}.frh>.rk small{font-size:10.5px}.frs i>small{font-size:9px;letter-spacing:-.1em}.frt .apb{gap:1px}}
+@media(orientation:portrait){.frt{padding:5px}.frg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .box.pick .row{justify-content:center;flex-wrap:wrap;gap:12px}
 .box.fpick{max-width:min(860px,96vw)}.box.fpick h2{margin:0}.box.fpick .hint{margin:2px 0 8px}.box.fpick .row{flex-wrap:wrap;gap:8px}
 .fpk{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 8px}
@@ -595,15 +599,13 @@ html,body{overscroll-behavior:none}*{touch-action:manipulation}/* two quick taps
 .md.c0{background:#8e5bd6}.md.c1{background:#3a86ff}.md.c2{background:#f2d24b}.md.c3{background:#f59f3a}.md.c4{background:#e63946}
 .pd2{background:var(--soft);border-radius:4px;padding:8px}
 .pdh{display:flex;align-items:center;gap:6px}.pdh .gy{color:var(--or);font-size:18px}.pdh .gy small{font-size:12px}.pdh .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pdm{font-size:12px;color:var(--mut);margin:6px 0 0}
 .pd2 .hint{margin:4px 0 0;font-size:12px}
 @media(orientation:landscape) and (max-height:600px){
 .sbt{padding:3px 0 2px}.sbt .fp,.sbt .fp .face{width:30px;height:30px}
-.pd2{padding:6px}.pdm{margin-top:4px}
+.pd2{padding:6px}
 }
 
 /* formation: a white sheet, the players like magnets on a tactics board */
-.ord .fc{box-shadow:0 2px 0 #1a274455}
 @media(orientation:landscape) and (max-height:600px){
 }
 
@@ -715,13 +717,12 @@ nav.bn button{font-size:12px;padding:2px}
 .ptile.on{background:#fff0b3;box-shadow:0 0 0 3px var(--ink)}
 .pd2 .apb{margin-top:5px}.pd2 .stg{margin-top:6px;gap:5px 8px}.pd2 .sta{grid-template-columns:minmax(0,1fr) 18px 24px;gap:2px 2px}.pd2 .sta>span{font-size:11px}.pd2 .sta .sic{display:none}.pd2 .sta .rk{font-size:12px;line-height:16px}.pd2 .sta em{font-size:14px}.pd2 .stb{height:5px}.pd2 .apb{gap:3px}.pd2 .apb .fr,.pd2 .apb .rk{font-size:11px;line-height:16px}
 @media(orientation:landscape) and (max-height:600px){.tdet{gap:5px}.box.pbox{padding:10px 16px}.pbox .row{margin-top:4px}.pbox .row .big{min-height:0;padding:5px 20px;font-size:15px}.dln:not(.dl2){grid-template-columns:auto 1fr;gap:6px;align-items:center}.tdet .ph .fw,.tdet .ph .fw .face{width:40px;height:40px}.tdet .ph .phn>b{font-size:16px}.tdet .skc{font-size:10px;line-height:1.4}}
-.frh small{white-space:nowrap}.frh .lhd{font-size:9px;padding:0 3px}.frt .ova{padding:3px 5px;gap:0 3px}.frt .ova b{font-size:15px;color:inherit}.frt .ova em{font-size:12px}.frt .ova small{display:none}.frs .rk{display:inline-flex;align-items:center;justify-content:center;min-width:32px;padding:0 2px;font-size:12px;line-height:17px;border-radius:3px}.frs .rk small{font-size:11.5px;margin-left:2px;opacity:1}.frt .apb{gap:3px}.frt .apb i{grid-template-columns:1fr}.frt .apb .fr,.frt .apb .rk{font-size:10px;line-height:13px}
 @media(min-width:781px) and (max-width:1000px){.mgs{gap:3px}.mgb{gap:3px;padding:1px 4px 1px 2px}.mgb:not(.mgc){flex:none}.mgc{min-width:66px;margin-right:3px}.mgb b{font-size:11px}.mgb .face{width:22px;height:22px}}
 @media(orientation:landscape) and (max-height:340px){.tdet{gap:3px}.tdet .ph .fw,.tdet .ph .fw .face{width:28px;height:28px}.phn{gap:1px}.ova small{display:none}.dsm>span{padding:1px 4px;gap:0}body .tside{padding:5px 8px!important}.tdet .sta{padding:1px 4px}.tdet .stg{gap:1px 4px}.sta em{font-size:15px}.sta .rk{line-height:15px}.stb{height:4px}.tdet{position:relative}.dl2{display:block}.dl2>small{display:none}.dsk{gap:2px 3px}.tdet .skc{font-size:9.5px;line-height:1.35;padding:0 5px;letter-spacing:-.04em}.tdet .lkb{grid-area:auto;position:absolute;right:62px;top:0;padding:1px 6px;font-size:10px;white-space:nowrap}.pbox .row .big{padding:3px 18px;font-size:14px}.ptg{grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:4px}.ptile{grid-template-columns:17px minmax(0,1fr) 17px;grid-template-rows:14px 14px auto 5px;padding:1px 1px 2px}.ptile .face{width:26px;height:26px}.ptile .fr,.ptile .rk{font-size:9px;line-height:13px}.ptile .md.mot,.ptile .tgn{width:13px;height:13px;font-size:8px}.ptile>b{font-size:11px}.ptile>b small{font-size:9px}}
 /* what gives way on narrow, on very low and on upright screens */
 @media(orientation:landscape) and (max-width:740px){.hs .rlb{display:none}.vtabs button{padding:4px 9px;font-size:14px}.scards .cc{zoom:.74}.scards .big{padding:4px 8px;font-size:12px}.sitem{gap:5px}.s2r .sitem .big{padding:4px 6px;font-size:12px}.prf button,.prf .big{padding:6px 11px;font-size:13px;white-space:nowrap}.prf .ofv{padding:0;font-size:11.5px}.prf .ofv span{display:none}.cvh h2{font-size:14px!important}.title h1{font-size:42px}.tform{padding-inline:10px}.tf2 label{font-size:11.5px;letter-spacing:-.04em}.tf2 input,.tf2 .pkb{padding-inline:6px;font-size:16px}.pfn{font-size:11px;letter-spacing:-.03em;white-space:nowrap}.ttl{flex-wrap:wrap;justify-content:flex-start;gap:0 4px}.ttl b:not(:first-child){display:block}.ttl .tlk{min-height:22px}}
-@media(orientation:landscape) and (max-height:350px){.ord .fc{min-height:0;padding:1px;line-height:1}.ord .fc .fp,.ord .fc .fp .face{width:24px;height:24px}.ord .fc b{font-size:11px}.prv .fc .fp,.prv .fc .fp .face{width:20px;height:20px}.prv .fc b{font-size:10px}.fc .fr,.fc .rk{font-size:10px!important}.fc .md{width:15px;height:15px}.fin .res.win h2,.res h2{font-size:26px}.mcenter{padding-top:40px}.res{padding:6px}.res p{margin:2px 0;font-size:14px}.mvp{margin:2px 0}.tform h2,.tcont p:not(.ts){display:none}.tform{gap:3px;padding-block:6px 2px}.tform .tcont .big{padding:5px 22px}.tcont{padding-bottom:5px;gap:2px}.tlk{min-height:26px}.tf2 input,.tf2 .pkb{height:32px}}
-@media(orientation:portrait){.ord .fc{min-height:0;padding:1px}.ord .fc .fp,.ord .fc .fp .face{width:32px;height:32px}.ord .fc b{font-size:12px}.prv .fc .fp,.prv .fc .fp .face{width:28px;height:28px}.prv .fc b{font-size:11px;line-height:1}.tourp .vs{grid-template-columns:minmax(0,1fr);gap:2px}.scards .cc{zoom:.68!important}.scards .big{font-size:12px;padding:6px 8px}.otitle{font-size:17px}}
+@media(orientation:landscape) and (max-height:350px){.fin .res.win h2,.res h2{font-size:26px}.mcenter{padding-top:40px}.res{padding:6px}.res p{margin:2px 0;font-size:14px}.mvp{margin:2px 0}.tform h2,.tcont p:not(.ts){display:none}.tform{gap:3px;padding-block:6px 2px}.tform .tcont .big{padding:5px 22px}.tcont{padding-bottom:5px;gap:2px}.tlk{min-height:26px}.tf2 input,.tf2 .pkb{height:32px}}
+@media(orientation:portrait){.tourp .vs{grid-template-columns:minmax(0,1fr);gap:2px}.scards .cc{zoom:.68!important}.scards .big{font-size:12px;padding:6px 8px}.otitle{font-size:17px}}
 /* 自動プレイ: --vh is the height left above its strip at the bottom */
 /* scouting: one prospect a row, only the list scrolls */
 .box.scq{display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden;padding:12px 12px 10px}.scq .hint{margin:0 0 6px}.scq .row{margin-top:8px}.scq .row .hide{display:none}.scq .row .ghost{padding:6px 14px}
@@ -759,7 +760,7 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 @media(orientation:landscape) and (max-height:350px){.box.mvs{padding:12px 16px}.mvs .row{margin-top:8px}}
 @media(orientation:portrait){.box.mvq{padding:12px}.mvq .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}.mvq .row button{min-height:40px;margin:0;padding:2px 0;font-size:14px;line-height:1.15}.mvq .pfb{background:#efe9dc;border-radius:3px}.mvq .pfb small{display:block;margin:0}.mvq .row .pfx{grid-column:-4/-1}}
 .box.pkbox{max-width:min(760px,96vw);width:100%;padding:12px 14px}.pkh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.pkh h2{margin:0;color:var(--tl)}.pkh button{min-height:36px;padding:3px 14px}
-.pkbox h3{margin:8px 0 4px;font-size:13px;color:var(--mut)}.pkg{display:grid;gap:4px}.pkg button{min-height:0;padding:5px 2px;background:#efe9dc;border:0;border-radius:3px;display:grid;justify-items:center;gap:1px;font-size:14px;line-height:1.25;white-space:nowrap}.pkg small{font-size:12px;color:var(--mut)}.pkg button.on{background:var(--yl);color:var(--ink)}.pkg button.on small{color:var(--ink)}.pkg button:disabled{opacity:.45}
+.pkbox h3{margin:8px 0 4px;font-size:13px;color:var(--mut)}.pkg{display:grid;gap:4px}.pkg button{min-height:0;padding:5px 2px;background:#efe9dc;border:0;border-radius:3px;display:grid;justify-items:center;gap:1px;font-size:14px;line-height:1.25;white-space:nowrap}.pkg small{font-size:12px;color:var(--mut)}.pkg button.on{background:var(--yl);color:var(--ink)}.pkg button.on small{color:var(--ink)}.pkg button:disabled{opacity:.45}.pkg button.rc{position:relative;box-shadow:inset 0 0 0 2px var(--or)}.pkg em{position:absolute;right:4px;top:-8px;background:var(--or);color:#fff;font-style:normal;font-weight:800;font-size:10px;line-height:1;padding:3px 4px;border-radius:3px}
 .pkp{grid-template-columns:repeat(10,minmax(0,1fr))}.pk3{grid-template-columns:repeat(3,minmax(0,1fr))}.pk5{grid-template-columns:repeat(5,minmax(0,1fr))}.pk1{margin-top:8px}
 @media(orientation:portrait){.pkp{grid-template-columns:repeat(5,minmax(0,1fr))}.pkg button{padding:7px 2px}}
 @media(max-height:350px){.box.pkbox{padding:8px 10px}.pkh{margin-bottom:4px}.pkg{gap:3px}.pkg button{padding:3px 2px;font-size:13px}.pkbox h3{margin:4px 0 2px}.pk1{margin-top:5px}}
@@ -768,20 +769,34 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 .ord{display:grid;gap:8px;grid-template:"title" auto "court" auto "side" auto/minmax(0,1fr);background:#fff;border-radius:4px;padding:8px;color:var(--ink)}
 .otitle{grid-area:title;display:flex;align-items:center;gap:10px;color:var(--tl);padding:0 4px;font-weight:900;font-size:18px;line-height:1.3;min-width:0}.otitle small{font-size:13px;color:var(--mut);white-space:nowrap}.osp{flex:1}.otitle>b{font-weight:900;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.otitle .swm{color:#c8102e}.otitle button,.otitle small{flex:none;white-space:nowrap}.otitle .ghost.obk{background:#fff;color:var(--ink)}.otitle .qbtn{margin:0}
 .ocourt{grid-area:court;min-width:0;min-height:0}.oside{grid-area:side;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px}.oside h3{margin:0;font-size:14px;color:var(--mut)}
-.ord .fcourt{box-shadow:none;border-radius:2px;margin:0;max-width:none}.ord .ocourt .fc{width:20%;box-shadow:0 2px 0 #1a274455}
+.ord .fcourt{box-shadow:none;border-radius:2px;margin:0;max-width:none}.ord .ocourt .fc{width:20%;box-shadow:0 2px 0 #1a274440}
+/* a player on the 編成 screens: the position at the top left, the rank at the top right, the condition under the position, ace and captain under the rank */
+.ord :is(.fc,.sbt){min-height:0;padding:1px 0;gap:0;border-width:2px;border-radius:4px;line-height:1.2}.ord .sbt{position:relative;background:var(--soft)}
+.ord :is(.fc,.sbt) .fp{position:static;width:auto;height:auto}.ord :is(.fc,.sbt) .fp .face{width:34px;height:34px;background:none}.ord :is(.fc,.sbt)>b{font-size:12px;color:var(--ink)}
+.ord .fp :is(.fr,.rk){top:0;bottom:auto;min-width:0;padding:0 3px;font-size:10px;line-height:14px;border-radius:2px}.ord .fp .fr{left:0;right:auto}.ord .fp .rk{right:0}
+.ord .fp .md{left:0;top:17px;width:15px;height:15px;box-shadow:none}.ord .fp .rbg{left:auto;right:0;top:16px;bottom:auto;width:16px;height:16px;border-width:1.5px}.ord .fp .ra+.rcp{top:31px;left:auto}
+.ord .fc.mis{border-color:#d1495b}.ord .fc.on{border-color:var(--yl)}.ord .sbt.on{background:#fff0b3;border-color:var(--yl);box-shadow:0 0 0 2px var(--yl)}.ord :is(.fc,.sbt).sw{border-color:#ff4d6d;box-shadow:0 0 0 3px #ff4d6d}
+.ord .ocourt .fc .fp .face{width:40px;height:40px}.ord .ocourt .fc>b{font-size:14px}.ord .ocourt .fp :is(.fr,.rk){font-size:12px;line-height:16px}.ord .ocourt .fp .md{top:19px;width:17px;height:17px}.ord .ocourt .fp .rbg{top:18px}.ord .ocourt .fp .ra+.rcp{top:35px}
+.prv.prv :is(.fc,.sbt){line-height:1.1}.prv.prv .fp :is(.fr,.rk){padding:0 2px;font-size:9px;line-height:12px}.prv.prv .fp .md{top:13px;width:13px;height:13px;font-size:9px}.prv.prv .fp .rbg{top:13px;width:14px;height:14px;font-size:8px}.prv.prv .fp .ra+.rcp{top:26px}.prv.prv .fc .fp .face{width:30px;height:30px}.prv.prv .sbt .fp .face{width:24px;height:24px}.prv.prv .fc>b{font-size:11px}.prv.prv .sbt>b{font-size:10px}
+@media(orientation:landscape) and (max-height:350px){.prv.prv .fc .fp .face{width:18px;height:18px}.prv.prv .fc>b{font-size:10px;line-height:1}.prv.prv .fp :is(.fr,.rk){font-size:8px;line-height:10px}.prv.prv .fp .md{top:11px;width:12px;height:12px}.prv.prv .fp .rbg{top:11px;width:13px;height:13px}}
+@media(orientation:portrait){.prv.prv .fc .fp .face{width:28px;height:28px}.prv.prv .fc>b{line-height:1}.ord:not(.prv) .ocourt .fc{line-height:1.1}.ord:not(.prv) .ocourt .fc .fp .face{width:30px;height:30px}.ord:not(.prv) .ocourt .fc>b{font-size:12px}.ord:not(.prv) .ocourt .fp :is(.fr,.rk){font-size:10px;line-height:14px}.ord:not(.prv) .ocourt .fp .md{top:15px;width:15px;height:15px}.ord:not(.prv) .ocourt .fp .rbg{top:15px}.ord:not(.prv) .ocourt .fp .ra+.rcp{top:30px}}
 .fcourt .sv1{position:absolute;left:22%;bottom:1px;font-size:12px;font-weight:800;color:#fff;background:#0005;border-radius:3px;padding:0 6px}
 .rotbar{position:absolute;left:0;bottom:4px;width:20%;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:0 4px;color:#fff;text-align:center}.rotbar b{grid-column:1/-1;font-size:15px;line-height:1.2}.rotbar button{min-height:0;height:30px;padding:0;background:#fff;color:var(--tl);border-radius:3px;font-size:13px}
-.sbg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-top:4px}.ord .sbt{background:none;padding:3px 0 1px;gap:1px}.ord .sbt b{font-size:12px;color:var(--ink)}.oside .vtabs{align-self:stretch}.oside .vtabs button{flex:1;padding:3px 4px;min-height:34px;font-size:14px}
-.ord .pd2 .hint .fhp{width:100%;margin-top:2px}.ord .pd2 .skr{margin:4px 0 0;gap:2px 3px}.pd2 .skc.gen{background:var(--yl);color:#1a2744;font-weight:800}.ord .pd2 .skc{font-size:10px;line-height:1.35;padding:0 5px}
-.ord .pd2{padding:6px 8px}.ord .pdm,.ord .pd2 .sta .stb{display:none}.ord .pdh .gy{font-size:15px}.ord .pd2 .stg{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 9px}.ord .pd2 .sta{grid-template-columns:minmax(0,1fr) 16px 20px}.ord .pd2 .sta>span{font-size:10px;letter-spacing:-.05em}.ord .pd2 .sta .rk{min-width:0;padding:0}
+.sbg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:2px}.oside .vtabs{align-self:stretch}.oside .vtabs button{flex:1;padding:3px 4px;min-height:34px;font-size:14px}
+.pd2 .skc.gen{background:var(--yl);color:#1a2744;font-weight:800}.ord .pd2 .skc{font-size:9.5px;line-height:14px;padding:0 4px;letter-spacing:-.04em}
+.ord .pd2{padding:6px 8px;display:grid;gap:5px}.ord .pdh .gy{font-size:14px}.ord .pdh .gy small{font-size:11px}.pdo{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:12px}.pdo .rk{min-width:20px;padding:0 3px;font-size:12px;line-height:1.35}.pdo .md{position:static;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-style:normal;line-height:1}.ord .pd2 .stg{margin:0;gap:2px 12px}.ord .pd2 .sta{grid-template-columns:5.3em minmax(0,1fr) 16px 20px;gap:0 4px;font-size:11px}.ord .pd2 .sta>span{letter-spacing:-.04em}.ord .pd2 .sta .rk{grid-area:1/3;min-width:0;padding:0;font-size:11px;line-height:15px}.ord .pd2 .sta em{grid-area:1/4;font-size:13px}.ord .pd2 .stb{grid-area:1/2;height:7px}.ord .pd2 .apb{margin:0}
 .swb{flex:none;min-height:0;padding:3px 8px;font-size:12.5px;background:var(--tl);color:#fff;border-radius:3px;white-space:nowrap}.swb.on{background:#c8102e}
 .otac{display:grid;gap:12px}.otac .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.otac .seg>span{grid-column:1/-1;width:auto;font-size:13px;line-height:1.2;color:var(--mut)}.otac .seg button{min-height:38px;padding:3px 0;font-size:13px;background:#efe9dc;border:0;white-space:nowrap}.otac .seg button.on{background:var(--tl)}
 @media(min-width:700px),(orientation:landscape) and (max-height:600px){.ord{grid-template:"title title" auto "court side" minmax(0,1fr)/minmax(0,1fr) 304px;gap:6px 12px}.oside{overflow:hidden}.rset small{display:none}.ord .sbg{overflow:hidden auto;overscroll-behavior:contain;flex:0 1 auto;min-height:0;align-content:start}.ord .pd2{flex:none}}
-@media(orientation:landscape) and (max-height:600px){.ord{padding:6px;height:calc(var(--vh) - 64px)}.ord .ocourt .fcourt{width:100%;height:100%;aspect-ratio:auto}.oside{gap:5px}.ord .oside .sbt .fp,.ord .oside .sbt .fp .face{width:28px;height:28px}.ord .oside .sbt{padding:1px 0;gap:0}.ord .oside .sbt b{line-height:1.2}.ord .ocourt .fc .fp,.ord .ocourt .fc .fp .face{width:40px;height:40px}.ord .ocourt .fc b{font-size:14px}}
-@media(orientation:landscape) and (max-width:740px){.ord{grid-template-columns:minmax(0,1fr) 270px;column-gap:8px}.otac .seg button{font-size:12px}.ord .pd2 .stg{column-gap:7px}.ord .pd2 .sta>span{font-size:9.5px;letter-spacing:-.09em}}
-@media(orientation:landscape) and (max-height:350px){.ord .ocourt .fc .fp,.ord .ocourt .fc .fp .face{width:28px;height:28px}.ord .ocourt .fc b{font-size:11.5px}.ord .oside .sbt .fp,.ord .oside .sbt .fp .face{width:23px;height:23px}.ord .pd2{padding:3px 6px}.ord .pd2 .stg{margin-top:4px;row-gap:1px}.ord .pd2 .skr{margin-top:2px}.ord .oside .sbt b{font-size:11px}.sbg{gap:3px 6px}.oside{gap:3px}.oside .vtabs button{min-height:26px;padding:0 4px;font-size:13px}.otac{gap:6px}.otac .seg button{min-height:28px}.rotbar button{height:24px}}
-@media(orientation:landscape) and (max-height:320px){.ord .sbg{padding-inline:3px 8px}.sbg{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px 2px}.ord .oside .sbt b{font-size:10px;letter-spacing:-.05em}.ord .oside .sbt .rk{min-width:0;padding:0 3px;font-size:10px;right:-8px}.ord .oside .sbt .md{width:15px;height:15px;left:-8px}.otac{gap:4px}.otac .seg{gap:3px}.otac .seg button{min-height:25px;padding:0}}
-@media(orientation:portrait) and (max-width:600px){.sbg{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px 2px}.ord .oside .sbt b{font-size:10px;letter-spacing:-.05em}.ord .oside .sbt .rk{min-width:0;padding:0 3px;font-size:10px;right:-8px}.ord .oside .sbt .md{width:15px;height:15px;left:-8px}.ord .oside .sbt .fp,.ord .oside .sbt .fp .face{width:26px;height:26px}.ord .ocourt .fcourt{aspect-ratio:100/60}.otitle{font-size:14.5px;gap:5px;letter-spacing:-.03em}.otitle small{font-size:12px}.otitle .obk{padding:3px 12px}.oside{gap:6px}}
+@media(orientation:landscape) and (max-height:600px){.ord{padding:6px;height:calc(var(--vh) - 64px)}.ord .ocourt .fcourt{width:100%;height:100%;aspect-ratio:auto}.oside{gap:5px}.ord .oside .sbt .fp .face{width:28px;height:28px}}
+@media(orientation:landscape) and (max-width:740px){.ord{grid-template-columns:minmax(0,1fr) 270px;column-gap:8px}.otac .seg button{font-size:12px}.ord .pd2 .stg{column-gap:7px}.ord .pd2 .sta{grid-template-columns:4.9em minmax(0,1fr) 16px 20px;gap:0 3px}.ord .pd2 .sta>span{letter-spacing:-.09em}}
+@media(orientation:landscape) and (max-height:600px){.ord .sbg{flex:none}.ord .pd2:has(.pdo>:nth-child(7)){zoom:.86}}
+@media(orientation:landscape) and (min-height:351px) and (max-height:400px){.ord .oside .sbt .fp .face{width:25px;height:25px}.ord .oside .sbt>b{line-height:1.1}.ord .pd2{row-gap:3px;padding-block:4px}}
+@media(orientation:landscape) and (max-width:780px) and (min-height:321px) and (max-height:600px){.ord .oside .sbt .fp .face{width:23px;height:23px}.ord .oside .sbt>b{font-size:11px;line-height:1.1}.ord .pd2{zoom:.88}.ord .pd2:has(.pdo>:nth-child(7)){zoom:.8}.oside{gap:4px}}
+@media(orientation:landscape) and (min-height:321px) and (max-height:350px){.ord .pd2:has(.pdo>:nth-child(7)){zoom:.74}}
+@media(orientation:landscape) and (max-height:350px){.ord .ocourt .fc .fp .face{width:30px;height:30px}.ord .ocourt .fc>b{font-size:11.5px}.ord .oside .sbt .fp .face{width:23px;height:23px}.ord .pd2{padding:3px 6px;gap:3px}.ord .pd2 .stg{row-gap:0}.ord .oside .sbt>b{font-size:11px}.sbg{gap:3px}.oside{gap:3px}.oside .vtabs button{min-height:26px;padding:0 4px;font-size:13px}.otac{gap:6px}.otac .seg button{min-height:28px}.rotbar button{height:24px}}
+@media(orientation:landscape) and (max-height:320px){.sbg{grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}.ord .oside .sbt .fp .face{width:20px;height:20px}.ord .oside .sbt>b{font-size:10px;letter-spacing:-.08em}.ord .oside .sbt .fp :is(.fr,.rk){font-size:8px;line-height:10px;padding:0 1px}.ord .oside .sbt .fp .md{top:10px;width:12px;height:12px;font-size:9px}.ord .oside .sbt .fp .rbg{top:10px;width:12px;height:12px;font-size:8px}.ord .pd2{zoom:.84}.ord .pd2:has(.pdo>:nth-child(7)){zoom:.74}.otac{gap:4px}.otac .seg{gap:3px}.otac .seg button{min-height:25px;padding:0}}
+@media(orientation:portrait) and (max-width:600px){.ord .ocourt .fcourt{aspect-ratio:100/66}.otitle{font-size:14.5px;gap:5px;letter-spacing:-.03em}.otitle small{font-size:12px}.otitle .obk{padding:3px 12px}.oside{gap:6px}}
 .tkb{width:100%;min-height:42px}#tkt{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.3;color:inherit;background:#fff;border:2.5px solid #8b93a5;border-radius:3px;padding:6px 8px;margin-bottom:8px;resize:none}
 .tcont p.tno{display:block}
 /* the side margins of a full-screen iPhone leave the list of members narrower than the screen says: the managers' faces alone */
@@ -1723,14 +1738,14 @@ function rollFreshmen(){
 }
 function freshHTML(n){
   const fr=S.players.filter(p=>p.grade===1);
-  return `<h2>新入生の入部</h2><p class="hint">今年の新入生${fr.length}人です。気に入らなければ何度でも引き直せます（${n}回目）。</p><div class="frg">${fr.map(p=>frCard(p)).join('')}</div>`;
+  return `<h2>新入生の入部（${fr.length}人）</h2><p class="hint">気に入らなければ何度でも引き直せます（${n}回目）</p><div class="frg">${fr.map(p=>frCard(p)).join('')}</div>`;
 }
 /* one freshman / prospect card: face, name, height, overall, stats, aptitudes, personality and skills */
 function frCard(p,extra){const o=ovr(p);
-    return `<div class="frt"><div class="frh"><span class="fw">${face(p,40)}</span><span><b>${esc(p.name)}</b><small>${p.h}cm${p.lh?'・<b class="lhd">左利き</b>':''}</small></span><span class="ova r${rank(o)}"><small>総合</small><b>${rank(o)}</b><em>${o}</em></span></div>
-    <div class="frs">${STK.map(k=>`<i title="${STN[k]} ${p[k]}">${SICO[k]}<b class="rk r${rank(p[k])}">${rank(p[k])}<small>${p[k]}</small></b></i>`).join('')}</div>
+    return `<div class="frt"><div class="frh"><span class="fw">${face(p,40)}</span><span class="frn"><b>${esc(p.name)}</b><small>${p.h}cm・${PERS[p.per].n}</small></span><span class="rk r${rank(o)}">${rank(o)}<small>${o}</small></span></div>
+    <div class="frs">${STK.map(k=>`<i><small>${STN[k]}</small><b class="rk r${rank(p[k])}">${rank(p[k])}<em>${p[k]}</em></b></i>`).join('')}</div>
     ${aptBar(p)}
-    <small>${p.gen?'<b class="gen">天才</b> ':''}性格 ${PERS[p.per].n}${(p.sk||[]).length?`・${p.sk.map(k=>SKL[k].n).join('・')}`:''}</small>${extra||''}</div>`;
+    ${p.gen||p.lh||(p.sk||[]).length||extra?`<div class="frf">${p.gen?'<b class="gen">天才</b>':''}${p.lh?'<b class="lhd">左利き</b>':''}${(p.sk||[]).map(k=>`<span>${SKL[k].n}</span>`).join('')}${extra||''}</div>`:''}</div>`;
 }
 async function freshmenPick(){
   for(let n=1;;n++){
@@ -1805,7 +1820,7 @@ const scOk=(y=S.year)=>S.scp&&S.scp.y===y?Object.values(S.scp.pf).flat().filter(
 const scRow=(p,i)=>{const o=ovr(p),ok=p.st==='ok';return `<div class="scr${ok?' on':''}"><span class="scf"><span class="fr ${p.pos}">${PL(p.pos)}</span>${face(p,48)}</span>
   <div class="scn"><b>${esc(p.name)}</b>${p.gen?'<span class="gen">天才</span>':''}${p.lh?'<span class="lhd">左利き</span>':''}<small>${p.h}cm・${PERS[p.per].n}</small><span class="rk r${rank(o)}"><small>総合</small> ${rank(o)} ${o}</span></div>
   <div class="scs">${STK.map(k=>`<span><i>${SICO[k]}${STN[k]}</i>${RK(p[k])}<em>${p[k]}</em></span>`).join('')}</div>${aptBar(p,p.pos)}
-  ${ok?'<em class="scok">入部の約束</em>':`<button class="big scb" data-act="mb" data-i="${i}">${p.st==='ng'?'もう一度':'声をかける'}<small>成功率 ${Math.round(scRate(p)*100)}%</small></button>`}</div>`;};
+  ${ok?'<em class="scok">入部の約束</em>':`<button class="big scb" data-act="mb" data-i="${i}">${p.st==='ng'?'再挑戦':'声をかける'}<small>成功率 ${Math.round(scRate(p)*100)}%</small></button>`}</div>`;};
 /* the list: by home position, the best first; each keeps his place in ps (the buttons go by it) */
 const scList=ps=>ps.map((p,i)=>[p,i]).sort(([a],[b])=>POSO.indexOf(a.pos)-POSO.indexOf(b.pos)||ovr(b)-ovr(a)).map(([p,i])=>scRow(p,i)).join('');
 /* returns null when no prefecture was chosen (the right is kept), else true/false/'' (asked and won / lost / asked no one) */
@@ -2005,8 +2020,25 @@ const foLb=p=>p.fap?`${PL(p.fap)}適性 ${aptR(apt(p,p.fap))}`:p.fo?STN[p.fo]+(P
 /* choices drawn by the game (no native menu of the browser), above everything: opened by a .pkb button, data-act pfo/pko, chosen with pfs/pks */
 function showPick(h,html){pdlgEl.innerHTML=`<div class="box pkbox" role="dialog" aria-modal="true" aria-label="${h}"><div class="pkh"><h2>${h}</h2><button class="ghost" data-act="pdx">閉じる</button></div>${html}</div>`;pdlgEl.hidden=false;(pdlgEl.querySelector('.on')||pdlgEl.querySelector('button')).focus({preventScroll:true});}
 const pickPref=()=>showPick('都道府県・難易度',`<div class="pkg pkp">${PREF.map((n,i)=>`<button class="${i===TS.pf?'on':''}" data-act="pfs" data-v="${i}">${n}<small>★${PLV[i]}</small></button>`).join('')}</div>`);
+/* the advice for a player: the ability, or the aptitude for his position, that raises his overall there the most in a month.
+   RECO.n: training cards a month, RECO.x: what one ability gets in a month without an order */
+const RECO={n:18,x:600};
+function recoFo(p){
+  const s=slotOf(p).k,pos=APTO.includes(s)?s:p.pos,lv=e=>{const l=lvOf(e);return l>=100?100:l+(e-CUM[l])/(CUM[l+1]-CUM[l]);};
+  let best=PERS[p.per].k,top=0;
+  STK.forEach(k=>{
+    const q=1+(PERS[p.per].k===k?.2:0)+(p.gen?GENR:0),x=RECO.n*FOCUS.ex*(q+FOCUS.rate)+RECO.x*FOCUS.rate,e=p.ex[k]+RECO.x*q;
+    const g=(lv(Math.min(CUM[100],e+x))-lv(Math.min(CUM[100],e)))*(W[pos][k]||0)*aptK(p,pos);if(g>top){top=g;best=k;}
+  });
+  let a=apt(p,pos),n=RECO.n*APTX.pt+((p.aex&&p.aex[pos])||0);
+  if(a>=APTMAX)return best;
+  while(a<APTMAX&&n>=APTX.cost[a])n-=APTX.cost[a++];
+  const e=APTE[a]+(a<APTMAX?(APTE[a+1]-APTE[a])*n/APTX.cost[a]:0);
+  return ovrAs(p,pos)*(e-aptK(p,pos))>top?pos:best;
+}
+const setFo=(p,v)=>{delete p.fo;delete p.fap;if(APTO.includes(v))p.fap=v;else if(v)p.fo=v;};
 function pickFo(id){
-  const p=P(id);if(!p)return;const cur=p.fap||p.fo||'',b=(v,t,x='',d=0)=>`<button class="${cur===v?'on':''}" data-act="pks" data-id="${id}" data-v="${v}"${d?' disabled':''}>${t}${x?`<small>${x}</small>`:''}</button>`;
+  const p=P(id);if(!p)return;const cur=p.fap||p.fo||'',rc=recoFo(p),b=(v,t,x='',d=0)=>`<button class="${cur===v?'on':''}${v===rc?' rc':''}" data-act="pks" data-id="${id}" data-v="${v}"${d?' disabled':''}>${t}${x?`<small>${x}</small>`:''}${v===rc?'<em>おすすめ</em>':''}</button>`;
   showPick(`${esc(p.name)}の練習指示`,`<h3>能力を伸ばす</h3><div class="pkg pk3">${STK.map(k=>b(k,STN[k]+(PERS[p.per].k===k?'★':''),`${RK(p[k])} ${p[k]}`)).join('')}</div><h3>ポジション適性を上げる</h3><div class="pkg pk5">${APTO.map(k=>{const a=apt(p,k);return b(k,PL(k),`<span class="rk r${aptR(a)}">${aptR(a)}</span> ${a<APTMAX?`${(p.aex&&p.aex[k])||0}/${APTX.cost[a]}`:'最大'}`,a>=APTMAX);}).join('')}</div><div class="pkg pk1">${b('','おまかせ')}</div>`);
 }
 /* start of the month: give every player a practice instruction (p.fo), then pick the month's card */
@@ -2014,9 +2046,10 @@ async function focusPick(mo,again){
   for(;;){
     const ps=[...S.players].sort((a,b)=>b.grade-a.grade||POSO.indexOf(a.pos)-POSO.indexOf(b.pos));
     const rows=ps.map(p=>`<div class="fpr"><button class="fpb" data-act="pinfo" data-id="${p.id}" aria-label="${esc(p.name)}の詳細を見る"><span class="fw">${face(p,30)}</span><span class="fpn"><b>${esc(p.name.split(' ')[0])}</b><small>${p.grade}年・${slotOf(p).s}・${PERS[p.per].n}</small></span></button><button class="pkb" data-act="pko" data-id="${p.id}" aria-label="${esc(p.name)}の練習指示">${foLb(p)}</button></div>`).join('');
-    const v=await ask(`<h2>${again?'練習指示の見直し':`${mo}月の練習指示`}</h2><p class="hint">伸ばす能力（伸び率+50%、★は性格向き）か、適性を上げるポジション（練習カード1枚で1pt、合宿2pt）を選ぼう。名前で詳細</p><div class="fpk">${rows}</div>`,[{t:again?'決定':'決定して報酬カードへ',v:'ok'},{t:'全員を性格に合わせる',v:'per',cls:'ghost'},{t:'全員おまかせ',v:'none',cls:'ghost'}],'wide fpick');
-    if(v==='per')S.players.forEach(p=>{p.fo=PERS[p.per].k;delete p.fap;});
-    else if(v==='none')S.players.forEach(p=>{delete p.fo;delete p.fap;});
+    const v=await ask(`<h2>${again?'練習指示の見直し':`${mo}月の練習指示`}</h2><p class="hint">伸ばす能力（伸び率+50%、★は性格向き）か、適性を上げるポジション（練習カード1枚で1pt、合宿2pt）を選ぼう。名前で詳細</p><div class="fpk">${rows}</div>`,[{t:again?'決定':'決定して報酬カードへ',v:'ok',cls:'big'},{t:'全員おすすめ',v:'rec',cls:'ghost'},{t:'全員を性格に合わせる',v:'per',cls:'ghost'},{t:'全員おまかせ',v:'none',cls:'ghost'}],'wide fpick');
+    if(v==='rec')S.players.forEach(p=>setFo(p,recoFo(p)));
+    else if(v==='per')S.players.forEach(p=>setFo(p,PERS[p.per].k));
+    else if(v==='none')S.players.forEach(p=>setFo(p,''));
     else break;
     save();render();
   }
@@ -5117,9 +5150,11 @@ function hpRow(){return '';}
 const TACS=[['atk','攻撃',Object.entries(ATKN)],['def','守備',Object.entries(DEFN)]];
 const SLOT=[[44,78],[81,78],[81,50],[81,22],[44,22],[44,50],[9,50]];
 /* the selected player's card on the lineup screens: aptitudes, abilities and notes (extra: more lines at the end) */
-const pd2HTML=(selP,selRole,tag,extra='',head='')=>`<div class="pd2"><div class="pdh"><span class="fr ${tag}">${tag==='sbn'?'SB':PL(tag)}</span><b class="gy">${selP.grade}<small>年</small></b><b class="nm">${esc(selP.name)}</b>${head}</div>
-    ${aptBar(selP,selRole)}${statGrid(selP)}
-    <p class="pdm">${selP.h}cm・${selP.lh?'<b class="lhd">左利き</b>・':''}${PERS[selP.per].n}・体力 ${selP.hp}/${HPMAX}</p><div class="skr">${motTag(selP)}${selP.gen?'<span class="skc gen" title="天才：全能力の経験値+50%">天才</span>':''}${(selP.sk||[]).map(skillChip).join('')}</div>${selRole&&apt(selP,selRole)<5?`<p class="hint">${POS[selRole]}の適性は${aptR(apt(selP,selRole))}。試合での全能力 -${Math.round((1-aptK(selP,selRole))*100)}%</p>`:''}${extra}</div>`;
+/* the condition (モチベーション outside a match) as an icon, and nothing for an ordinary one */
+const moodX=p=>(S.match?p.cond===0:motOf(p)===1)?'':mood(p);
+const pd2HTML=(selP,selRole,tag,extra='',head='')=>`<div class="pd2"><div class="pdh"><span class="fr ${tag}">${PL(tag)}</span><b class="gy">${selP.grade}<small>年</small></b><b class="nm">${esc(selP.name)}</b>${head}</div>
+    <div class="pdo"><span>総合 <b class="rk r${rank(selRole?effAs(selP,selRole):ovr(selP))}">${rank(selRole?effAs(selP,selRole):ovr(selP))}</b> <b>${selRole?effAs(selP,selRole):ovr(selP)}</b></span>${extra||`<span>体力 ${selP.hp}/${HPMAX}</span>`}${mood(selP)}${selP.gen?'<span class="skc gen" title="天才：全能力の経験値+50%">天才</span>':''}${selP.lh?'<span class="lhd">左利き</span>':''}${(selP.sk||[]).map(skillChip).join('')}</div>
+    ${statGrid(selP)}${aptBar(selP,selRole)}</div>`;
 /* ★ エース / C キャプテン marks on a player's face */
 const roleB=(id,ace,capt)=>(id===ace?'<span class="rbg ra" title="エース">★</span>':'')+(id===capt?'<span class="rbg rcp" title="キャプテン">C</span>':'');
 /* the heading: in swap mode it says what to do */
@@ -5136,12 +5171,12 @@ function orderHTML(pre){
   const sel=S.sel,a7=L7(),rn=S.rotN||0;
   const isSel=(k,v)=>sel&&sel.k===k&&sel.v===v,on=(k,v)=>isSel(k,v)?(sel.sw?' on sw':' on'):'';
   const chips=a7.map((id,i)=>{const p=P(id),r=roleAt(i),[x,y]=SLOT[i],ov=effAs(p,r);
-    return `<button class="fc${on('p',i)}${apt(p,r)<5?' mis':''}" style="left:${x}%;top:${y}%" data-act="fsel" data-k="p" data-v="${i}" aria-label="${POS[r]} ${esc(p.name)}"><span class="fp">${face(p,40,0,r)}${mood(p)}${roleB(p.id,S.ace,S.capt)}<span class="fr ${r}">${PL(r)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(p.name.split(' ')[0])}</b></button>`;}).join('');
+    return `<button class="fc${on('p',i)}${apt(p,r)<5?' mis':''}" style="left:${x}%;top:${y}%" data-act="fsel" data-k="p" data-v="${i}" aria-label="${POS[r]} ${esc(p.name)}"><span class="fp">${face(p,40,0,r)}${moodX(p)}${roleB(p.id,S.ace,S.capt)}<span class="fr ${r}">${PL(r)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(p.name.split(' ')[0])}</b></button>`;}).join('');
   const sb=benchPs(),out=S.players.filter(p=>!a7.includes(p.id)&&!sb.includes(p));
   if(OT==='o'&&!out.length)OT='b';
-  const tile=p=>`<button class="sbt${on('b',p.id)}" data-act="fsel" data-k="b" data-v="${p.id}" aria-label="${OT==='o'?'ベンチ外':'控え'} ${esc(p.name)}"><span class="fp">${face(p,40)}${mood(p)}${roleB(p.id,S.ace,S.capt)}<span class="rk r${rank(ovr(p))}">${rank(ovr(p))}</span></span><b>${esc(p.name.split(' ')[0])}</b></button>`;
+  const tile=p=>`<button class="sbt${on('b',p.id)}" data-act="fsel" data-k="b" data-v="${p.id}" aria-label="${OT==='o'?'ベンチ外':'控え'} ${esc(p.name)}"><span class="fp">${face(p,40)}${moodX(p)}${roleB(p.id,S.ace,S.capt)}<span class="fr ${p.pos}">${PL(p.pos)}</span><span class="rk r${rank(ovr(p))}">${rank(ovr(p))}</span></span><b>${esc(p.name.split(' ')[0])}</b></button>`;
   let selP=null,selRole=null;if(sel){if(sel.k==='p'){selP=P(a7[sel.v]);selRole=roleAt(sel.v);}else selP=P(sel.v);}
-  const tag=selP?(selRole||slotOf(selP).k):'';
+  const tag=selP?(selRole||selP.pos):'';
   const seg=(k,lab,o)=>`<div class="seg"><span>${lab}</span>${o.map(([v,n])=>`<button class="${S.tac[k]===v?'on':''}" data-act="dtac" data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
   const det=selP?pd2HTML(selP,selRole,tag,'',`<span class="rset"><button class="ra${S.ace===selP.id?' on':''}" data-act="srole" data-k="ace" data-v="${selP.id}" aria-pressed="${S.ace===selP.id}" title="${S.ace===selP.id?'エースを解除':'エースにする'}" ${(selRole==='S'||selRole==='L'||S.lib===selP.id)&&S.ace!==selP.id?'disabled':''}>★<small>エース</small></button><button class="rcp${S.capt===selP.id?' on':''}" data-act="srole" data-k="capt" data-v="${selP.id}" aria-pressed="${S.capt===selP.id}" title="${S.capt===selP.id?'キャプテンを解除':'キャプテンにする'}">C<small>主将</small></button></span>${swB('fsel',sel)}`):'';
   const tab=(k,n)=>`<button class="${OT===k?'on':''}" data-act="otab" data-v="${k}" aria-pressed="${OT===k}">${n}</button>`;
@@ -5263,14 +5298,14 @@ function recView(){
 function matchOrder(m,t=0){
   const A=m.sides[t],opp=t===1,Q=opp?[]:(A.q||[]),pOf=a=>opp?a.pl:P(a.id),bar=a=>a.hm?`<i class="fhp"><i style="width:${hpPct(a)}%;background:${hpCol(hpPct(a))}"></i></i>`:'';
   const chip=(a,i)=>{const p=pOf(a),r=i===6?'L':a.pos,ov=p?effAs(p,r):0,[x,y]=SLOT[i];
-    return `<button class="fc${MSEL&&MSEL.k==='c'&&MSEL.v===i?(MSEL.sw?' on sw':' on'):''}${Q.some(q=>q.i===i)?' qd':''}" style="left:${x}%;top:${y}%" data-act="msel" data-k="c" data-v="${i}" aria-label="${POS[r]} ${esc(a.sn)} 体力${hpPct(a)}%"><span class="fp">${face(a,40,a.t,r)}${roleB(a.id,A.ace,A.capt)}<span class="fr ${r}">${PL(r)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>${bar(a)}</button>`;};
+    return `<button class="fc${MSEL&&MSEL.k==='c'&&MSEL.v===i?(MSEL.sw?' on sw':' on'):''}${Q.some(q=>q.i===i)?' qd':''}" style="left:${x}%;top:${y}%" data-act="msel" data-k="c" data-v="${i}" aria-label="${POS[r]} ${esc(a.sn)} 体力${hpPct(a)}%"><span class="fp">${face(a,40,a.t,r)}${p?moodX(p):''}${roleB(a.id,A.ace,A.capt)}<span class="fr ${r}">${PL(r)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>${bar(a)}</button>`;};
   const chips=[...A.rot,A.lib].map((a,i)=>a?chip(a,i):'').join('');
-  const tiles=A.bench.map(a=>{const p=pOf(a),ov=p?ovr(p):0;return `<button class="sbt${MSEL&&MSEL.k==='b'&&MSEL.v===a.id?(MSEL.sw?' on sw':' on'):''}${Q.some(q=>q.id===a.id)?' qd':''}" data-act="msel" data-k="b" data-v="${a.id}" aria-label="控え ${esc(a.sn)} 体力${hpPct(a)}%"><span class="fp">${face(a,40,a.t,a.pos)}${roleB(a.id,A.ace,A.capt)}<span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>${bar(a)}</button>`;}).join('');
+  const tiles=A.bench.map(a=>{const p=pOf(a),ov=p?ovr(p):0;return `<button class="sbt${MSEL&&MSEL.k==='b'&&MSEL.v===a.id?(MSEL.sw?' on sw':' on'):''}${Q.some(q=>q.id===a.id)?' qd':''}" data-act="msel" data-k="b" data-v="${a.id}" aria-label="控え ${esc(a.sn)} 体力${hpPct(a)}%"><span class="fp">${face(a,40,a.t,a.pos)}${p?moodX(p):''}${roleB(a.id,A.ace,A.capt)}<span class="fr ${a.pos}">${PL(a.pos)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>${bar(a)}</button>`;}).join('');
   const pre=m.state==='pre',brk=m.state==='break',left=pre?'':opp?`交代 あと${A.subs}回`:brk?'今の交代は回数に数えません':`交代 あと${A.subs-Q.length}回`,
     wt=Q.map(q=>`${esc((q.i===6?A.lib:A.rot[q.i]).sn)}→${esc((A.bench.find(b=>b.id===q.id)||{}).sn||'')}`).join('、');
   const sa=MSEL?(MSEL.k==='c'?(MSEL.v===6?A.lib:A.rot[MSEL.v]):A.bench.find(a=>a.id===MSEL.v)):null,sp=sa&&pOf(sa);
   const role=sp&&MSEL.k==='c'?(MSEL.v===6?'L':sa.pos):null;
-  const det=sp?pd2HTML(sp,role,role||'sbn',`<p class="hint">試合の体力 ${sa.hp}/${sa.hm}（${hpPct(sa)}%）${bar(sa)}</p>`,opp?'':swB('msel',MSEL)):'';
+  const det=sp?pd2HTML(sp,role,role||sa.pos,`<span>体力 ${sa.hp}/${sa.hm}</span>`,opp?'':swB('msel',MSEL)):'';
   return `<div class="mordw" role="dialog" aria-label="試合中の編成"><div class="ord mord${opp?' moppo':''}"><div class="otitle">${ordT(`${opp?`相手：${esc(A.name)}`:'編成・交代'}（${pre?'試合前':`第${m.set}セット ${m.sides[0].score}-${m.sides[1].score}`}）`,MSEL)}<span class="osp"></span>${left?`<small>${left}</small>`:''}<button class="obk" data-act="mp" data-v="">閉じる</button></div>
   <section class="ocourt"><div class="fcourt"><div class="crt"></div><i class="net"></i><span class="sv1">サーブ</span>${chips}${!opp&&canRot(m)?rotBar('mrot','mrot'):''}</div></section>
   <section class="oside"><h3>控え ${A.bench.length}</h3><div class="sbg">${tiles}</div>${wt?`<p class="hint">${wt} はラリーが終わったら交代</p>`:''}${det}</section>
@@ -5282,7 +5317,7 @@ function preView(m){
   if(MP==='ord')return `<div class="mordw" role="dialog" aria-label="試合前の編成">${orderHTML(1)}</div>`;
   if(MP==='opp')return matchOrder(m,1);
   const side=(T,t)=>{const pOf=a=>t?a.pl:P(a.id),l7=[...T.rot,T.lib],go=(k,v)=>`data-act="pgo" data-t="${t}" data-k="${k}" data-v="${v}"`,
-      fp=(a,p,r,sb,ov)=>`<span class="fp">${face(a,34,t,r)}${mood(p)}${roleB(a.id,T.ace,T.capt)}<span class="fr ${sb?'sbn':r}">${sb?'SB':PL(r)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>`,
+      fp=(a,p,r,sb,ov)=>`<span class="fp">${face(a,34,t,r)}${moodX(p)}${roleB(a.id,T.ace,T.capt)}<span class="fr ${r}">${PL(r)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>`,
       chips=l7.map((a,i)=>{const p=pOf(a),r=i===6?'L':a.pos,[x,y]=SLOT[i];return `<button class="fc" style="left:${t?100-x:x}%;top:${t?100-y:y}%" ${go('c',i)} aria-label="${POS[r]} ${esc(a.sn)}">${fp(a,p,r,0,effAs(p,r))}</button>`;}).join(''),
       bench=T.bench.map(a=>{const p=pOf(a);return `<button class="sbt" ${go('b',a.id)} aria-label="控え ${esc(a.sn)}">${fp(a,p,a.pos,1,ovr(p))}</button>`;}).join('');
     return `<section class="prs${t?' op':''}"><h3><b>${esc(T.name)}</b><small>戦力</small>${RK(Math.round(avg(l7.map((a,i)=>effAs(pOf(a),i===6?'L':a.pos)))))}</h3><div class="fcourt"><div class="crt"></div><i class="net"></i>${chips}</div><div class="prb">${bench}</div></section>`;};
@@ -6007,7 +6042,7 @@ document.addEventListener('click',e=>{
   if(a==='tki'){moveLoad();return;}
   if(a==='pko'){pickFo(+b.dataset.id);return;}
   if(a==='pfs'){TS.pf=+b.dataset.v;closePlayer();document.getElementById('pref').textContent=prefLb();document.getElementById('pfn').textContent=prefNote(TS.pf);return;}
-  if(a==='pks'){const p=P(+b.dataset.id),v=b.dataset.v;delete p.fo;delete p.fap;if(APTO.includes(v))p.fap=v;else if(v)p.fo=v;closePlayer();modalEl.querySelector(`.pkb[data-id="${p.id}"]`).textContent=foLb(p);save();render();return;}
+  if(a==='pks'){const p=P(+b.dataset.id),v=b.dataset.v;setFo(p,v);closePlayer();modalEl.querySelector(`.pkb[data-id="${p.id}"]`).textContent=foLb(p);save();render();return;}
   if(a==='lko'){openLook(b.dataset.id);return;}
   if(LK&&a.startsWith('lk')){if(a!=='lkk')sfx('ui',.7);lookClick(a,b);return;}
   if(a==='mb'){
@@ -6097,7 +6132,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='fd5f548f7f',t0=Date.now();let at=0;
+<script>(()=>{const V='b991bfad34',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
