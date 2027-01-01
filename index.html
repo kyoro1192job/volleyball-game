@@ -3019,15 +3019,28 @@ const closeOn=(p,lp,Tf)=>{const d=Math.hypot(p.x-lp.x,p.z-lp.z),[a,b]=Tf?CLOSE.d
 const isSlow=m=>!!(m.fl&&m.fl.ev.cl&&m.fl.T-m.fl.el<CLOSE.t&&m.speed<=4);
 /* ブロックアウト: a share of the spikes that score with a blocker there go off his hands and out. p: the share when the hitter's
    technique equals the blocker's ability, d: what a difference is divided by, lo, hi: its limits. It takes nothing from the other results */
-const BOUT={p:.2,d:300,lo:.06,hi:.4};
-/* off the hands of b: over the nearer side line, or high over the end line behind him. The nearest of his team runs after it */
+/* gap: how far (m) everybody has to be from getting to the ball, n: the flights tried for that */
+const BOUT={p:.2,d:300,lo:.06,hi:.4,gap:2.2,n:40};
+/* by how much (m) the nearest of ps falls short of the ball in the air, running and diving after it (below 0: he would get to it) */
+function outGap(m,ps){
+  const f=m.fl;let g=99;
+  for(let t=.1;t<f.T+.05;t+=.1){const k=Math.min(t,f.T),u=k/f.T;if(f.a.y+f.vy*k-.5*f.g*k*k>2.5)continue;
+    const x=f.a.x+(f.b.x-f.a.x)*u,z=f.a.z+(f.b.z-f.a.z)*u;for(const p of ps)g=Math.min(g,Math.hypot(p.x-x,p.z-z)-REACH-runV(p)*Math.max(0,k-.25));}
+  return g;
+}
+/* off the hands of b: fast over the nearer side line, straight or far to the back, where nobody can get to it. The nearest of his team takes a few steps after it */
 function blkOut(m,t,ap,b,from,ev){
-  const s=Math.abs(b.z)>1?Math.sign(b.z):rnd()<.5?1:-1,side=rnd()<.7,u=side&&rnd()<.4?t:1-t,/* u: the half it comes down beside */
-    to=side?{x:sg(u)*(1+rnd()*4),y:BR,z:s*(5.1+rnd()*1.1)}:{x:sg(1-t)*(9.7+rnd()*1.4),y:BR,z:cl(b.z+(rnd()-.5)*4,-4.5,4.5)},hy=from.y+(side?.25+rnd()*.5:1+rnd()*.8);
-  const Tf=fly(m,{x:sg(1-t)*.25,y:from.y,z:b.z},to,side?.75:1.05,hy,ev,{net:1});
-  fx('bump',{v:1,x:sg(1-t)*.25,y:from.y,z:b.z});
-  const p=nearest(crew(m,m.sides[1-t]).filter(a=>a!==b),to),d=Math.hypot(p.x-to.x,p.z-to.z),k=Math.min(.7,2.6/Math.max(.1,d));
-  if(u!==t){setT(p,{x:p.x+(to.x-p.x)*k,z:p.z+(to.z-p.z)*k});if(d<4)act(p,'dive',m,Tf+1.1,{c:Tf});}
+  const a={x:sg(1-t)*.25,y:from.y,z:b.z};let best=null,bg=-99;
+  for(let i=0;i<BOUT.n&&bg<BOUT.gap;i++){
+    const s=Math.abs(b.z)>2?Math.sign(b.z):rnd()<.5?1:-1,u=rnd()<.3?t:1-t,/* u: the half it comes down beside */to={x:sg(u)*(1+rnd()*(u===t?5:10.5)),y:BR,z:s*(7.1+rnd()*1.1)};
+    if(s<0&&TMOC.some(c=>Math.abs(c.x-to.x)<1.5))continue;/* not into a coach */
+    fly(m,a,to,Math.max(.42,Math.hypot(to.x-a.x,to.z-a.z)/(13+rnd()*4)),0,ev,{net:1});
+    const g=outGap(m,crew(m,m.sides[u]).filter(q=>q!==b));if(g>bg){bg=g;best=[m.fl,to,u];}
+  }
+  const to=best[1];m.fl=best[0];
+  fx('bump',{v:1,...a});
+  const p=nearest(crew(m,m.sides[1-t]).filter(q=>q!==b),to),k=Math.min(.7,2.6/Math.max(.1,Math.hypot(p.x-to.x,p.z-to.z)));
+  if(best[2]!==t)setT(p,{x:p.x+(to.x-p.x)*k,z:p.z+(to.z-p.z)*k});
 }
 function doHit(m,ev){
   const t=ev.t,att=m.sides[t],def=m.sides[1-t],ap=findA(m,t,ev.id);if(!ap)return randomPoint(m);
@@ -6084,7 +6097,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='63fc568cda',t0=Date.now();let at=0;
+<script>(()=>{const V='fd5f548f7f',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
