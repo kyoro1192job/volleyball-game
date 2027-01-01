@@ -445,7 +445,7 @@ body.inmatch .top{display:none}
 /* a plain band behind the cards, across the whole screen */
 .gymon .deckp{border-image:linear-gradient(#143d7ad9,#143d7ad9) fill 0/0/0 100vw 48px}
 /* the messages after a turn */
-#msgs{position:fixed;inset:0;z-index:19;display:grid;align-items:end;justify-items:center;padding:0 12px max(12px,env(safe-area-inset-bottom));background:none;border:0;border-radius:0;box-shadow:none;transform:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;/* else a phone darkens the whole screen at every tap */-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#msgs{position:fixed;inset:0;z-index:19;display:grid;align-items:end;justify-items:center;padding:0 12px max(12px,env(safe-area-inset-bottom));background:#000a;animation:msbg .25s ease-out;border:0;border-radius:0;box-shadow:none;transform:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;/* else a phone darkens the whole screen at every tap */-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}@keyframes msbg{from{background:#0000}}
 .mw{position:relative;display:block;width:min(620px,100%);padding:12px 40px 12px 20px;background:#122c56;border-radius:4px;color:#fff;text-align:left;font-size:17px;font-weight:800;line-height:26px}
 .mw>span{display:block;height:182px;overflow:hidden}.mw>span>span{display:block}.dnw{color:#ff6b6b}.upw{color:#7fd8ff}.mw>i{position:absolute;right:14px;bottom:8px;font-style:normal;font-size:14px;animation:mwa .9s ease-in-out infinite}
 @media(orientation:landscape) and (max-height:600px){#msgs{padding-left:84px}}
@@ -6041,7 +6041,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='c1445abc7d',t0=Date.now();let at=0;
+<script>(()=>{const V='9fc6e7c362',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
