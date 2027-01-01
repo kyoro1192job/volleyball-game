@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#e6bd84;--card:#fff;--ink:#1a2744;--mut:#5d6579;--line:#dcd5c8;--or:#e4551c;--or2:#b63d0c;--tl:#1b4f9c;--tl2:#143d7a;--yl:#ffd23f;--sel:#1b63c4;--soft:#f5f1e8}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}/* a phone does not make the letters of wide texts bigger by itself */
 /* the floor of the gym: boards, and a line of the court */
 body{margin:0;background:linear-gradient(105deg,transparent 71%,#fff 71% calc(71% + 9px),transparent 0),repeating-linear-gradient(#0000 0 21px,#b9813f55 21px 22px),repeating-linear-gradient(90deg,#d9a96a3d 0 190px,#0000 190px 430px),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 "M PLUS 1p",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 body.inmatch{padding-bottom:16px}
@@ -2217,13 +2217,15 @@ function locOptions(){
   const pl=shuffle([...S.players]),mg=shuffle([...S.mgrs]);
   return ks.map(k=>{const ty=pick(LOCS[k].w.split('')),who=ty==='p'?pl.splice(0,rnd()<.5?1:2):ty==='m'?mg.splice(0,1):[];return {k,ty:'pm'.includes(ty)&&!who.length?'e':ty,who};});
 }
-/* remembers the club as it is now. Calling the result after an event tells what changed, if any ability went up */
-function watchUps(){
+/* remembers the club as it is now. Calling the result later gives what has changed since as lines for showMsgs; up1: none unless an ability went up */
+function watchChg(){
   const by=f=>Object.fromEntries(S.players.map(p=>[p.id,f(p)])),hp0=by(p=>p.hp),mo0=by(motOf),st0=by(p=>STK.map(k=>p[k]));
-  return async()=>{
+  return up1=>{
     const up=by(p=>Object.fromEntries(STK.map((k,i)=>[k,p[k]-(st0[p.id]?st0[p.id][i]:p[k])])));
-    if(Object.values(up).some(u=>STK.some(k=>u[k]>0)))await showMsgs(chgMsgs({up,hp0,mo0}));};
+    return up1&&!Object.values(up).some(u=>STK.some(k=>u[k]>0))?[]:chgMsgs({up,hp0,mo0});};
 }
+/* tells what an event changed, if any ability went up */
+function watchUps(){const w=watchChg();return async()=>{const ms=w(1);if(ms.length)await showMsgs(ms);};}
 async function goOut(){
   const ops=locOptions();
   const v=await ask('<h2>練習後、どこへ行く？</h2><p class="hint">監督の行き先を選ぶと、その場所でイベントが起きることがあります。</p>',ops.map((o,i)=>({t:`<b>${LOCS[o.k].n}</b><span class="lwb">${o.who.length?`<span class="lwh">${o.who.map(p=>`<span>${o.ty==='m'?mgrPic(p,52):face(p,52)}<em>${esc(shortNm(p))}</em></span>`).join('')}</span>${o.ty==='m'?'<small>マネージャー</small>':''}`:`<small>${HINT[o.ty]}</small>`}</span>`,v:i,cls:'locb t-'+o.ty})),'locs');
@@ -3342,26 +3344,17 @@ function learnSkills(m,won){
 /* match experience. Each player who played gets MEXP.base in all six abilities; the tactics used give MEXP.tac to the
    ability each trains (TACX; split by the share of rallies it was on, attack and defence each); what a player did adds
    MEXP.act per kill/block/ace/dig/assist (up to MEXP.actMax an ability). All of it is times MEXP.off in an official
-   match and MEXP.win for a win. Everyone else in the club gets MEXP.bench of the base and the tactics' part. Returns the lines for the result dialog */
+   match and MEXP.win for a win. Everyone else in the club gets MEXP.bench of the base and the tactics' part */
 const MEXP={base:75,off:1.5,win:1.3,tac:120,act:{k:['pow',18],b:['blk',24],a:['tec',24],d:['spd',12],s:['tec',8]},actMax:180,bench:.5};
 const TACX={atk:{power:'pow',quick:'spd',soft:'tec',ace:'spi',tdiff:'spd'},def:{block:'blk',mark:'blk',dig:'tec',acem:'spi',read:'spd'}};
 function matchExp(m,won,off){
   const A=m.sides[0],ag={};[...A.rot,A.lib,...(A.bench||[])].forEach(a=>{if(a)ag[a.id]=a;});
   const pk=!off&&won?m.ctx&&m.ctx.x||1:1,mul=(off?MEXP.off:1)*(won?MEXP.win:1)*pk,tx={},u=m.tu||{atk:{},def:{}};
   ['atk','def'].forEach(s=>{const c=u[s],n=Object.values(c).reduce((x,y)=>x+y,0);if(n)Object.entries(c).forEach(([v,k])=>{const st=TACX[s][v];if(st)tx[st]=(tx[st]||0)+MEXP.tac*k/n;});});
-  const ups=[],acts=[],rest=S.players.filter(p=>!m.played.includes(p.id));
-  rest.forEach(p=>{let n=0;STK.forEach(k=>n+=gainExp(p,k,(MEXP.base+(tx[k]||0))*mul*MEXP.bench));if(n)ups.push([n,p]);});
+  S.players.filter(p=>!m.played.includes(p.id)).forEach(p=>STK.forEach(k=>gainExp(p,k,(MEXP.base+(tx[k]||0))*mul*MEXP.bench)));
   m.played.forEach(id=>{const p=P(id);if(!p)return;const a=ag[id],st=a&&a.st||{},ax={};
     Object.entries(MEXP.act).forEach(([c,[k,v]])=>{if(st[c])ax[k]=Math.min(MEXP.actMax,(ax[k]||0)+st[c]*v);});
-    const lv={};STK.forEach(k=>{const d=gainExp(p,k,(MEXP.base+(tx[k]||0)+(ax[k]||0))*mul);if(d)lv[k]=d;});
-    const at=Object.values(ax).reduce((x,y)=>x+y,0);if(at)acts.push([at,p,ax]);
-    const n=Object.values(lv).reduce((x,y)=>x+y,0);if(n)ups.push([n,p]);});
-  const ex=v=>Math.round(v*mul),tl=Object.entries(tx).filter(([,v])=>ex(v)>0).sort((a,b)=>b[1]-a[1]);
-  const out=[`経験値（${off?`公式戦×${MEXP.off}`:'練習試合'}・${won?`勝利×${MEXP.win}`:'敗北'}${pk!==1?`・${pk>1?'格上':'格下'}×${+pk.toFixed(2)}`:''}）：出場${m.played.length}人の全能力+${ex(MEXP.base)}${tl.length?` ／ 作戦 ${tl.map(([k,v])=>`${STN[k]}+${ex(v)}`).join('・')}`:''}${rest.length?` ／ 控え${rest.length}人はこの半分`:''}`];
-  acts.sort((a,b)=>b[0]-a[0]);
-  if(acts.length)out.push(`活躍の経験値：${acts.slice(0,3).map(([,p,ax])=>`${p.name.split(' ')[0]} ${Object.entries(ax).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k,v])=>`${STN[k]}+${ex(v)}`).join('・')}`).join(' ／ ')}`);
-  if(ups.length)out.push(`能力アップ（上がったレベルの合計）：${ups.sort((a,b)=>b[0]-a[0]).map(([n,p])=>`${p.name.split(' ')[0]}+${n}`).join('、')}`);
-  return out;
+    STK.forEach(k=>gainExp(p,k,(MEXP.base+(tx[k]||0)+(ax[k]||0))*mul));});
 }
 /* the last MRN matches, kept for the 記録 screen and for looking into why one was won or lost: t title, o the opponent, k its rank, w won, ss the sets,
    v overall of those on court at the end [ours, theirs], c their conditions, p points of the best scorers of both [name, spikes, blocks, serves],
@@ -3384,17 +3377,17 @@ async function endMatch(){
   const m=S.match;if(!m||busy)return;busy=true;
   const won=m.winner===0,ctx=m.ctx,[A,B]=m.sides,T=TOURS[ctx.id];
   const when=`${S.year}年目 ${dStr(S.hw)}`;
-  keepMatch(m);
+  keepMatch(m);const chg=watchChg();
   m.played.forEach(id=>{const p=P(id);if(p&&(!T.pm||rnd()<.5))p.hp=Math.max(0,p.hp-1);});
-  const expN=matchExp(m,won,!T.pm);
-  const learned=learnSkills(m,won);if(learned.length)setTimeout(()=>sfx('learn'),900);
+  matchExp(m,won,!T.pm);
+  const learned=learnSkills(m,won);
   S.rec[won?'w':'l']++;
   S.match=null;
   const notes=[`${m.title} vs ${B.name}`,`${won?'勝利！':'敗北…'} セット ${A.sets}-${B.sets}（${m.ss.map(s=>s.join('-')).join(', ')}）`];
   if(won){const c=Math.round(RKD[S.rk][1]*(has('cat')?1.5:1));S.money+=c;notes.push(`試合ボーナス ${yen(c)} を手に入れた`);}
   {/* motivation after the match, for the players who played: MOTR chances of one step up (win) or down (loss) */
-   const up=[],dn=[];m.played.map(P).filter(Boolean).forEach(p=>{if(won){if(rnd()<MOTR.win&&motUp(p))up.push(p);}else if(rnd()<(T.pm?MOTR.pmLoss:MOTR.loss)&&motDn(p))dn.push(p);});
-   if(up.length)notes.push(`モチベーションが上がった：${NM(up)}`);if(dn.length)notes.push(`モチベーションが下がった：${NM(dn)}`);}
+   m.played.map(P).filter(Boolean).forEach(p=>{if(won){if(rnd()<MOTR.win)motUp(p);}else if(rnd()<(T.pm?MOTR.pmLoss:MOTR.loss))motDn(p);});}
+  const ms=[...chg(),...learned.map(t=>[t,2])];/* what the match changed in the players is told after the result, as after a practice card */
   if(!T.pm)addRankPts(rankPts(won,T.rx,m.ork||0),notes);
   let reward=T.pm?'pm':'off',champ=false;/* a card is offered after every match, won or lost */
   if(ctx.type==='tour'){
@@ -3409,13 +3402,13 @@ async function endMatch(){
       notes.push(`${T.n}は${lab}で終わった… 優勝は${tName(t,t.champ)}`);
       S.hist.push({y:S.year,t:`${T.n} ${lab}`});addLog(`${T.n} ${lab}`);
     }
-    if(champ){const ps=S.players.filter(p=>rnd()<MOTR.champ&&motUp(p));if(ps.length)notes.push(ps.length===S.players.length?'優勝で部員全員のモチベーションが上がった！':`優勝でモチベーションが上がった：${NM(ps.slice(0,4))}${ps.length>4?` ほか${ps.length-4}人`:''}`);}
+    if(champ){const ps=S.players.filter(p=>rnd()<MOTR.champ&&motUp(p));if(ps.length)ms.push([ps.length===S.players.length?'優勝で部員全員のモチベーションが上がった！':`優勝でモチベーションが上がった：${NM(ps.slice(0,4))}${ps.length>4?` ほか${ps.length-4}人`:''}`,2]);}
     if(t.champ!=null&&RETIRE.includes(ctx.id)&&(t.champ!=='me'||!T.nat))retire3(notes);
   }else addLog(`練習試合 vs ${B.name} ${won?'○':'●'}`);
-  notes.push(...expN,...learned);
   advanceHalf(notes);
   save();render();
   await ask(notesHTML(when,notes).replace('</h2>','</h2><div class="mrn">')+'</div>',[{t:'OK'}],'wide mres');
+  if(ms.length){if(learned.length)sfx('learn');await showMsgs(ms);}
   busy=false;
   if(reward)await cardReward(reward,champ?'優勝の副賞！ レアカードを1枚選ぼう':won?'勝利のごほうび':'試合のふりかえり');
   save();render();
@@ -6048,7 +6041,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='ecff9da67a',t0=Date.now();let at=0;
+<script>(()=>{const V='c1445abc7d',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
