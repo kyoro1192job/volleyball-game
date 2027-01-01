@@ -2020,7 +2020,9 @@ async function monthIn(){
    at most one of a school, rather not all of one position. Then our own ace (S.ace, or else our best spiker on court) */
 const NEWSN=3,NEWSNT=4;
 const NWSK={jsv:'うなる剛球ジャンプサーブ',jfl:'レシーバーを惑わす揺れるサーブ',csv:'狙いを外さない精密サーブ',psp:'コートを打ち抜く豪打',qk:'電光石火の速攻',bka:'後ろから襲いかかるバックアタック',wall:'ネット際にそびえる鉄壁',dig:'ボールを落とさない守りの要',tos:'攻撃を自在に操る司令塔',two:'相手の意表を突く2アタック',
- clt:'土壇場で輝く勝負師',gut:'逆境で燃え上がる闘志',tgh:'走り続ける底なしのスタミナ',rec:'何度でもよみがえるタフネス',grt:'最後まで倒れない根性',fnt:'変幻自在のフェイント',cap:'仲間を束ねる大黒柱',mood:'チームを明るく照らす太陽'};
+ clt:'土壇場で輝く勝負師',gut:'逆境で燃え上がる闘志',tgh:'走り続ける底なしのスタミナ',rec:'何度でもよみがえるタフネス',grt:'最後まで倒れない根性',fnt:'変幻自在のフェイント',cap:'仲間を束ねる大黒柱',mood:'チームを明るく照らす太陽',
+ acs:'一撃で決めるサービスエース',crs:'空いた所を射抜くコース打ち',bot:'ブロックを弾き飛ばす技ありの一打',bad:'どんなトスも打ち切る腕っぷし',sol:'ミスを許さない堅実な攻撃',lead:'最後まで見極めるリードブロック',help:'隙間を許さないブロックの連係',
+ pas:'乱れを知らない完璧なAパス',sup:'不可能を拾うスーパーレシーブ',fke:'ブロックを置き去りにするトス',cov:'乱れた球も生き返らせるトス',stop:'相手の勢いを断ち切る一人',sub:'流れを変える途中出場の切り札',bench:'ベンチから響く大きな声'};
 const NWST={pow:'力でねじ伏せるパワー',spd:'誰も追いつけないスピード',tec:'正確無比なテクニック',blk:'高くそびえるブロック',sta:'衰えを知らないスタミナ',spi:'折れない強い心'};
 const nwBest=p=>STK.reduce((a,k)=>p[k]*(.5+(W[p.pos][k]||0))>p[a]*(.5+(W[p.pos][a]||0))?k:a);
 function newsPicks(id){
@@ -2394,9 +2396,24 @@ const SKL={
  grt:{n:'根性',d:'試合の体力が少なくなっても能力が落ちにくい',c:'#6b8e23',w:{WS:1,MB:1,OP:1,S:1,L:1}},
  fnt:{n:'フェイントの名手',d:'軟攻（フェイント）の威力が上がる',c:'#f08c00',w:{WS:3,OP:2,S:2,MB:1}},
  cap:{n:'キャプテンシー',d:'コートにいると味方全員の試合の体力が減りにくい（チームで1人分まで）',c:'#e05297',w:{WS:1,MB:1,OP:1,S:1,L:1}},
- mood:{n:'ムードメーカー',d:'コートにいると味方全員の能力が少し上がる（チームで1人分まで）',c:'#e05297',w:{WS:1,MB:1,OP:1,S:1,L:1}}};
-const SKB={jsv:6,jsvErr:.01,jfl:2.5,jflErr:.005,jflQ:.035,csvErr:.03,csv:2.5,psp:3,qk:2,qkW:1.6,bka:5.5,bkaW:2,wall:4,dig:3.5,tos:.03,clt:4.5,gut:4.5,mood:.5,tgh:.35,rec:1.8,grt:.15,fnt:2.5,cap:.85,
-  two:3,twoP:.25,twoQ:.45,twoB:.3};/* 2アタック: twoP the chance on a pass better than twoQ, twoB the chance that a blocker sees it coming */
+ mood:{n:'ムードメーカー',d:'コートにいると味方全員の能力が少し上がる（チームで1人分まで）',c:'#e05297',w:{WS:1,MB:1,OP:1,S:1,L:1}},
+ acs:{n:'エースサーバー',d:'サービスエースが出やすくなる',c:'#e2553d',w:{WS:2,OP:2,S:2,MB:2,L:0}},
+ crs:{n:'コース打ち',d:'レシーバーのいない所を狙い、スパイクを拾われにくい',c:'#f08c00',w:{WS:3,OP:3,MB:1,S:0,L:0}},
+ bot:{n:'ブロックアウト',d:'ブロックされそうなスパイクを、相手の手に当てて外へ出すことがある',c:'#f08c00',w:{WS:3,OP:3,MB:1,S:0,L:0}},
+ bad:{n:'悪球打ち',d:'トスが乱れてもスパイクの威力が落ちない',c:'#f08c00',w:{WS:3,OP:3,MB:1,S:0,L:0}},
+ sol:{n:'堅実な攻撃',d:'スパイクミスが減る',c:'#f08c00',w:{WS:2,OP:2,MB:2,S:0,L:0}},
+ lead:{n:'リードブロック',d:'前衛のMBのとき、味方のブロックが遅れにくくなる',c:'#2a9d8f',w:{MB:5,WS:0,OP:0,S:0,L:0}},
+ help:{n:'ブロックの連係',d:'2枚目・3枚目で跳んだとき、ブロックがより強くなる',c:'#2a9d8f',w:{WS:3,OP:2,S:3,MB:2,L:0}},
+ pas:{n:'Aパス',d:'サーブレシーブがセッターにきれいに返りやすい',c:'#2a9d8f',w:{L:5,WS:3,OP:1,MB:0,S:0}},
+ sup:{n:'スーパーレシーブ',d:'決まりそうなスパイクを拾うことがある',c:'#2a9d8f',w:{L:5,WS:3,S:2,OP:1,MB:0}},
+ fke:{n:'トスフェイク',d:'トスを上げるとき、相手のブロックが遅れやすくなる',c:'#7b5cd6',w:{S:5,WS:0,MB:0,OP:0,L:0}},
+ cov:{n:'カバートス',d:'レシーブが乱れてもトスの質が落ちにくい',c:'#7b5cd6',w:{S:5,WS:0,MB:0,OP:0,L:0}},
+ stop:{n:'流れを断つ',d:'相手が3点以上続けて取っているとき能力が上がる',c:'#d4a017',w:{WS:1,MB:1,OP:1,S:1,L:1}},
+ sub:{n:'切り札',d:'スタメンではなく、途中から出場すると能力が上がる',c:'#d4a017',w:{WS:1,MB:1,OP:1,S:1,L:1}},
+ bench:{n:'ベンチの声',d:'控えにいると味方全員の能力が少し上がる（チームで1人分まで）',c:'#e05297',w:{WS:1,MB:1,OP:1,S:1,L:1}}};
+const SKB={acs:.04,crs:5,bot:.18,bad:.68,sol:.02,lead:.3,help:2.5,pas:.12,sup:.06,fke:.15,cov:.55,stop:4.5,sub:5,bench:.5,
+  jsv:6,jsvErr:.01,jfl:2.5,jflErr:.005,jflQ:.035,csvErr:.03,csv:2.5,psp:3,qk:2,qkW:1.6,bka:5.5,bkaW:2,wall:4,dig:3.5,tos:.03,clt:4.5,gut:4.5,mood:.5,tgh:.35,rec:1.8,grt:.15,fnt:2.5,cap:.85,
+  two:3,twoP:.25,twoQ:.45,twoB:.3};/* 2アタック: twoP the chance on a pass better than twoQ, twoB the chance that a blocker sees it coming. acs, sol, lead, fke: added to or taken off the chance; bot, sup: the chance; bad, cov: the least quality a set or a pass counts as; pas: pass quality */
 const hs=(a,k)=>!!(a&&a.sk&&a.sk.includes(k));
 /* one random ability this player can still learn, weighted by position (stays inside SKMAX) */
 function rollSkill(p){
@@ -2443,7 +2460,8 @@ const capOn=(m,T)=>T.capt&&crew(m,T).some(x=>x.id===T.capt);
 const a2=(a,kind,s='a')=>avg(MUX[kind][s].map(k=>a.e[k]));
 /* the same in the match right now: with the captain, tiredness and the two late-game abilities */
 const mv=(a,kind,s,m)=>{/* m.ex: see limitEdge */const T=m.sides[a.t],O=m.sides[1-a.t],v=a2(a,kind,s);
-  return v+(a.id!==T.capt&&capOn(m,T)?CAPT.all:0)-Math.max(v,MSTA.ref)*fatP(a)*(hs(a,'grt')?SKB.grt:1)-(m.ex||0)*(a.t?-1:1)+(hs(a,'clt')&&Math.max(T.score,O.score)>=20?SKB.clt:0)+(hs(a,'gut')&&O.score-T.score>=3?SKB.gut:0);};
+  return v+(a.id!==T.capt&&capOn(m,T)?CAPT.all:0)-Math.max(v,MSTA.ref)*fatP(a)*(hs(a,'grt')?SKB.grt:1)-(m.ex||0)*(a.t?-1:1)+(hs(a,'clt')&&Math.max(T.score,O.score)>=20?SKB.clt:0)+(hs(a,'gut')&&O.score-T.score>=3?SKB.gut:0)
+    +(hs(a,'stop')&&O.streak>=3?SKB.stop:0)+(hs(a,'sub')&&T.st0&&!T.st0.includes(a.id)?SKB.sub:0)+((T.bench||[]).some(x=>hs(x,'bench'))?SKB.bench:0);};/* T.st0: who started the match */
 /* what each side brings to a match-up besides tactics: skills, height, エース */
 const srvV=(a,m,js)=>mv(a,'srv','a',m)+(js==='jsv'?SKB.jsv:js==='jfl'?SKB.jfl:0)+(hs(a,'csv')?SKB.csv:0);
 const rcvV=(a,m)=>mv(a,'srv','d',m)+(hs(a,'dig')?SKB.dig:0);
@@ -2524,7 +2542,7 @@ function mkAgent(p,t,role){
 /* builds a match without touching S.match (also used by the debug win-rate simulation) */
 /* our side of a match, from the lineup of the 編成 screen */
 function ourTeam(){
-  const A={name:S.school,user:1,tac:{...S.tac},score:0,sets:0,streak:0,to:2,subs:6,ace:P(S.ace)&&S.lib!==S.ace?S.ace:null,capt:P(S.capt)?S.capt:null};
+  const A={name:S.school,user:1,st0:[...L7()],tac:{...S.tac},score:0,sets:0,streak:0,to:2,subs:6,ace:P(S.ace)&&S.lib!==S.ace?S.ace:null,capt:P(S.capt)?S.capt:null};
   A.rot=S.lineup.map((id,i)=>mkAgent(P(id),0,roleAt(i)));A.lib=mkAgent(P(S.lib),0,'L');
   A.bench=benchPs().map(p=>mkAgent(p,0));return A;
 }
@@ -2598,7 +2616,7 @@ function mkMatch(o,bo,ctx,title){
   const A=ourTeam(),B={name:o.name,user:0,score:0,sets:0,streak:0,to:2,subs:6,co:oppCoach(o.name),...oppTeam(o,ctx.id)},sty=styOf(o.name);
   B.sty=sty;B.tac={atk:STY[sty].atk,def:STY[sty].def};
   {const oc=B.rot.filter(a=>a.pos!=='S');B.ace=oc.reduce((a,b)=>a2(b,'spk')>a2(a,'spk')?b:a).id;B.capt=[...B.rot,B.lib].reduce((a,b)=>b.pl.grade>a.pl.grade?b:a).id;}
-  setE(A,B);
+  B.st0=[...B.rot,B.lib].map(a=>a.id);setE(A,B);
   const fs=R(0,1);
   const m={title,ctx,bo,sides:[A,B],serve:fs,fs,set:1,ss:[],state:'play',speed:1,simt:0,wait:0,next:null,fl:null,loose:null,ball:{x:0,y:1,z:0},hold:null,touch:null,pend:null,flash:'',fsc:null,hits:0,phys:2,
     log:[{t:`${title}　${S.school} 対 ${o.name}　試合開始！（${bo}セットマッチ）`,sys:1}],logv:0,winner:null,olv:o.lv,ork:o.rk,played:[...L7()]};
@@ -2835,13 +2853,13 @@ function doServe(m){
     else{const to={...wp(1-t,9.6+rnd()*1.6,(rnd()-.5)*2.8),y:BR};fly(m,from,to,Math.hypot(to.x-from.x,to.z-from.z)/spd,0,{k:'dead',w:1-t,txt:`${sv.sn}のサーブはアウト…サーブミス`,...ms(sv,'サーブミス')},fo);}
     show(false);return;
   }
-  if(rnd()<cl(JB.ace+d/JD.ace,0.005,0.3)){
+  if(rnd()<cl(JB.ace+d/JD.ace+(hs(sv,'acs')?SKB.acs:0),0.005,0.3)){
     sv.st.a++;const good=js&&rnd()<JSV.good;if(good){kmh=Math.max(kmh,jsvKmh(stOf(sv,'pow')));spd=kmh/3.6;}
     const Tf=fly(m,from,{...lp,y:BR},Math.hypot(lp.x-from.x,lp.z-from.z)/spd,0,{k:'dead',w:t,txt:`${sv.sn}のサービスエース！${vsT(svv,rv,rp.sn)}`,actor:sv.id,flash:'サービスエース!',big:1},fo);
     setT(rp,{x:rp.x+(lp.x-rp.x)*0.55,z:rp.z+(lp.z-rp.z)*0.55});act(rp,'dive',m,Tf+1.1,{c:Tf});m.fl.ev.cl=closeCut(m,rp,lp);m.fl.ev.wb=jf;
     show(good);return;
   }
-  const q=cl(JB.pass-d/JD.pass-(jf?SKB.jflQ:0)+(rnd()-0.5)*0.35,0.08,1);
+  const q=cl(JB.pass-d/JD.pass-(jf?SKB.jflQ:0)+(hs(rp,'pas')?SKB.pas:0)+(rnd()-0.5)*0.35,0.08,1);
   const Ts=o=>Math.hypot(o.x-from.x,o.z-from.z)/spd,rl=inReach(rp,lp,Ts);
   stand(rp,rl,1-t);
   fly(m,from,{...rl,y:0.7},Ts(rl),0,{k:'pass',t:1-t,id:rp.id,q,kind:'recv'},fo);m.fl.ev.cl=closeCut(m,rp,rl);m.fl.ev.wb=jf;
@@ -2906,7 +2924,7 @@ function doSet(m,ev){
   m.touch=[t,st.id];m.hits++;tch(m,st,MSTA.toss);
   const from={x:m.ball.x,y:m.ball.y,z:m.ball.z};fx('set',from);
   const oc=crew(m,T),q=ev.q,tac=T.tac.atk;
-  const tv=mv(st,'toss','a',m),setQ=cl(q*0.65+tv/JD.toss+(hs(st,'tos')?SKB.tos:0),0.1,1.15);
+  const tv=mv(st,'toss','a',m),setQ=cl((hs(st,'cov')?Math.max(q,SKB.cov):q)*0.65+tv/JD.toss+(hs(st,'tos')?SKB.tos:0),0.1,1.15);
   const c=[],ln=laneMap(T),qt=btac(T,'atk')==='quick',qq=qt?QKT.q:.55;
   oc.forEach((p,i)=>{
     if(p===st||p.pos==='L')return;
@@ -2937,7 +2955,7 @@ function doSet(m,ev){
   const dtac=btac(D,'def');let nb=quick?(dtac==='mark'?2:1):(dtac==='block'?3:2)-(btac(T,'atk')==='tdiff'?1:0);
   /* トス VS ブロックの読み: the setter against the opposing middle. If he wins, one helping blocker comes too late */
   const mid=fr.find(b=>b.pos==='MB')||mb;
-  if(nb>1&&mid&&rnd()<cl(JB.late+(tv-mv(mid,'toss','b',m))/JD.late,.05,.8))nb--;
+  if(nb>1&&mid&&rnd()<cl(JB.late+(tv-mv(mid,'toss','b',m))/JD.late+(hs(st,'fke')?SKB.fke:0)-(hs(mid,'lead')?SKB.lead:0),.05,.8))nb--;
   /* the first blocker is the one the hitter has to beat, the others help */
   /* whoever cannot be there when the ball is hit does not jump */
   const bl=blkLine(m,ap,kind,hp.z).slice(0,nb).filter(b=>runT(b,Math.max(0,Math.hypot(b.x-sg(1-t)*.42,b.z-hp.z)-BLKR))<=Tt);if(bl.length){const b0=blkTop(m,ap,kind,bl);bl.sort((a,b)=>(b===b0)-(a===b0));}
@@ -3001,14 +3019,14 @@ function doHit(m,ev){
   const kind=two?'2アタック':ev.bk?'バックアタック':ev.quick?'速攻':soft?'フェイント':tac==='power'?'強打':tac==='tdiff'?'時間差':'スパイク';
   /* the hitter's value, with the read of the tactics and the quality of the set */
   const spv=atkV(ap,mk,m,laneZ(t,m.ball.z))+rd*MB.read+(BATK[ba]||0)+(ev.quick?12:0)-(ev.bk?6:0)+Math.min(att.streak,5)*1.5;
-  const pw=spv*(0.65+0.35*ev.setQ)+MUSET;
+  const pw=spv*(0.65+0.35*(hs(ap,'bad')?Math.max(ev.setQ,SKB.bad):ev.setQ))+MUSET;
   /* スパイク VS ブロック: the first blocker's own value; every helper adds JD.sup */
   const bls=(ev.bl||[]).map(id=>findA(m,1-t,id)).filter(Boolean),b0=bls[0];tch(m,ap);bls.forEach(b=>tch(m,b));
-  const blk=(b0?blkV(b0,mk,m)+(bls.length-1)*JD.sup:25)+(DBLK[bd]||0)+(bd==='acem'?(isAceOf(m,att,ap)?8:-2):0)-(ev.quick?(bd==='mark'?-4:10):0);
+  const blk=(b0?blkV(b0,mk,m)+bls.slice(1).reduce((v,b)=>v+JD.sup+(hs(b,'help')?SKB.help:0),0):25)+(DBLK[bd]||0)+(bd==='acem'?(isAceOf(m,att,ap)?8:-2):0)-(ev.quick?(bd==='mark'?-4:10):0);
   /* スパイク VS レシーブ: the one player it goes to */
   const ocd=crew(m,def),digs=ocd.filter((p,i)=>!isFront(i));
-  const dv=p=>digV(p,mk,m)+(bd==='dig'?10:0)+(bd&&tac==='soft'?4:0),dp=aimAt(digs,dv,a2(ap,'soft'))||pick(digs),dg=dv(dp);
-  const errP=cl(JB.spkErr+(ba==='power'?0.03:ba==='soft'?-0.035:0)-(pw-blk)/JD.spkErr,0.02,0.32);
+  const dv=p=>digV(p,mk,m)+(bd==='dig'?10:0)+(bd&&tac==='soft'?4:0),dp=aimAt(digs,dv,a2(ap,'soft'))||pick(digs),dg=dv(dp)-(hs(ap,'crs')&&!soft?SKB.crs:0);
+  const errP=cl(JB.spkErr+(ba==='power'?0.03:ba==='soft'?-0.035:0)-(pw-blk)/JD.spkErr-(hs(ap,'sol')?SKB.sol:0),0.02,0.32);
   const from={x:m.ball.x,y:m.ball.y,z:m.ball.z};
   fx('hit',{v:soft?.35:1,...from});
   const spd=17+spv/6;
@@ -3023,7 +3041,8 @@ function doHit(m,ev){
   const bP=cl(JB.blk+(blk-pw)/JD.blk,0.02,0.34)*(soft?0.4:1);
   const kP=cl(JB.kill+(pw-blk*JD.kb-dg*(1-JD.kb))/JD.kill,0.1,0.82);
   const y=rnd();
-  if(y<bP&&bls.length){
+  const bx=y<bP&&bls.length&&!soft&&hs(ap,'bot')&&rnd()<SKB.bot,sd=!bx&&y<bP+kP&&hs(dp,'sup')&&rnd()<SKB.sup;/* ブロックアウト instead of a block; スーパーレシーブ instead of a point */
+  if(y<bP&&bls.length&&!bx){
     const b=bls.length>1&&rnd()<.25?bls[1]:b0;b.st.b++;
     const to={...wp(t,0.7+rnd()*2.2,(b.z/3.1)*(t===0?1:-1)+(rnd()-.5)*0.6),y:BR};
     fly(m,{x:sg(t)*0.2,y:from.y,z:b.z},to,0.42,0,{k:'dead',w:1-t,txt:`${b.sn}がブロックシャット！${vsT(blk,pw,ap.sn)}`,actor:b.id,at:1-t,flash:'ブロック!'},{net:1});
@@ -3031,10 +3050,10 @@ function doHit(m,ev){
     if(!hitStop(m,stOf(b,'blk'),{s:'hsB',x:sg(t)*0.2,y:from.y,z:b.z,t:1-t}))fx('slam',{x:0,y:from.y,z:b.z,t:1-t});
     return;
   }
-  if(y<bP+kP){
+  if(y<bP+kP&&!sd){
     ap.st.k++;{const sa=ev.sid!=null&&ev.sid!==ap.id?findA(m,t,ev.sid):null;if(sa)sa.st.s=(sa.st.s||0)+1;}
     const bo=bls.length>1&&rnd()<.3?bls[1]:b0;
-    if(bo&&!soft&&rnd()<cl(BOUT.p+(ap.e.tec-bo.e.blk)/BOUT.d,BOUT.lo,BOUT.hi)){
+    if(bo&&!soft&&(bx||rnd()<cl(BOUT.p+(ap.e.tec-bo.e.blk)/BOUT.d,BOUT.lo,BOUT.hi))){
       blkOut(m,t,ap,bo,from,{k:'dead',w:t,txt:`${ap.sn}の${kind}が${bo.sn}の手に当たって外へ！ ブロックアウト${vsT(pw,blk,bo.sn)}`,actor:ap.id,at:t,flash:'ブロックアウト!'});
       hitStop(m,stOf(ap,'pow'),{s:'hsS',...from,t});return;
     }
@@ -3049,7 +3068,7 @@ function doHit(m,ev){
   }
   const lp=inReach(dp,inCourt(1-t,{x:dp.x+(rnd()-.5)*2.4,z:dp.z+(rnd()-.5)*2.6}),T_);
   stand(dp,lp,1-t);
-  say(m,t,`${ap.sn}の${kind}を${dp.sn}が拾う`);
+  say(m,t,sd?`${dp.sn}のスーパーレシーブ！ ${ap.sn}の${kind}を拾う`:`${ap.sn}の${kind}を${dp.sn}が拾う`);
   const Td=fly(m,from,{...lp,y:0.62},T_(lp),soft?from.y+(two?.1:.35):0,{k:'pass',t:1-t,id:dp.id,q:cl(JB.dig+(dg-pw)/JD.dig+rnd()*0.3,0.08,0.9),kind:'dig'});m.fl.ev.cl=closeCut(m,dp,lp,Td);
 }
 /* the title across the screen, for every point: what decided it and the player who did it, or who missed (with whose point it is) */
@@ -5183,7 +5202,7 @@ const HELP=`<details><summary>遊び方</summary><ul>
 <li>練習の日は、デッキから引いた手札（学校ランクが上がるほど多い）をエネルギー3の範囲で使い、部員に経験値を与えて育てます。最初のデッキは基礎練習（各2枚）と練習休み3枚だけ。試合の勝利（3枚から1枚）、大会優勝（レア）、イベント、ショップで新しいカードを集めましょう。</li>
 <li>能力はパワー・スピード・テクニック・ブロック・スタミナ・スピリットの6つ。性格に合った能力は経験値+20%、天才は+50%（1.5倍）。毎月のはじめに、部員ごとの練習指示で能力かポジションを1つ選びます。能力なら伸びやすくなり、ポジションならその適性が上がっていきます。モチベーションが高いほど伸び（低い -10%〜最高 +20%）、体力が2未満だと経験値が半分になります。疲労●のある練習カードを使うたびに、対象の部員ごとに体力が減るかどうかの抽選があります（基本の確率は疲労●1つで15%、2つで35%、3つで60%。合宿中は上がる）。体力は「練習休み」などの回復カードを使うか、イベントで回復します。この練習の体力は試合には影響しません。</li>
 <li>試合では、別に「試合の体力」があります。試合開始時の体力はスタミナの値と同じで（スタミナ50なら50）、ボールに触れるたび（トスは半分）と、コートに立ってラリーを1本終えるたびに少しずつ減ります。最大の50%を切ると少しずつ能力が下がりはじめ、10%で15%、0になると35%下がります。35%まで減ると「疲れが見える」と知らせが出ます。セットをまたぐと、最大の10%ぶん回復します。スタミナが低い選手ほど早く疲れ、5セットの試合では先発だけで戦い抜くのは難しくなります。ベンチに下げた選手はラリーのたびに回復するので、疲れた選手を控えと交代させ、元気になったら戻しましょう（試合中の「編成」に体力が出ます）。</li>
-<li>部員は特殊能力（ジャンプサーブ・ジャンプフローター・鉄壁・守備職人・パワースパイカー・2アタックなど18種）を1人5つまで持てます。最初から持っている部員もいて、試合で活躍するとまれに新しく覚えます。ショップの秘伝書を買えば、選んだ部員に覚えさせられます（5つ持っている部員は1つ忘れて覚えます）。相手校の選手も、ランクが高いほど多く持っています。</li>
+<li>部員は特殊能力（ジャンプサーブ・ジャンプフローター・鉄壁・守備職人・パワースパイカー・2アタックなど32種）を1人5つまで持てます。最初から持っている部員もいて、試合で活躍するとまれに新しく覚えます。ショップの秘伝書を買えば、選んだ部員に覚えさせられます（5つ持っている部員は1つ忘れて覚えます）。相手校の選手も、ランクが高いほど多く持っています。</li>
 <li>部員にはモチベーション（低い・ふつう・高い・最高）があり、矢印のアイコンで表示します（下向きが低い、真上が最高）。モチベーションが高いほど練習の経験値が増え（低い -10%・ふつう ±0・高い +10%・最高 +20%）、試合が始まるときの調子もモチベーションから抽選されます（低い：絶不調〜普通、ふつう：不調〜好調、高い：普通〜絶好調、最高：好調か絶好調）。調子は試合での能力に効きます（絶好調 +3%・好調 +1.5%・不調 -4%・絶不調 -8%）。相手校の選手の調子は、試合ごとに絶不調〜絶好調から決まります。モチベーションはイベント・カード（ミニゲーム、試合観戦、地獄のシリーズなど）・ショップの差し入れ・試合の勝ち負けで上下します。上がったモチベーションはずっとは続かず、月が変わるたびに、半分くらいの確率でふつうへ一段階戻ります。選手の顔マークは、試合中は調子、それ以外はモチベーションを表します。</li>
 <li>レリック（部の備品）は持っているだけで効果が続きます。体力が減りにくい、経験値アップなど。ショップ・一部のイベント・大会優勝で手に入ります。</li>
 <li>練習のあとは監督の行き先を3か所から選びます。選手・マネージャー・先生・OBがいる場所ではイベントが起き、誰もいない場所ではごくまれに珍しいことが起きます。そのあと、ときどきランダムイベント（合同練習、差し入れ、風邪の流行など）も起きます。</li>
@@ -6041,7 +6060,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='7fbdf224be',t0=Date.now();let at=0;
+<script>(()=>{const V='0a88cf331d',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
