@@ -1601,9 +1601,10 @@ function oppCoach(n){
   if(!q)q=[n,genFace(2)];
   L.push(q);if(L.length>60)L.shift();return q[1];
 }
-function newPlayer(lv,grade,pos,id,ap){
+/* gen: the chance that he is a 天才 */
+function newPlayer(lv,grade,pos,id,ap,gen=.03){
   pos=pos||pick(['S','WS','WS','WS','MB','MB','MB','OP','L']);
-  const p={id:id??S.nid++,name:pick(SUR)+' '+pick(GM),grade,pos,h:Math.round(178+(rnd()+rnd()+rnd()-1.5)*7+(pos==='MB'?7:pos==='OP'?4:pos==='L'?-6:0)),per:pick(PERK),gen:rnd()<.03,gt:gtAt(rnd()),lh:rnd()<HAND.rate?1:0,cond:0,mot:1,hp:HPMAX,face:genFace(),ex:{}};
+  const p={id:id??S.nid++,name:pick(SUR)+' '+pick(GM),grade,pos,h:Math.round(178+(rnd()+rnd()+rnd()-1.5)*7+(pos==='MB'?7:pos==='OP'?4:pos==='L'?-6:0)),per:pick(PERK),gen:rnd()<gen,gt:gtAt(rnd()),lh:rnd()<HAND.rate?1:0,cond:0,mot:1,hp:HPMAX,face:genFace(),ex:{}};
   STK.forEach(k=>setLv(p,k,lv+R(-8,8)+(KEYST[pos].includes(k)?8:0)));
   genApt(p,ap??aptPts(grade));
   p.sk=[];SKSTART.forEach(c=>{if(rnd()<c+(p.gen?.2:0))addSkill(p,rollSkill(p));});
@@ -1779,13 +1780,13 @@ function retire3(notes){
    A scouting right (the card 「スカウト」, SCT.handP a practice turn, or bought in the shop for SCT.cost) is spent on
    choosing a prefecture; there one prospect may be asked, succeeding with SCT.rate[school rank]. A failed one can be
    asked again on a later visit, each time with SCT.again more (p.ask: how often he has turned the school down). In April the promised ones join; more than the intake → drawn by lot. */
-const SCT={per:10,rate:[.1,.2,.3,.4,.5,.6,.7,.8],again:.1,handP:.2,cost:20000};
+const SCT={per:10,gen:.01,rate:[.1,.2,.3,.4,.5,.6,.7,.8],again:.1,handP:.2,cost:20000};
 const PREF='北海道 青森 岩手 宮城 秋田 山形 福島 茨城 栃木 群馬 埼玉 千葉 東京 神奈川 新潟 富山 石川 福井 山梨 長野 岐阜 静岡 愛知 三重 滋賀 京都 大阪 兵庫 奈良 和歌山 鳥取 島根 岡山 広島 山口 徳島 香川 愛媛 高知 福岡 佐賀 長崎 熊本 大分 宮崎 鹿児島 沖縄'.split(' ');
 const scSeason=()=>{const m=SCH[S.hw].m;return m>=10||m<=2;};
 const scRate=p=>Math.min(1,SCT.rate[S.rk]+(p&&p.st==='ng'?(p.ask||1)*SCT.again:0));
 const scPrice=()=>shopPrice(SCT.cost);
 function scPool(){if(!S.scp||S.scp.y!==S.year)S.scp={y:S.year,rk:S.rk,pf:{}};return S.scp;}
-function scPref(i){const sp=scPool();if(!sp.pf[i])sp.pf[i]=Array.from({length:SCT.per},()=>{const p=newPlayer(20,1);freshStats(p,sp.rk);return p;});return sp.pf[i];}
+function scPref(i){const sp=scPool();if(!sp.pf[i])sp.pf[i]=Array.from({length:SCT.per},()=>{const p=newPlayer(20,1,null,null,null,SCT.gen);freshStats(p,sp.rk);return p;});return sp.pf[i];}
 const scOk=(y=S.year)=>S.scp&&S.scp.y===y?Object.values(S.scp.pf).flat().filter(p=>p.st==='ok'):[];
 const aRK=v=>`<b class="rk r${aptR(v)}">${aptR(v)}</b>`;
 /* a prospect, one box: face, name, height, overall, stats, aptitudes, then the ask button or the result so far */
@@ -6060,7 +6061,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='0a88cf331d',t0=Date.now();let at=0;
+<script>(()=>{const V='4820731dda',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
