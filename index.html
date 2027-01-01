@@ -228,7 +228,9 @@ body.inmatch{overflow:hidden}
 .mordw .qd{outline:4px dashed #f08c00;outline-offset:1px}.mordw .qd::after{content:'交代待ち';position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#f08c00;color:#fff;font-size:10px;font-weight:800;border-radius:3px;padding:0 4px;white-space:nowrap}.mordw .sbt.qd{position:relative}
 .mord .fc.sw,.mord .sbt.sw,.ord .fc.sw,.ord .sbt.sw{border-color:#ff4d6d;box-shadow:0 0 0 4px #ff4d6d;animation:swp .8s ease-in-out infinite alternate}@keyframes swp{to{box-shadow:0 0 0 5px #ff4d6d88}}
 .ord.moppo .otitle{color:#b3261e}
-.box.mres p{font-weight:700;margin:0 0 4px;font-size:14px;line-height:1.45}.box.mres h2{margin-bottom:6px}
+/* the result after a match: the notes fit in one screen together with the OK button (fitRes), which is always in view */
+.box.mres{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden;max-height:calc(var(--vh) - 24px - 2*env(safe-area-inset-bottom))}.box.mres p{font-weight:700;margin:0 0 4px;font-size:14px;line-height:1.45;break-inside:avoid}.box.mres h2{margin-bottom:6px}.mrn{min-height:0;overflow:hidden auto;overscroll-behavior:contain}.mrn.two{columns:2;column-gap:22px}
+@media(orientation:landscape) and (max-height:600px){.box.mres.wide{grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto;gap:6px 12px;padding:10px 16px;max-width:min(860px,100vw - 2*max(16px,env(safe-area-inset-left),env(safe-area-inset-right)));max-height:calc(var(--vh) - 16px - 2*env(safe-area-inset-bottom))}.box.mres h2{margin:0;align-self:center}.box.mres .row{grid-area:1/2;margin:0}.box.mres .row button{min-width:110px}.mrn{grid-area:2/1/3/3}}
 .mordw>.ord{width:min(100%,940px);height:100%}@media(min-height:601px){.mordw>.ord:not(.prv){height:auto;max-height:100%}}.mordw>.ord{position:relative}.otitle .obk{min-height:0;padding:3px 18px;font-size:14px;background:#1b4f9c;color:#fff}
 .mordw>.prv{grid-template:"title title" auto "a b" minmax(0,1fr) "f f" auto/minmax(0,1fr) minmax(0,1fr);gap:5px 0}
 .prs{grid-area:a;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:4px;min-width:0;min-height:0}.prs.op{grid-area:b}
@@ -3404,7 +3406,7 @@ async function endMatch(){
   notes.push(...expN,...learned);
   advanceHalf(notes);
   save();render();
-  await ask(notesHTML(when,notes),[{t:'OK'}],'wide mres');
+  await ask(notesHTML(when,notes).replace('</h2>','</h2><div class="mrn">')+'</div>',[{t:'OK'}],'wide mres');
   busy=false;
   if(reward)await cardReward(reward,champ?'優勝の副賞！ レアカードを1枚選ぼう':won?'勝利のごほうび':'試合のふりかえり');
   save();render();
@@ -5513,8 +5515,15 @@ function fit(e){
   for(let z=.96;over();z-=.04){if(z<.7){set('','','');return;}set(z.toFixed(2),W/z+'px',H/z+'px');}/* a dialog keeps its size on the screen */
   st.overflow='hidden';
 }
+/* the notes after a match: in two columns when they are too long for one, then smaller */
+function fitRes(){
+  const e=modalEl.querySelector('.mrn');if(!e)return;const over=()=>e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1,c=e.classList;
+  c.remove('two');e.style.zoom='';if(innerWidth>innerHeight&&over())c.add('two');
+  for(let z=.96;over()&&z>.63;z-=.04)e.style.zoom=z.toFixed(2);
+  if(over()){c.remove('two');e.style.zoom='';}/* never so far: then only the notes scroll */
+}
 const fitAll=()=>{const l=app.querySelector('.tlist');if(l){l.style.zoom='';l.classList.toggle('nar',l.offsetWidth<410);}app.querySelectorAll('.tview>.panel,.sview>.panel,.vfull:not(.dbg),.rview>.rco').forEach(fit);};
-addEventListener('resize',()=>{fitAll();document.querySelectorAll('.fpick,.pbox,.nwb').forEach(fit);});
+addEventListener('resize',()=>{fitAll();document.querySelectorAll('.fpick,.pbox,.nwb').forEach(fit);fitRes();});
 function render(){const back=keepScroll(app,scrAt);drawAll();fitAll();back();}
 function drawAll(){auBar();
   if(TS.auo){document.body.classList.remove('inmatch','hasnav');app.innerHTML=auView();return;}
@@ -5538,7 +5547,7 @@ function drawAll(){auBar();
 function showModal(html,btns,cls){
   mcb=btns;
   modalEl.innerHTML=`<div class="box ${cls||''}" role="dialog" aria-modal="true">${html}<div class="row">${btns.map((b,i)=>`<button class="${b.cls||(i===0&&btns.length<4?'big':'ghost')}" data-act="mb" data-i="${i}">${b.t}</button>`).join('')}</div></div>`;
-  modalEl.hidden=false;if(/fpick/.test(cls))fit(modalEl.firstChild);else if(cls==='nws')fit(modalEl.querySelector('.nwb'));
+  modalEl.hidden=false;if(/fpick/.test(cls))fit(modalEl.firstChild);else if(cls==='nws')fit(modalEl.querySelector('.nwb'));else fitRes();
   modalEl.querySelector('button')?.focus({preventScroll:true});
 }
 /* ---------- the whole game by itself (自動プレイ): a year to watch ----------
