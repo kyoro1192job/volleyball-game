@@ -228,7 +228,7 @@ body.inmatch{overflow:hidden}
 .mordw .qd{outline:4px dashed #f08c00;outline-offset:1px}.mordw .qd::after{content:'交代待ち';position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#f08c00;color:#fff;font-size:10px;font-weight:800;border-radius:3px;padding:0 4px;white-space:nowrap}.mordw .sbt.qd{position:relative}
 .mord .fc.sw,.mord .sbt.sw,.ord .fc.sw,.ord .sbt.sw{border-color:#ff4d6d;box-shadow:0 0 0 4px #ff4d6d;animation:swp .8s ease-in-out infinite alternate}@keyframes swp{to{box-shadow:0 0 0 5px #ff4d6d88}}
 .ord.moppo .otitle{color:#b3261e}
-.box.mres p{margin:0 0 4px;font-size:14px;line-height:1.45}.box.mres h2{margin-bottom:6px}
+.box.mres p{font-weight:700;margin:0 0 4px;font-size:14px;line-height:1.45}.box.mres h2{margin-bottom:6px}
 .mordw>.ord{width:min(100%,940px);height:100%}@media(min-height:601px){.mordw>.ord:not(.prv){height:auto;max-height:100%}}.mordw>.ord{position:relative}.otitle .obk{min-height:0;padding:3px 18px;font-size:14px;background:#1b4f9c;color:#fff}
 .mordw>.prv{grid-template:"title title" auto "a b" minmax(0,1fr) "f f" auto/minmax(0,1fr) minmax(0,1fr);gap:5px 0}
 .prs{grid-area:a;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:4px;min-width:0;min-height:0}.prs.op{grid-area:b}
@@ -338,7 +338,7 @@ body.inmatch{overflow:hidden}
 .res{border-radius:4px;padding:16px;text-align:center;color:#fff}
 .res.win{background:var(--tl)}.res.lose,.res.draw{background:#4c5568}
 .res h2{font-size:40px}
-.res p{margin:6px 0}
+.res p{margin:6px 0}.res p,.htb>p{font-weight:800}.res p>span{display:inline-block}
 .htb{background:var(--tl);color:#fff;border-radius:4px;padding:12px;display:grid;gap:8px}
 .htb h2{margin:0}
 /* modal */
@@ -5241,7 +5241,7 @@ function matchView(){
   if(m.state==='over'){
     const w=m.winner,all=allA(A).concat(A.bench);const sc=p=>p.st.k*3+p.st.b*3+p.st.a*3+p.st.d;
     const mvp=all.slice().sort((a,b)=>sc(b)-sc(a))[0];
-    low=`<div class="mcenter fin"><div class="mbox"><div class="res ${w===0?'win':'lose'}"><h2>${w===0?'勝利！':'敗戦…'}</h2><p>セット ${A.sets}-${B.sets}</p><p>${ssl}</p>${mvp&&sc(mvp)?`<div class="mvp"><span class="fw">${face(mvp,64,0,mvp.pos)}</span><p>チーム最多活躍：${esc(mvp.sn)}<br>アタック${mvp.st.k}・ブロック${mvp.st.b}・エース${mvp.st.a}・ディグ${mvp.st.d}</p></div>`:''}${S.test?'<div class="row" style="justify-content:center;margin:0"><button class="big" data-act="tmagain" style="background:#fff;color:#1a2744;box-shadow:none">もう一度</button><button class="ghost" data-act="tmend" style="background:#fff;color:#1a2744;box-shadow:none">設定に戻る</button></div>':'<button class="big" data-act="mend" style="background:#fff;color:#1a2744;box-shadow:none">次へ</button>'}</div></div></div>`;
+    low=`<div class="mcenter fin"><div class="mbox"><div class="res ${w===0?'win':'lose'}"><h2>${w===0?'勝利！':'敗戦…'}</h2><p>セット ${A.sets}-${B.sets}</p><p>${ssl.split('　').map(x=>`<span>${x}</span>`).join('　')}</p>${mvp&&sc(mvp)?`<div class="mvp"><span class="fw">${face(mvp,64,0,mvp.pos)}</span><p>チーム最多活躍：${esc(mvp.sn)}<br>アタック${mvp.st.k}・ブロック${mvp.st.b}・エース${mvp.st.a}・ディグ${mvp.st.d}</p></div>`:''}${S.test?'<div class="row" style="justify-content:center;margin:0"><button class="big" data-act="tmagain" style="background:#fff;color:#1a2744;box-shadow:none">もう一度</button><button class="ghost" data-act="tmend" style="background:#fff;color:#1a2744;box-shadow:none">設定に戻る</button></div>':'<button class="big" data-act="mend" style="background:#fff;color:#1a2744;box-shadow:none">次へ</button>'}</div></div></div>`;
   }else if(m.state==='pre')low=preView(m);
   else if(m.state==='break'){
     low=(MP==='ord'?matchOrder(m):MP==='opp'?matchOrder(m,1):'')+`<div class="mcenter"><div class="htb mbox"><h2>第${m.set}セット終了</h2><p style="margin:0">${ssl}　（セット ${A.sets}-${B.sets}）</p>${tacCards(m)}${oppFav(m)}<p class="tmsg">${tacMsg()}</p><div class="row" style="justify-content:flex-end;margin:0"><button class="ghost" data-act="mp" data-v="opp">相手の編成</button><button class="ghost" data-act="mp" data-v="ord">編成・交代</button></div><button class="big" data-act="nset">第${m.set+1}セットへ</button></div></div>`;
