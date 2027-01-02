@@ -770,7 +770,7 @@ body.au #toast{bottom:calc(var(--au) + 14px)}@media(orientation:portrait){body.a
 .otitle{grid-area:title;display:flex;align-items:center;gap:10px;color:var(--tl);padding:0 4px;font-weight:900;font-size:18px;line-height:1.3;min-width:0}.otitle small{font-size:13px;color:var(--mut);white-space:nowrap}.osp{flex:1}.otitle>b{font-weight:900;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.otitle .swm{color:#c8102e}.otitle button,.otitle small{flex:none;white-space:nowrap}.otitle .ghost.obk{background:#fff;color:var(--ink)}.otitle .qbtn{margin:0}
 .ocourt{grid-area:court;min-width:0;min-height:0}.oside{grid-area:side;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px}.oside h3{margin:0;font-size:14px;color:var(--mut)}
 .ord .fcourt{box-shadow:none;border-radius:2px;margin:0;max-width:none}.ord .ocourt .fc{width:20%;box-shadow:0 2px 0 #1a274440}
-/* a player on the 編成 screens: the position at the top left, the rank at the top right, the condition under the position, ace and captain under the rank */
+/* a player on the 編成 screens: the position at the top left, the rank at the top right, the condition under the position (always shown, 普通 too), ace and captain under the rank */
 .ord :is(.fc,.sbt){min-height:0;padding:1px 0;gap:0;border-width:2px;border-radius:4px;line-height:1.2}.ord .sbt{position:relative;background:var(--soft)}
 .ord :is(.fc,.sbt) .fp{position:static;width:auto;height:auto}.ord :is(.fc,.sbt) .fp .face{width:34px;height:34px;background:none}.ord :is(.fc,.sbt)>b{font-size:12px;color:var(--ink)}
 .ord .fp :is(.fr,.rk){top:0;bottom:auto;min-width:0;padding:0 3px;font-size:10px;line-height:14px;border-radius:2px}.ord .fp .fr{left:0;right:auto}.ord .fp .rk{right:0}
@@ -5150,8 +5150,6 @@ function hpRow(){return '';}
 const TACS=[['atk','攻撃',Object.entries(ATKN)],['def','守備',Object.entries(DEFN)]];
 const SLOT=[[44,78],[81,78],[81,50],[81,22],[44,22],[44,50],[9,50]];
 /* the selected player's card on the lineup screens: aptitudes, abilities and notes (extra: more lines at the end) */
-/* the condition (モチベーション outside a match) as an icon, and nothing for an ordinary one */
-const moodX=p=>(S.match?p.cond===0:motOf(p)===1)?'':mood(p);
 const pd2HTML=(selP,selRole,tag,extra='',head='')=>`<div class="pd2"><div class="pdh"><span class="fr ${tag}">${PL(tag)}</span><b class="gy">${selP.grade}<small>年</small></b><b class="nm">${esc(selP.name)}</b>${head}</div>
     <div class="pdo"><span>総合 <b class="rk r${rank(selRole?effAs(selP,selRole):ovr(selP))}">${rank(selRole?effAs(selP,selRole):ovr(selP))}</b> <b>${selRole?effAs(selP,selRole):ovr(selP)}</b></span>${extra||`<span>体力 ${selP.hp}/${HPMAX}</span>`}${mood(selP)}${selP.gen?'<span class="skc gen" title="天才：全能力の経験値+50%">天才</span>':''}${selP.lh?'<span class="lhd">左利き</span>':''}${(selP.sk||[]).map(skillChip).join('')}</div>
     ${statGrid(selP)}${aptBar(selP,selRole)}</div>`;
@@ -5171,10 +5169,10 @@ function orderHTML(pre){
   const sel=S.sel,a7=L7(),rn=S.rotN||0;
   const isSel=(k,v)=>sel&&sel.k===k&&sel.v===v,on=(k,v)=>isSel(k,v)?(sel.sw?' on sw':' on'):'';
   const chips=a7.map((id,i)=>{const p=P(id),r=roleAt(i),[x,y]=SLOT[i],ov=effAs(p,r);
-    return `<button class="fc${on('p',i)}${apt(p,r)<5?' mis':''}" style="left:${x}%;top:${y}%" data-act="fsel" data-k="p" data-v="${i}" aria-label="${POS[r]} ${esc(p.name)}"><span class="fp">${face(p,40,0,r)}${moodX(p)}${roleB(p.id,S.ace,S.capt)}<span class="fr ${r}">${PL(r)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(p.name.split(' ')[0])}</b></button>`;}).join('');
+    return `<button class="fc${on('p',i)}${apt(p,r)<5?' mis':''}" style="left:${x}%;top:${y}%" data-act="fsel" data-k="p" data-v="${i}" aria-label="${POS[r]} ${esc(p.name)}"><span class="fp">${face(p,40,0,r)}${mood(p)}${roleB(p.id,S.ace,S.capt)}<span class="fr ${r}">${PL(r)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(p.name.split(' ')[0])}</b></button>`;}).join('');
   const sb=benchPs(),out=S.players.filter(p=>!a7.includes(p.id)&&!sb.includes(p));
   if(OT==='o'&&!out.length)OT='b';
-  const tile=p=>`<button class="sbt${on('b',p.id)}" data-act="fsel" data-k="b" data-v="${p.id}" aria-label="${OT==='o'?'ベンチ外':'控え'} ${esc(p.name)}"><span class="fp">${face(p,40)}${moodX(p)}${roleB(p.id,S.ace,S.capt)}<span class="fr ${p.pos}">${PL(p.pos)}</span><span class="rk r${rank(ovr(p))}">${rank(ovr(p))}</span></span><b>${esc(p.name.split(' ')[0])}</b></button>`;
+  const tile=p=>`<button class="sbt${on('b',p.id)}" data-act="fsel" data-k="b" data-v="${p.id}" aria-label="${OT==='o'?'ベンチ外':'控え'} ${esc(p.name)}"><span class="fp">${face(p,40)}${mood(p)}${roleB(p.id,S.ace,S.capt)}<span class="fr ${p.pos}">${PL(p.pos)}</span><span class="rk r${rank(ovr(p))}">${rank(ovr(p))}</span></span><b>${esc(p.name.split(' ')[0])}</b></button>`;
   let selP=null,selRole=null;if(sel){if(sel.k==='p'){selP=P(a7[sel.v]);selRole=roleAt(sel.v);}else selP=P(sel.v);}
   const tag=selP?(selRole||selP.pos):'';
   const seg=(k,lab,o)=>`<div class="seg"><span>${lab}</span>${o.map(([v,n])=>`<button class="${S.tac[k]===v?'on':''}" data-act="dtac" data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
@@ -5298,9 +5296,9 @@ function recView(){
 function matchOrder(m,t=0){
   const A=m.sides[t],opp=t===1,Q=opp?[]:(A.q||[]),pOf=a=>opp?a.pl:P(a.id),bar=a=>a.hm?`<i class="fhp"><i style="width:${hpPct(a)}%;background:${hpCol(hpPct(a))}"></i></i>`:'';
   const chip=(a,i)=>{const p=pOf(a),r=i===6?'L':a.pos,ov=p?effAs(p,r):0,[x,y]=SLOT[i];
-    return `<button class="fc${MSEL&&MSEL.k==='c'&&MSEL.v===i?(MSEL.sw?' on sw':' on'):''}${Q.some(q=>q.i===i)?' qd':''}" style="left:${x}%;top:${y}%" data-act="msel" data-k="c" data-v="${i}" aria-label="${POS[r]} ${esc(a.sn)} 体力${hpPct(a)}%"><span class="fp">${face(a,40,a.t,r)}${p?moodX(p):''}${roleB(a.id,A.ace,A.capt)}<span class="fr ${r}">${PL(r)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>${bar(a)}</button>`;};
+    return `<button class="fc${MSEL&&MSEL.k==='c'&&MSEL.v===i?(MSEL.sw?' on sw':' on'):''}${Q.some(q=>q.i===i)?' qd':''}" style="left:${x}%;top:${y}%" data-act="msel" data-k="c" data-v="${i}" aria-label="${POS[r]} ${esc(a.sn)} 体力${hpPct(a)}%"><span class="fp">${face(a,40,a.t,r)}${p?mood(p):''}${roleB(a.id,A.ace,A.capt)}<span class="fr ${r}">${PL(r)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>${bar(a)}</button>`;};
   const chips=[...A.rot,A.lib].map((a,i)=>a?chip(a,i):'').join('');
-  const tiles=A.bench.map(a=>{const p=pOf(a),ov=p?ovr(p):0;return `<button class="sbt${MSEL&&MSEL.k==='b'&&MSEL.v===a.id?(MSEL.sw?' on sw':' on'):''}${Q.some(q=>q.id===a.id)?' qd':''}" data-act="msel" data-k="b" data-v="${a.id}" aria-label="控え ${esc(a.sn)} 体力${hpPct(a)}%"><span class="fp">${face(a,40,a.t,a.pos)}${p?moodX(p):''}${roleB(a.id,A.ace,A.capt)}<span class="fr ${a.pos}">${PL(a.pos)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>${bar(a)}</button>`;}).join('');
+  const tiles=A.bench.map(a=>{const p=pOf(a),ov=p?ovr(p):0;return `<button class="sbt${MSEL&&MSEL.k==='b'&&MSEL.v===a.id?(MSEL.sw?' on sw':' on'):''}${Q.some(q=>q.id===a.id)?' qd':''}" data-act="msel" data-k="b" data-v="${a.id}" aria-label="控え ${esc(a.sn)} 体力${hpPct(a)}%"><span class="fp">${face(a,40,a.t,a.pos)}${p?mood(p):''}${roleB(a.id,A.ace,A.capt)}<span class="fr ${a.pos}">${PL(a.pos)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>${bar(a)}</button>`;}).join('');
   const pre=m.state==='pre',brk=m.state==='break',left=pre?'':opp?`交代 あと${A.subs}回`:brk?'今の交代は回数に数えません':`交代 あと${A.subs-Q.length}回`,
     wt=Q.map(q=>`${esc((q.i===6?A.lib:A.rot[q.i]).sn)}→${esc((A.bench.find(b=>b.id===q.id)||{}).sn||'')}`).join('、');
   const sa=MSEL?(MSEL.k==='c'?(MSEL.v===6?A.lib:A.rot[MSEL.v]):A.bench.find(a=>a.id===MSEL.v)):null,sp=sa&&pOf(sa);
@@ -5317,7 +5315,7 @@ function preView(m){
   if(MP==='ord')return `<div class="mordw" role="dialog" aria-label="試合前の編成">${orderHTML(1)}</div>`;
   if(MP==='opp')return matchOrder(m,1);
   const side=(T,t)=>{const pOf=a=>t?a.pl:P(a.id),l7=[...T.rot,T.lib],go=(k,v)=>`data-act="pgo" data-t="${t}" data-k="${k}" data-v="${v}"`,
-      fp=(a,p,r,sb,ov)=>`<span class="fp">${face(a,34,t,r)}${moodX(p)}${roleB(a.id,T.ace,T.capt)}<span class="fr ${r}">${PL(r)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>`,
+      fp=(a,p,r,sb,ov)=>`<span class="fp">${face(a,34,t,r)}${mood(p)}${roleB(a.id,T.ace,T.capt)}<span class="fr ${r}">${PL(r)}</span><span class="rk r${rank(ov)}">${rank(ov)}</span></span><b>${esc(a.sn)}</b>`,
       chips=l7.map((a,i)=>{const p=pOf(a),r=i===6?'L':a.pos,[x,y]=SLOT[i];return `<button class="fc" style="left:${t?100-x:x}%;top:${t?100-y:y}%" ${go('c',i)} aria-label="${POS[r]} ${esc(a.sn)}">${fp(a,p,r,0,effAs(p,r))}</button>`;}).join(''),
       bench=T.bench.map(a=>{const p=pOf(a);return `<button class="sbt" ${go('b',a.id)} aria-label="控え ${esc(a.sn)}">${fp(a,p,a.pos,1,ovr(p))}</button>`;}).join('');
     return `<section class="prs${t?' op':''}"><h3><b>${esc(T.name)}</b><small>戦力</small>${RK(Math.round(avg(l7.map((a,i)=>effAs(pOf(a),i===6?'L':a.pos)))))}</h3><div class="fcourt"><div class="crt"></div><i class="net"></i>${chips}</div><div class="prb">${bench}</div></section>`;};
@@ -6132,7 +6130,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='b991bfad34',t0=Date.now();let at=0;
+<script>(()=>{const V='aedb129441',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
