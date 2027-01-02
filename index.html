@@ -3619,7 +3619,7 @@ const SKL={
  fnt:{n:'フェイントの名手',d:'軟攻（フェイント）の威力が上がる',c:'#f08c00',w:{WS:3,OP:2,S:2,MB:1}},
  cap:{n:'キャプテンシー',d:'コートにいると味方全員の試合の体力が減りにくい（チームで1人分まで）',c:'#e05297',w:{WS:1,MB:1,OP:1,S:1,L:1}},
  mood:{n:'ムードメーカー',d:'コートにいると味方全員の能力が少し上がる（チームで1人分まで）',c:'#e05297',w:{WS:1,MB:1,OP:1,S:1,L:1}},
- acs:{n:'エースサーバー',d:'サービスエースが出やすくなる',c:'#e2553d',w:{WS:2,OP:2,S:2,MB:2,L:0}},
+ acs:{n:'ビッグサーバー',d:'サービスエースが出やすくなる',c:'#e2553d',w:{WS:2,OP:2,S:2,MB:2,L:0}},
  crs:{n:'コース打ち',d:'レシーバーのいない所を狙い、スパイクを拾われにくい',c:'#f08c00',w:{WS:3,OP:3,MB:1,S:0,L:0}},
  bot:{n:'ブロックアウト',d:'ブロックされそうなスパイクを、相手の手に当てて外へ出すことがある',c:'#f08c00',w:{WS:3,OP:3,MB:1,S:0,L:0}},
  bad:{n:'悪球打ち',d:'トスが乱れてもスパイクの威力が落ちない',c:'#f08c00',w:{WS:3,OP:3,MB:1,S:0,L:0}},
@@ -3630,8 +3630,8 @@ const SKL={
  sup:{n:'スーパーレシーブ',d:'決まりそうなスパイクを拾うことがある',c:'#2a9d8f',w:{L:5,WS:3,S:2,OP:1,MB:0}},
  fke:{n:'トスフェイク',d:'トスを上げるとき、相手のブロックが遅れやすくなる',c:'#7b5cd6',w:{S:5,WS:0,MB:0,OP:0,L:0}},
  cov:{n:'カバートス',d:'レシーブが乱れてもトスの質が落ちにくい',c:'#7b5cd6',w:{S:5,WS:0,MB:0,OP:0,L:0}},
- stop:{n:'流れを断つ',d:'相手が3点以上続けて取っているとき能力が上がる',c:'#d4a017',w:{WS:1,MB:1,OP:1,S:1,L:1}},
- sub:{n:'切り札',d:'スタメンではなく、途中から出場すると能力が上がる',c:'#d4a017',w:{WS:1,MB:1,OP:1,S:1,L:1}},
+ stop:{n:'火消し役',d:'相手が3点以上続けて取っているとき能力が上がる',c:'#d4a017',w:{WS:1,MB:1,OP:1,S:1,L:1}},
+ sub:{n:'切り札',d:'2セット目以降に控えから出場すると能力が上がる',c:'#d4a017',w:{WS:1,MB:1,OP:1,S:1,L:1}},
  bench:{n:'ベンチの声',d:'控えにいると味方全員の能力が少し上がる（チームで1人分まで）',c:'#e05297',w:{WS:1,MB:1,OP:1,S:1,L:1}}};
 const SKB={acs:.04,crs:5,bot:.18,bad:.68,sol:.02,lead:.3,help:2.5,pas:.12,sup:.06,fke:.15,cov:.55,stop:4.5,sub:5,bench:.5,
   jsv:6,jsvErr:.01,jfl:2.5,jflErr:.005,jflQ:.035,csvErr:.03,csv:2.5,psp:3,qk:2,qkW:1.6,bka:5.5,bkaW:2,wall:4,dig:3.5,tos:.03,clt:4.5,gut:4.5,mood:.5,tgh:.35,rec:1.8,grt:.15,fnt:2.5,cap:.85,
@@ -3700,7 +3700,7 @@ const a2=(a,kind,s='a')=>avg(MUX[kind][s].map(k=>a.e[k]));
 /* the same in the match right now: with the captain, tiredness and the two late-game abilities */
 const mv=(a,kind,s,m)=>{/* m.ex: see limitEdge */const T=m.sides[a.t],O=m.sides[1-a.t],v=a2(a,kind,s);
   return v+(a.id!==T.capt&&capOn(m,T)?CAPT.all:0)-Math.max(v,MSTA.ref)*fatP(a)*(hs(a,'grt')?SKB.grt:1)-(m.ex||0)*(a.t?-1:1)+(hs(a,'clt')&&Math.max(T.score,O.score)>=20?SKB.clt:0)+(hs(a,'gut')&&O.score-T.score>=3?SKB.gut:0)
-    +(hs(a,'stop')&&O.streak>=3?SKB.stop:0)+(hs(a,'sub')&&T.st0&&!T.st0.includes(a.id)?SKB.sub:0)+((T.bench||[]).some(x=>hs(x,'bench'))?SKB.bench:0);};/* T.st0: who started the match */
+    +(hs(a,'stop')&&O.streak>=3?SKB.stop:0)+(hs(a,'sub')&&a.inS>1&&!T.st0.includes(a.id)?SKB.sub:0)+((T.bench||[]).some(x=>hs(x,'bench'))?SKB.bench:0);};/* T.st0: who started the match; a.inS: the set he last came on in */
 /* what each side brings to a match-up besides tactics: skills, height, エース */
 const srvV=(a,m,js)=>mv(a,'srv','a',m)+(js==='jsv'?SKB.jsv:js==='jfl'?SKB.jfl:0)+(hs(a,'csv')?SKB.csv:0);
 const rcvV=(a,m)=>mv(a,'srv','d',m)+(hs(a,'dig')?SKB.dig:0);
@@ -4432,7 +4432,7 @@ function oppSubs(m,brk){
     if(brk&&op.sub0)np=B.bench.find(b=>b.id===op.sub0&&hpR(b)>=OSUB.back);
     else if(!brk&&hpR(op)<=OSUB.out)np=B.bench.filter(b=>b.pos===op.pos&&hpR(b)>=OSUB.in).sort((x,y)=>hpR(y)-hpR(x))[0];
     if(!np)return;
-    np.sub0=np.id===op.sub0?0:op.sub0||op.id;/* sub0: the starter this player stands in for */
+    np.inS=m.set;np.sub0=np.id===op.sub0?0:op.sub0||op.id;/* sub0: the starter this player stands in for */
     B.bench.splice(B.bench.indexOf(np),1);np.x=op.x;np.z=op.z;np.tx=op.tx;np.tz=op.tz;set(np);B.bench.push(op);op.tx=sg(1)*4.5;op.tz=-7;
     if(!brk){B.subs--;subNote(m,1,op,np);}
     sys(m,`${B.name}の選手交代：${op.sn} → ${np.sn}（${POS[np.pos]}${brk?'':`・体力${hpPct(op)}%で下がる`}）`);
@@ -4553,7 +4553,7 @@ function doSub(i,id,m=S.match){
   if(!m)return false;const A=m.sides[0],brk=m.state==='break';if(!brk&&A.subs<=0)return false;
   const op=i===6?A.lib:A.rot[i],j=A.bench.findIndex(p=>p.id===id);if(!op||j<0)return false;
   const np=A.bench.splice(j,1)[0];{const pp=P(np.id);if(pp){const na=mkAgent(pp,0,op.pos);np.pos=na.pos;np.e=na.e;if(A.adj)adjE(np,A);condE(np,pp);}}np.x=op.x;np.z=op.z;np.tx=op.tx;np.tz=op.tz;
-  np.sub0=0;if(i===6)A.lib=np;else A.rot[i]=np;A.bench.push(op);if(!brk)A.subs--;if(!m.played.includes(np.id))m.played.push(np.id);
+  np.sub0=0;np.inS=m.set+(brk?1:0);if(i===6)A.lib=np;else A.rot[i]=np;A.bench.push(op);if(!brk)A.subs--;if(!m.played.includes(np.id))m.played.push(np.id);
   op.tx=sg(0)*4.5;op.tz=7;if(m.state==='play')subNote(m,0,op,np);
   sys(m,`選手交代：${op.sn} → ${np.sn}（${POS[np.pos]}）`);
   return true;
@@ -7325,7 +7325,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='55753ce1b1',t0=Date.now();let at=0;
+<script>(()=>{const V='aac846c73f',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
