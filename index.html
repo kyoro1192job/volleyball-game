@@ -3630,7 +3630,7 @@ const SKL={
  sup:{n:'スーパーレシーブ',d:'決まりそうなスパイクを拾うことがある',c:'#2a9d8f',w:{L:5,WS:3,S:2,OP:1,MB:0}},
  fke:{n:'トスフェイク',d:'トスを上げるとき、相手のブロックが遅れやすくなる',c:'#7b5cd6',w:{S:5,WS:0,MB:0,OP:0,L:0}},
  cov:{n:'カバートス',d:'レシーブが乱れてもトスの質が落ちにくい',c:'#7b5cd6',w:{S:5,WS:0,MB:0,OP:0,L:0}},
- stop:{n:'火消し役',d:'相手が3点以上続けて取っているとき能力が上がる',c:'#d4a017',w:{WS:1,MB:1,OP:1,S:1,L:1}},
+ stop:{n:'ストッパー',d:'相手が3点以上続けて取っているとき能力が上がる',c:'#d4a017',w:{WS:1,MB:1,OP:1,S:1,L:1}},
  sub:{n:'切り札',d:'2セット目以降に控えから出場すると能力が上がる',c:'#d4a017',w:{WS:1,MB:1,OP:1,S:1,L:1}},
  bench:{n:'ベンチの声',d:'控えにいると味方全員の能力が少し上がる（チームで1人分まで）',c:'#e05297',w:{WS:1,MB:1,OP:1,S:1,L:1}}};
 const SKB={acs:.04,crs:5,bot:.18,bad:.68,sol:.02,lead:.3,help:2.5,pas:.12,sup:.06,fke:.15,cov:.55,stop:4.5,sub:5,bench:.5,
@@ -7325,7 +7325,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='aac846c73f',t0=Date.now();let at=0;
+<script>(()=>{const V='a6d2316879',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
