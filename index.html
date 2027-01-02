@@ -1397,7 +1397,7 @@ const CD={
  c_tidy:{n:'整理整頓',c:0,r:1,t:'tc',tidy:2},
  u_aceS:{n:'エースと居残り',c:1,r:2,t:'tr',one:1,wa:1,x:ALL(300)},
  pmc:{n:'練習試合',c:1,r:2,t:'tc',pm:1,np:1,keep:1},
- sct:{n:'スカウト',c:1,r:2,t:'tc',sc:1,np:1,tmp:1},
+ sct:{n:'スカウト',c:0,r:2,t:'tc',sc:1,np:1,tmp:1},
 };
 const FATP=ld=>Math.min(.9,[0,.15,.35,.6][Math.min(3,Math.floor(ld))]+(ld%1?.12:0));
 const STARTER=['kp','kp','ks','ks','kt','kt','kb','kb','ka','ka','ki','ki','c_rest','c_rest','c_rest'];
@@ -3509,10 +3509,10 @@ function showMsgs(ms){return new Promise(done=>{
 });}
 async function endTurn(){
   const T=S.turn;if(busy||!T)return;busy=true;
-  /* energy left and a card that can still be played: make sure the turn is really meant to end */
-  const usable=T.en>0?S.hand.filter(u=>CD[CK(u)].c<=T.en).length:0;
+  /* a card that can still be played (「スカウト」 is free; an X card needs energy): make sure the turn is really meant to end */
+  const usable=S.hand.filter(u=>{const c=CD[CK(u)];return c.c<=T.en&&(!c.cx||T.en>0);}).length;
   if(usable){
-    const ok=await ask(`<h2>ターンを終えますか？</h2><p>エネルギーが ${T.en} 残っていて、まだ使えるカードが ${usable}枚あります。</p><p class="hint">終えると残りの手札は捨札へ送られます。</p>`,[{t:'ターンを終える',v:1},{t:'やめる',v:0,cls:'ghost'}]);
+    const ok=await ask(`<h2>ターンを終えますか？</h2><p>${T.en>0?`エネルギーが ${T.en} 残っていて、`:''}まだ使えるカードが ${usable}枚あります。</p><p class="hint">終えると残りの手札は捨札へ送られます。</p>`,[{t:'ターンを終える',v:1},{t:'やめる',v:0,cls:'ghost'}]);
     if(!ok||S.turn!==T){busy=false;return;}
   }
   CSEL=null;
@@ -7305,7 +7305,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='c7f9fbacb9',t0=Date.now();let at=0;
+<script>(()=>{const V='01e7737dc4',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
