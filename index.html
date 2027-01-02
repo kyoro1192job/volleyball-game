@@ -3399,13 +3399,13 @@ function talk(title,q,c){
     el.id='talk';el.tabIndex=-1;el.setAttribute('role','dialog');el.setAttribute('aria-label',title);
     el.innerHTML=`<div class="stp"></div><div class="stp r"></div><h2 class="stt">${esc(title)}</h2><div class="stw"><div class="stn" hidden></div><div class="stx" aria-live="polite"></div><i>▼</i></div>`;
     const sd=[...el.querySelectorAll('.stp')],bx=el.querySelector('.stw'),nm=el.querySelector('.stn'),tx=el.querySelector('.stx'),PIC={},now=[,];let i=-1,tm=0,ty=0,held=0,end=0;
-    /* the pictures: first those of the two who stand there */
-    const need={};L.forEach(([k,t,e],j)=>{if(k!=='n'){const o=need[k]=need[k]||{s:pl[j].s,es:new Set(['n'])};o.es.add(tkEmo(e,t));}});
-    const put=j=>{const P=pl[Math.max(0,Math.min(j,L.length-1))];P.on.forEach((k,s)=>{const d=sd[s];if(!k||!PIC[k])return;
-      if(now[s]!==k){now[s]=k;d.replaceChildren(...Object.values(PIC[k]));d.classList.remove('in');void d.offsetWidth;d.classList.add('in');Object.values(PIC[k]).forEach(x=>x.classList.remove('on'));PIC[k].n.classList.add('on');}
-      const me=j<L.length&&P.s===s;if(me){const e=tkEmo(L[j][2],L[j][1]);Object.entries(PIC[k]).forEach(([x,y])=>y.classList.toggle('on',x===e));}
+    /* the pictures, by person and side (he faces the other one): first those of the two who stand there */
+    const need={};L.forEach(([k,t,e],j)=>{if(k!=='n'){const s=pl[j].s,o=need[k+s]=need[k+s]||{k,s,es:new Set(['n'])};o.es.add(tkEmo(e,t));}});
+    const put=j=>{const P=pl[Math.max(0,Math.min(j,L.length-1))];P.on.forEach((k,s)=>{const d=sd[s],G_=k&&PIC[k+s];if(!G_)return;
+      if(now[s]!==k){now[s]=k;d.replaceChildren(...Object.values(G_));d.classList.remove('in');void d.offsetWidth;d.classList.add('in');Object.values(G_).forEach(x=>x.classList.remove('on'));G_.n.classList.add('on');}
+      const me=j<L.length&&P.s===s;if(me){const e=tkEmo(L[j][2],L[j][1]);Object.entries(G_).forEach(([x,y])=>y.classList.toggle('on',x===e));}
       d.classList.toggle('off',j<L.length&&P.s>=0&&!me);});};
-    (async()=>{for(const [k,o] of Object.entries(need).sort((a,b)=>pl[0].on.includes(b[0])-pl[0].on.includes(a[0]))){try{const p=await stDraw(k,c[k],o.es,o.s);if(end)return;if(p){PIC[k]=p;put(i);}}catch(e){console.error(e);}await new Promise(z=>setTimeout(z,0));}})();
+    (async()=>{for(const [x,o] of Object.entries(need).sort(([,a],[,b])=>(pl[0].on[b.s]===b.k)-(pl[0].on[a.s]===a.k))){try{const p=await stDraw(o.k,c[o.k],o.es,o.s);if(end)return;if(p){PIC[x]=p;put(i);}}catch(e){console.error(e);}await new Promise(z=>setTimeout(z,0));}})();
     const full=()=>{clearInterval(ty);ty=0;bx.classList.remove('ty');tx.querySelectorAll('.un').forEach(x=>x.classList.remove('un'));},stop=()=>{clearTimeout(tm);tm=0;},snd=(a,v)=>{if(!S.mute){ac();sfx(a,v);}};
     const line=()=>{const j=i,l=L[j],w=l&&l[0]!=='n'?tkWho(l[0],c):null,P=l&&pl[j];put(j);bx.classList.toggle('nar',!!l&&!w);nm.hidden=!w;
       if(w){nm.classList.toggle('r',P.s===1);nm.innerHTML=esc(w[0])+(w[1]?`<small>${esc(w[1])}</small>`:'');const d=sd[P.s];d.classList.remove('hop');void d.offsetWidth;d.classList.add('hop');}
@@ -7303,7 +7303,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='b23ad4af3e',t0=Date.now();let at=0;
+<script>(()=>{const V='bad66e9d01',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
