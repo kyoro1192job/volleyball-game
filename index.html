@@ -11,8 +11,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="バレー部監督">
-<title>コートの頂へ 高校バレー部監督記</title>
+<meta name="apple-mobile-web-app-title" content="切札バレー部">
+<title>切札バレー部　コートの頂へ</title>
 <meta name="claude:search" content="高校バレーボール部の監督になって3学年の部員を育て、県の頂点を目指す育成シミュレーション。練習はデッキ構築型のカードバトル風で、エネルギー3で練習カードを使い部員に経験値を与える。試合は3Dでリアルタイム観戦。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -365,7 +365,7 @@ body.inmatch{overflow:hidden}
 .box .row{margin-top:14px;justify-content:flex-end}
 /* title */
 .title{position:relative;isolation:isolate;overflow:hidden;color:var(--ink);min-height:100vh;display:grid;align-content:center;gap:16px;padding:24px 16px 40px}
-.title h1{font-size:clamp(40px,11vw,64px);margin:0;text-align:center}@media(orientation:landscape){.title h1{text-align:left}}
+.title h1{font-size:clamp(40px,11vw,64px);line-height:1.15;margin:0;text-align:center;white-space:nowrap}.title h1 small{display:block;font-size:.5em;letter-spacing:.06em}@media(orientation:landscape){.title h1{text-align:left}}
 .title svg.hero{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .tlk{min-height:36px;padding:4px 6px;background:none;color:var(--tl);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .ttl{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;font-size:13px}.ttl b{margin-right:5px}.ttl b:not(:first-child){margin-left:8px}.tform h2{font-size:15px;margin:0}
@@ -429,7 +429,7 @@ body.inmatch .top{display:none}
 .btns{gap:6px}.btns button{min-height:40px;padding:6px}
 .res{padding:10px}.res h2{font-size:28px;margin-bottom:4px}
 .title{min-height:var(--vh);grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:8px 20px;padding:6px calc(16px + env(safe-area-inset-right)) 6px calc(16px + env(safe-area-inset-left))}
-.title h1{font-size:54px;align-self:end;color:#fff;padding:0 0 10px 4px}
+.title h1{position:absolute;left:calc(20px + env(safe-area-inset-left));bottom:20px;font-size:54px;color:#fff}
 .tform{grid-column:2;grid-row:1;padding:10px 16px 6px;gap:5px}.tf2>div{gap:1px}.tf2 input,.tf2 .pkb{height:36px;min-height:0}.tform>.ghost,.tform>.big{min-height:0;padding:7px}.ttl{flex-wrap:nowrap;white-space:nowrap;justify-content:space-between;gap:0}.ttl b{font-size:11.5px}.ttl b:not(:first-child){display:none}.tcont p:not(.ts){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tform details summary{min-height:24px}.tlk{min-height:30px;padding:2px 3px;font-size:12px}.ttl .tlk{font-size:11.5px;letter-spacing:-.03em}.tform .tcont .big{padding:8px 26px;font-size:16px}.tform h2{font-size:14px}
 .tcont{gap:4px;padding-bottom:8px}.tcont p{font-size:12px}.tcont .ts{font-size:14px}.tcont .row{gap:4px;margin:0}.tcont button{min-height:0;padding:4px 7px;font-size:12px;box-shadow:none;white-space:nowrap}
 }
@@ -5394,7 +5394,7 @@ function titleView(){
   <path d="M0 170L470 201V210L0 182z" fill="#fff"/><path d="M0 246L470 260V264L0 252z" fill="#fff"/><path d="M464 190h11v110h-11z" fill="#1b4f9c"/><path d="M475 190h4v110h-4z" fill="#123a75"/>
   <ellipse cx="300" cy="286" rx="46" ry="6" fill="#a8481c"/>
   <g transform="translate(262 104) rotate(-18)"><clipPath id="hb"><circle r="54"/></clipPath><circle r="54" fill="#ffd23f"/><g clip-path="url(#hb)"><path d="M-60 -20Q-10 -48 14 -60L60 -60 60 -14Q20 -30 -60 4z" fill="#1b63c4"/><path d="M-60 60L-34 18Q0 8 24 60z" fill="#1b63c4"/><path d="M-60 -8Q14 -40 60 -2M-60 -32Q0 -64 40 -44M-36 60Q-30 26 -44 6M6 60Q2 10 -20 -14M44 40Q36 0 14 -22M-10 60Q-12 20 -32 -2" fill="none" stroke="#1a2744" stroke-width="2.500"/><path d="M-54 12Q-20 58 54 14V60H-60z" fill="#1a274430"/></g></g>
-  </svg><h1>コートの頂へ</h1>
+  </svg><h1>切札バレー部<small>コートの頂へ</small></h1>
   <form class="tform" id="tf">${tcont()}${TS.sv?'<h2>はじめから</h2>':''}<div class="tf2"><div><label for="school">学校名</label><input type="text" id="school" maxlength="12" value="${esc(TS.nm||schoolName())}" required></div><div><label for="pref">都道府県・難易度</label><button class="pkb" type="button" id="pref" data-act="pfo">${prefLb()}</button></div><div><label for="coach">監督名</label><input type="text" id="coach" maxlength="12" value="${esc(TS.cn||coachName())}" autocomplete="off"></div></div><p class="pfn" id="pfn">${prefNote(TS.pf)}</p>
   <button class="${TS.sv?'ghost':'big'}" type="submit" ${TS.st==='load'?'disabled':''}>監督に就任する</button>${tools()}${HELP}</form></div>`;
 }
@@ -6165,7 +6165,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='ce598f6d0a',t0=Date.now();let at=0;
+<script>(()=>{const V='8b5f1c2cba',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
