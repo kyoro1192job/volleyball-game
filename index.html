@@ -451,8 +451,8 @@ body.inmatch .top{display:none}
 /* a conversation: two people stand left and right, their words at the bottom */
 .locb small.fu{color:#c2410c;font-weight:800}
 #talk{position:fixed;inset:0;z-index:19;overflow:hidden;background:#000a;animation:msbg .25s ease-out;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.stp{position:absolute;bottom:64px;height:min(100% - 66px,560px);aspect-ratio:2/3;left:25%;transform:translateX(-50%);transition:filter .18s,transform .18s}.stp.r{left:75%}.stp.off{filter:brightness(.8);transform:translateX(-50%) scale(.95);transform-origin:50% 100%}
-.stp canvas{position:absolute;inset:0;width:100%;height:100%;display:none}.stp canvas.on{display:block}.stp.in{animation:stin .28s ease-out}.stp.hop canvas.on{animation:sthop .26s ease-out}
+.stp{position:absolute;bottom:64px;height:min(100% - 66px,560px);aspect-ratio:2/3;left:25%;transform:translateX(-50%);transition:transform .18s}.stp.r{left:75%}.stp.off{transform:translateX(-50%) scale(.95);transform-origin:50% 100%}
+.stp img{position:absolute;inset:0;width:100%;height:100%;display:none}.stp img.on{display:block}.stp.in{animation:stin .28s ease-out}.stp.hop img.on{animation:sthop .26s ease-out}
 @keyframes stin{from{translate:-60px 0;opacity:0}}.stp.r.in{animation-name:stinr}@keyframes stinr{from{translate:60px 0;opacity:0}}@keyframes sthop{40%{transform:translateY(-9px)}}
 .stt{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;margin:0;padding:4px 14px;background:#1b4f9c;color:#fff;border-radius:3px;font-size:16px;line-height:22px}
 .stw{position:absolute;left:0;right:0;margin:auto;bottom:max(10px,env(safe-area-inset-bottom));width:min(720px,100% - 24px - 2*env(safe-area-inset-left));box-sizing:border-box;min-height:88px;padding:18px 44px 12px 20px;background:#fff;border:3px solid #122c56;border-radius:4px;color:var(--ink);font-size:17px;line-height:27px;font-weight:700;text-align:left}
@@ -3367,21 +3367,23 @@ function tkFx(ef,c){
 }
 /* how they stand: by the face they make */
 const TKP=e=>
-  P_({...STAND,...(e==='joy'?{sR:-.75,eR:-2.05,aR:.32,lean:-.02,hp:-.06}:e==='go'?{sL:-.55,sR:-.7,eL:-1.75,eR:-1.85,aL:.3,aR:.3,lean:.1}:e==='sad'?{hp:.26,lean:.13,eL:-.08,eR:-.08,aL:.12,aR:.12}:{})});
-/* the pictures of somebody, one for each face in es: canvases by face. sd: the side he stands on */
+  P_({...STAND,...(e==='joy'?{sR:-.75,eR:-2.05,aR:.32,lean:-.02,hp:-.06}:e==='go'?{sL:-.55,sR:-.7,eL:-1.75,eR:-1.85,aL:.3,aR:.3,lean:.07,hp:-.1}:e==='sad'?{hp:.04,lean:.08,eL:-.08,eR:-.08,aL:.12,aR:.12}:{})});
+/* the pictures of somebody, for each face in es a bright one and (key + '_') a darker one for when he listens. Plain images: a phone may show a canvas under a filter
+   with red and blue swapped. sd: the side he stands on. Turned further, or with the head lower, the mouth would slip round the edge of the face */
 const STW=640,STH=960;
 async function stDraw(k,p,es,sd){
   const g=init3D();if(!g||!p||!p.face)return null;const im=await faceReady(p.face);if(g.r.getContext().isContextLost())return null;
   const T=THREE,V=poOf(g),f=V.fig,r=g.r,W=STW*1.5,H=STH*1.5,pl='abpk'.includes(k),mg=k==='m',w=pl?0:1,out={},
     kc=pl?kitPal(KIT[0],p.pos==='L'):mg?MGK:k==='t'?['#8a9a78','#f4efe2','#4a4338','#5d4a3a']:k==='x'?['#7b2f36','#f4efe2','#2b2326','#ffffff']:[['#4d7f9c','#8c5a78','#5f8a5a','#b0764d'][p.name.charCodeAt(0)%4],'#ffffff','#39404e','#ffffff'];
   const rt=new T.WebGLRenderTarget(W,H),px=new Uint8Array(W*H*4),cam=new T.PerspectiveCamera(19.5,STW/STH,.1,50),a=document.createElement('canvas'),u=[g.uL.value,g.upx.value],cc=r.getClearColor(new T.Color()).clone(),ca=r.getClearAlpha();a.width=W;a.height=H;
-  cam.position.set(0,1.42,4.9);cam.lookAt(0,1.24,0);FTX.set(faceSig(p.face),im);figWear(f,w);figLook(f,p.face,kc);if(pl)figNum(f,String(Math.abs(p.id)*7%19+1),kc[4]);f.g.scale.setScalar(pl?(p.h||175)/182*1.02:mg?.9:.98);f.g.rotation.y=sd?-.5:.5;g.uL.value=1;g.upx.value=.008;
+  cam.position.set(0,1.42,4.9);cam.lookAt(0,1.24,0);FTX.set(faceSig(p.face),im);figWear(f,w);figLook(f,p.face,kc);if(pl)figNum(f,String(Math.abs(p.id)*7%19+1),kc[4]);f.g.scale.setScalar(pl?(p.h||175)/182*1.02:mg?.9:.98);f.g.rotation.y=sd?-.28:.28;g.uL.value=1;g.upx.value=.008;
   for(const e of es){
     const P=TKP(e);setEmo(f,e);poseFig(f,P);f.root.position.y=legH(P)+.035;
     r.setRenderTarget(rt);r.setClearColor(0,0);r.clear();r.render(V.sc,cam);r.readRenderTargetPixels(rt,0,0,W,H,px);a.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(px.buffer),W,H),0,0);
-    const c=document.createElement('canvas'),q=c.getContext('2d');c.width=STW;c.height=STH;q.imageSmoothingQuality='high';q.setTransform(1,0,0,-1,0,STH);q.drawImage(a,0,0,STW,STH);out[e]=c;}
+    const c=document.createElement('canvas'),q=c.getContext('2d');c.width=STW;c.height=STH;q.imageSmoothingQuality='high';q.setTransform(1,0,0,-1,0,STH);q.drawImage(a,0,0,STW,STH);const d=document.createElement('canvas'),w_=d.getContext('2d');d.width=STW;d.height=STH;w_.drawImage(c,0,0);w_.globalCompositeOperation='source-atop';w_.fillStyle='#0003';w_.fillRect(0,0,STW,STH);out[e]=c;out[e+'_']=d;}
   /* as the portraits need it */
   r.setRenderTarget(null);r.setClearColor(cc,ca);[g.uL.value,g.upx.value]=u;rt.dispose();a.width=a.height=1;setEmo(f,'n');poseFig(f,STAND);f.root.position.y=legH(STAND)+.035;f.g.rotation.y=-.42;f.g.scale.setScalar(1);figWear(f,0);figNum(f,'','#ffffff');
+  await Promise.all(Object.entries(out).map(async([e,c])=>{const b=await new Promise(z=>c.toBlob(z)),m=new Image();c.width=c.height=1;m.alt='';m.draggable=false;m.src=URL.createObjectURL(b);await m.decode().catch(()=>{});out[e]=m;}));
   return out;
 }
 /* who of a talk is on which side for each line: the first two stand there from the start; a third takes the place of the one who did not just speak */
@@ -3398,14 +3400,14 @@ function talk(title,q,c){
     const L=q.L.map(([k,t,e])=>[k,tkTx(t,c,k),e]),pl=stPlan(L),n=L.length+(r.t?1:0),still=RMQ.matches,el=document.createElement('div'),back=document.activeElement;
     el.id='talk';el.tabIndex=-1;el.setAttribute('role','dialog');el.setAttribute('aria-label',title);
     el.innerHTML=`<div class="stp"></div><div class="stp r"></div><h2 class="stt">${esc(title)}</h2><div class="stw"><div class="stn" hidden></div><div class="stx" aria-live="polite"></div><i>▼</i></div>`;
-    const sd=[...el.querySelectorAll('.stp')],bx=el.querySelector('.stw'),nm=el.querySelector('.stn'),tx=el.querySelector('.stx'),PIC={},now=[,];let i=-1,tm=0,ty=0,held=0,end=0;
+    const sd=[...el.querySelectorAll('.stp')],bx=el.querySelector('.stw'),nm=el.querySelector('.stn'),tx=el.querySelector('.stx'),PIC={},now=[,],emo=['n','n'],drop=p=>Object.values(p).forEach(m=>URL.revokeObjectURL(m.src));let i=-1,tm=0,ty=0,held=0,end=0;
     /* the pictures, by person and side (he faces the other one): first those of the two who stand there */
     const need={};L.forEach(([k,t,e],j)=>{if(k!=='n'){const s=pl[j].s,o=need[k+s]=need[k+s]||{k,s,es:new Set(['n'])};o.es.add(tkEmo(e,t));}});
     const put=j=>{const P=pl[Math.max(0,Math.min(j,L.length-1))];P.on.forEach((k,s)=>{const d=sd[s],G_=k&&PIC[k+s];if(!G_)return;
-      if(now[s]!==k){now[s]=k;d.replaceChildren(...Object.values(G_));d.classList.remove('in');void d.offsetWidth;d.classList.add('in');Object.values(G_).forEach(x=>x.classList.remove('on'));G_.n.classList.add('on');}
-      const me=j<L.length&&P.s===s;if(me){const e=tkEmo(L[j][2],L[j][1]);Object.entries(G_).forEach(([x,y])=>y.classList.toggle('on',x===e));}
-      d.classList.toggle('off',j<L.length&&P.s>=0&&!me);});};
-    (async()=>{for(const [x,o] of Object.entries(need).sort(([,a],[,b])=>(pl[0].on[b.s]===b.k)-(pl[0].on[a.s]===a.k))){try{const p=await stDraw(o.k,c[o.k],o.es,o.s);if(end)return;if(p){PIC[x]=p;put(i);}}catch(e){console.error(e);}await new Promise(z=>setTimeout(z,0));}})();
+      if(now[s]!==k){now[s]=k;emo[s]='n';d.replaceChildren(...Object.values(G_));d.classList.remove('in');void d.offsetWidth;d.classList.add('in');}
+      const me=j<L.length&&P.s===s,off=j<L.length&&P.s>=0&&!me;if(me)emo[s]=tkEmo(L[j][2],L[j][1]);
+      Object.entries(G_).forEach(([x,y])=>y.classList.toggle('on',x===emo[s]+(off?'_':'')));d.classList.toggle('off',off);});};
+    (async()=>{for(const [x,o] of Object.entries(need).sort(([,a],[,b])=>(pl[0].on[b.s]===b.k)-(pl[0].on[a.s]===a.k))){try{const p=await stDraw(o.k,c[o.k],o.es,o.s);if(end){if(p)drop(p);return;}if(p){PIC[x]=p;put(i);}}catch(e){console.error(e);}await new Promise(z=>setTimeout(z,0));}})();
     const full=()=>{clearInterval(ty);ty=0;bx.classList.remove('ty');tx.querySelectorAll('.un').forEach(x=>x.classList.remove('un'));},stop=()=>{clearTimeout(tm);tm=0;},snd=(a,v)=>{if(!S.mute){ac();sfx(a,v);}};
     const line=()=>{const j=i,l=L[j],w=l&&l[0]!=='n'?tkWho(l[0],c):null,P=l&&pl[j];put(j);bx.classList.toggle('nar',!!l&&!w);nm.hidden=!w;
       if(w){nm.classList.toggle('r',P.s===1);nm.innerHTML=esc(w[0])+(w[1]?`<small>${esc(w[1])}</small>`:'');const d=sd[P.s];d.classList.remove('hop');void d.offsetWidth;d.classList.add('hop');}
@@ -3414,7 +3416,7 @@ function talk(title,q,c){
       let m=0;const a=document.createElement('span'),b=document.createElement('span');b.className='un';b.textContent=t;tx.replaceChildren(a,b);bx.classList.add('ty');ty=setInterval(()=>{m++;a.textContent=t.slice(0,m);b.textContent=t.slice(m);if(m>=t.length)full();},24);};
     const next=()=>{
       if(ty){full();return;}
-      if(i>=n-1){end=1;stop();removeEventListener('blur',stop);snd('ui',.7);el.remove();Object.values(PIC).forEach(p=>Object.values(p).forEach(x=>{x.width=x.height=1;}));if(back&&back.isConnected)back.focus({preventScroll:true});done(r.f);return;}
+      if(i>=n-1){end=1;stop();removeEventListener('blur',stop);snd('ui',.7);el.remove();Object.values(PIC).forEach(drop);if(back&&back.isConnected)back.focus({preventScroll:true});done(r.f);return;}
       if(i>=0)snd('text',1);i++;line();};
     const run=()=>{held=1;if(i>=n-1&&!ty){stop();return;}next();tm=setTimeout(run,MSGT[1]);};
     el.onpointerdown=e=>{held=0;if(e.button)return;stop();tm=setTimeout(run,MSGT[0]);};
@@ -7303,7 +7305,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='bad66e9d01',t0=Date.now();let at=0;
+<script>(()=>{const V='c7f9fbacb9',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
