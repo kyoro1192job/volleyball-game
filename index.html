@@ -1750,7 +1750,7 @@ const GRADEUP={all:3,key:2};
    min + (max-min) x u^pw. The position's key abilities take the better of two draws, and a stronger school (rk)
    lowers pw by FRESH.rk a rank so its recruits come in better. A genius draws every ability twice and gets FRESH.gen
    more, still no higher than D */
-const FRESH={min:5,max:59,pw:2,rk:.12,gen:8};
+const FRESH={min:5,max:59,pw:2,rk:.12,gen:8,gr:.05};/* gr: a genius among those who come by themselves in April (SCT.gen: among the scouted) */
 function freshStats(p,rk=0){
   const pw=Math.max(.8,FRESH.pw-rk*FRESH.rk);
   STK.forEach(k=>{const u=KEYST[p.pos].includes(k)||p.gen?Math.max(rnd(),rnd()):rnd();
@@ -1891,7 +1891,7 @@ function newYear(notes){
   if(okp.length>cap)notes.push(`入部を約束した${okp.length}人は定員${cap}人を超えたので、抽選で${cap}人が入部した`);
   sc.forEach(p=>{delete p.st;delete p.ask;p.grade=1;STK.forEach(k=>setLv(p,k,p[k]+R(-SCT.err,SCT.err)));S.players.push(p);});
   const n=cap-sc.length,fr=[...sc],need=aptNeed(n);
-  for(let i=0;i<n;i++){const p=newPlayer(20,1,need[i]);freshStats(p,S.rk);S.players.push(p);fr.push(p);}
+  for(let i=0;i<n;i++){const p=newPlayer(20,1,need[i],null,null,FRESH.gr);freshStats(p,S.rk);S.players.push(p);fr.push(p);}
   S.frNew=fr.map(p=>p.id);S.scN=sc.map(p=>p.id);S.rkTop=S.rk;
   S.schools.forEach(s=>{const r0=s.rk;if(rnd()<.3)s.rk=cl(s.rk+(rnd()<.5+(s.b==null?0:cl((s.b-s.rk)*PPULL.k,-PPULL.max,PPULL.max))?1:-1),0,7);s.v=nextV(s.v,s.rk,s.rk-r0);nextPl(s);});
   nextFields();
@@ -6165,7 +6165,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='fd6b7f8c49',t0=Date.now();let at=0;
+<script>(()=>{const V='ce598f6d0a',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
