@@ -2283,8 +2283,8 @@ const hpA=(ps,v)=>ps.forEach(p=>p.hp=cl(p.hp+v,0,HPMAX));
 /* ---------- conversations ----------
    What the coach finds where he goes, or what happens by chance: the others talk, he never does.
    # [@id] places who when [story]: a talk at those places (LOCS; * = anywhere but 保健室). who: 1 one player (a) with a manager passing by, s an older (a) and a younger one (b),
-   e two of the same year, m a manager, t the teacher, o a former player. when (- always): mo/nm months, not these months; g a's year; pos; per, pr personality of a, b; st starter;
-   mt motivation; lw the last match, a few weeks ago at most, was won (1) or lost (0); cap captain; al a former player of ours (S.alu).
+   e two of the same year, m a manager, t the teacher, o a former player of ours (tkO). when (- always): mo/nm months, not these months; g a's year; pos; per, pr personality of a, b; st starter;
+   mt motivation; lw the last match, a few weeks ago at most, was won (1) or lost (0); cap captain.
    ! key: the talk of a random event (EVS), whose effect the event itself brings.
    Then one line for each thing said (a sign of TKE after the letter: the face that goes with it): a b m t o, p a player who gets nothing out of it, k the captain, x a stranger, n what happens. {a} {b} {p} {m} {o} {O}: names (O the school of the
    last match), {I} "I" of the one who speaks. = effect [>id] at the end. id: the talk (@id) that goes on with the same people some turns later (S.tk.f).
@@ -3003,14 +3003,14 @@ p まだまだです。でも、前より声が出るようになりました。
 o いいね。じゃあ、自分たちの代がやってた基本を教えるよ。
 p お願いします！ みんなを呼んできます！
 = Arnd5
-# komon o al=1
+# komon o -
 n 卒業した{o}が、校門の前で体育館の方を見ている。
 p {o}先輩！ 入らないんですか？
 o なんだか、もう自分の場所じゃない気がして。
 p そんなことないです。先輩の記録、まだ部室に貼ってありますよ。
 o …じゃあ、少しだけ。教えたいことがあるんだ。
 = Arnd5
-# komon o al=1
+# komon o -
 m あっ、{o}先輩！ お久しぶりです。
 o 久しぶり。今もバレー、続けてるよ。
 m よかった。みんなにも会っていってください。
@@ -3327,7 +3327,7 @@ const TALKS=[],TKEV={},TKID={};
     else q.L.push([l[0],r,l[1]]);}}
 const tkS=()=>S.tk=S.tk||{s:[],f:[],d:[]};/* s: the talks there have been, latest last; f: the ones to be continued {i, p ids, t when}; d: the stories each player has had */
 const tkPos=()=>S.year*96+S.hw,lastM=()=>{const r=(S.mrec||[])[(S.mrec||[]).length-1];return r&&tkPos()-(r.y*96+r.hw)<=6?r:null;};
-const TKIF={mo:()=>today().m,g:c=>c.a.grade,pos:c=>c.a.pos,per:c=>c.a.per,pr:c=>c.b?c.b.per:'',st:c=>+L7().includes(c.a.id),mt:c=>motOf(c.a),lw:()=>{const r=lastM();return r?r.w:-1;},cap:c=>+(S.capt===c.a.id),al:c=>+!!c.o.al};
+const TKIF={mo:()=>today().m,g:c=>c.a.grade,pos:c=>c.a.pos,per:c=>c.a.per,pr:c=>c.b?c.b.per:'',st:c=>+L7().includes(c.a.id),mt:c=>motOf(c.a),lw:()=>{const r=lastM();return r?r.w:-1;},cap:c=>+(S.capt===c.a.id)};
 const tkOk=(q,c)=>q.o.every(([k,v])=>k==='nm'?!v.includes(String(today().m)):v.includes(String(TKIF[k](c))));
 /* one of the talks that fit: a new one if there is any, else the one heard longest ago; those with a condition come twice as often */
 function tkPick(L){const s=tkS().s,n=L.filter(q=>!s.includes(q.i));return n.length?wpick(n.map(q=>[q,q.o.length?2:1]))[0]:L.reduce((a,b)=>s.indexOf(b.i)<s.indexOf(a.i)?b:a);}
@@ -3335,8 +3335,8 @@ const tkSeen=q=>{const k=tkS();k.s=k.s.filter(i=>i!==q.i);k.s.push(q.i);};
 function tkFind(at,r,c){const k=tkS();
   return tkPick(TALKS.filter(q=>!q.id&&q.r===r&&(q.at.includes(at)||q.at[0]==='*'&&at!=='hoken')&&tkOk(q,c)&&!(q.st&&(k.f.length>3||k.f.some(f=>f.i.slice(0,2)===q.st)||k.d.includes(q.st+(c.a||c.m).id)))));}
 const memb=id=>P(id)||S.mgrs.find(m=>m.id===id);
-/* a former player is one of ours if there are any of the last six years */
-function tkO(){const L=(S.alu||[]).filter(a=>S.year-a.y<=6);if(!L.length)return {name:pick(SUR),face:genFace()};const a=pick(L);return {name:a.n,face:a.f||genFace(),al:1};}
+/* one who has graduated from our club (not those who only retired: they are still at school), of the last six years if there is any; null when nobody has yet: then no former player comes */
+function tkO(){const L=(S.alu||[]).filter(a=>a.y<S.year),n=L.filter(a=>S.year-a.y<=6),a=pick(n.length?n:L);return a?{name:a.n,face:a.f}:null;}
 const tkT=()=>S.adv=S.adv||{name:'顧問の先生',face:genFace(2)};/* the teacher is always the same one */
 const capOf=()=>P(S.capt)||S.players.reduce((a,b)=>b.grade*100+b.spi>a.grade*100+a.spi?b:a);
 /* how the others call somebody: the family name, or the first name when two have the same one */
@@ -3427,7 +3427,7 @@ function talk(title,q,c){
   });
 }
 function locOptions(){
-  const ks=shuffle(Object.keys(LOCS)).slice(0,3);
+  const ks=shuffle(Object.keys(LOCS).filter(k=>k!=='komon'||tkO())).slice(0,3);/* only former players come to the gate */
   /* who is there is settled now, so that the choice can show them; nobody is in two places */
   const pl=shuffle([...S.players]),mg=shuffle([...S.mgrs]),K=tkS(),now=tkPos();
   /* a talk to be continued, half of the time: those people wait at one of the three places */
@@ -3538,8 +3538,8 @@ async function endTurn(){
 const RNDEV=.15;
 const any1=()=>pick([...S.players]),evTalk=(key,title,c={})=>talk(title,tkPick(TKEV[key]),{m:pick(S.mgrs),p:any1(),...c});
 const EVS=[
- async()=>{await evTalk('gift','OBの差し入れ',{o:tkO()});hpA(S.players,1);return 'OBから差し入れ！ 全員の体力 +1';},
- async()=>{await evTalk('donate','OB会からの寄付',{o:tkO()});const a=niceYen(R(10,30)*100*priceK());S.money+=a;return `OB会から ${yen(a)} の寄付をいただいた`;},
+ async()=>{const o=tkO();if(!o)return null;await evTalk('gift','OBの差し入れ',{o});hpA(S.players,1);return 'OBから差し入れ！ 全員の体力 +1';},
+ async()=>{const o=tkO();if(!o)return null;await evTalk('donate','OB会からの寄付',{o});const a=niceYen(R(10,30)*100*priceK());S.money+=a;return `OB会から ${yen(a)} の寄付をいただいた`;},
  async()=>{await evTalk('menu','顧問の先生の提案');await cardReward('ev','顧問の先生が新しい練習メニューを考えてくれた');return '';},
  async()=>{const [a,b]=shuffle([...S.players]);if(!b)return null;await evTalk('joint','強豪校との合同練習',{a,b});const k=pick(STK);xp([...S.players],k,600);return `強豪校との合同練習で${STN[k]}を学んだ（全員 経験値+600）`;},
  async()=>{const ps=shuffle([...S.players]).slice(0,2);if(!ps[0])return null;await evTalk(ps[1]?'cold':'cold1','風邪が流行…',{a:ps[0],b:ps[1]});ps.forEach(p=>{p.hp=Math.max(0,p.hp-2);motDn(p);});return `風邪が流行… ${ps.map(shortNm).join('・')}の体力とモチベーションが落ちた`;},
@@ -3550,7 +3550,7 @@ const EVS=[
  async()=>{if(S.deck.length<=6)return null;await evTalk('tidyc','練習メニューの見直し');await removeCard('練習メニューの見直し','マネージャーの提案で、練習メニューを整理する。外すカードを1枚選べる');return '';},
  async()=>{if(rnd()<RARE.coach){await evTalk('legend','名コーチの来訪');await cardReward('rare','伝説の名コーチが、秘伝のメニューを1つ教えてくれる');}else await evTalk('stranger','見知らぬ見学者');return '';},
  async()=>{const p=any1();if(!p)return null;await evTalk('stay','居残り練習',{a:p});STK.forEach(k=>gainExp(p,k,500));return `${p.name}が居残り練習で何かをつかんだ（全能力 経験値+500）`;},
- async()=>{if(!unownedRelics().some(k=>RL[k].r<3))return null;await evTalk('relob','OBからの贈り物',{o:tkO()});return relicEvent('OBからの贈り物','卒業生が部に記念の品を贈ってくれた！',2);},
+ async()=>{const o=tkO();if(!o||!unownedRelics().some(k=>RL[k].r<3))return null;await evTalk('relob','OBからの贈り物',{o});return relicEvent('OBからの贈り物','卒業生が部に記念の品を贈ってくれた！',2);},
  async()=>{const [a,b]=shuffle([...S.players]);if(!b)return null;const r=rnd()<.5&&unownedRelics().some(k=>RL[k].r<3);await evTalk(r?'cleanr':'clean','部室の大掃除',{a,b});return r?relicEvent('部室の大掃除','昔の先輩が残した品が出てきた！',2):'';},
 ];
 async function runEvent(){
@@ -7305,7 +7305,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='01e7737dc4',t0=Date.now();let at=0;
+<script>(()=>{const V='ac8b18f9f1',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
