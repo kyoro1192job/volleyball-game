@@ -2266,7 +2266,7 @@ function fxCard(){if(S.mute)return;try{ac();sfx('set',.6);}catch(e){}}
 
 /* ---------- after practice: where does the coach go? ---------- */
 const LOCS={
- kousha:{n:'校舎',w:'ppte'},shokudo:{n:'食堂',w:'ppme'},bushitsu:{n:'部室',w:'mmpe'},taiikukan:{n:'体育館',w:'ppme'},ground:{n:'グラウンド',w:'ppe'},
+ kousha:{n:'校舎',w:'ppmte'},shokudo:{n:'食堂',w:'ppme'},bushitsu:{n:'部室',w:'mmpe'},taiikukan:{n:'体育館',w:'ppme'},ground:{n:'グラウンド',w:'ppe'},
  tosho:{n:'図書室',w:'pee'},okujo:{n:'屋上',w:'pee'},shokuin:{n:'職員室',w:'tte'},komon:{n:'校門',w:'ooe'},hoken:{n:'保健室',w:'pe'},
 };
 const HINT={t:'顧問の先生がいるようだ',o:'OBがいるようだ',e:'誰もいない'};
@@ -7320,7 +7320,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='85b3bd3410',t0=Date.now();let at=0;
+<script>(()=>{const V='96d7d3fd9f',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
