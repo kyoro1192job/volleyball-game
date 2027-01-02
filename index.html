@@ -448,9 +448,17 @@ body.inmatch .top{display:none}
 #msgs{position:fixed;inset:0;z-index:19;display:grid;align-items:end;justify-items:center;padding:0 12px max(12px,env(safe-area-inset-bottom));background:#000a;animation:msbg .25s ease-out;border:0;border-radius:0;box-shadow:none;transform:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;/* else a phone darkens the whole screen at every tap */-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}@keyframes msbg{from{background:#0000}}
 .mw{position:relative;display:block;width:min(620px,100%);padding:12px 40px 12px 20px;background:#122c56;border-radius:4px;color:#fff;text-align:left;font-size:17px;font-weight:800;line-height:26px}
 .mw>span{display:block;height:182px;overflow:hidden}.mw>span>span{display:block}.dnw{color:#ff6b6b}.upw{color:#7fd8ff}.box>.dnw,.eff .dnw,.mrn .dnw{color:#c8102e}.box>.upw,.eff .upw,.mrn .upw{color:#0b76b8}.mw>i{position:absolute;right:14px;bottom:8px;font-style:normal;font-size:14px;animation:mwa .9s ease-in-out infinite}
-/* a conversation */
-.locb small.fu{color:#c2410c;font-weight:800}.box.tkb{max-width:min(600px,96vw)}.tks p{margin:0 0 6px;font-size:15px;line-height:1.5}.tks .tkl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px}.tks .tkl b{color:#1b4f9c}.tkb .eff{margin:10px 0 0}
-@media(orientation:landscape) and (max-height:600px){#msgs{padding-left:84px}}@media(orientation:portrait){.tks p{font-size:14px;line-height:1.45}.tks .tkl{grid-template-columns:1fr}}
+/* a conversation: two people stand left and right, their words at the bottom */
+.locb small.fu{color:#c2410c;font-weight:800}
+#talk{position:fixed;inset:0;z-index:19;overflow:hidden;background:#000a;animation:msbg .25s ease-out;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.stp{position:absolute;bottom:64px;height:min(100% - 66px,560px);aspect-ratio:2/3;left:25%;transform:translateX(-50%);transition:filter .18s,transform .18s}.stp.r{left:75%}.stp.off{filter:brightness(.8);transform:translateX(-50%) scale(.95);transform-origin:50% 100%}
+.stp canvas{position:absolute;inset:0;width:100%;height:100%;display:none}.stp canvas.on{display:block}.stp.in{animation:stin .28s ease-out}.stp.hop canvas.on{animation:sthop .26s ease-out}
+@keyframes stin{from{translate:-60px 0;opacity:0}}.stp.r.in{animation-name:stinr}@keyframes stinr{from{translate:60px 0;opacity:0}}@keyframes sthop{40%{transform:translateY(-9px)}}
+.stt{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;margin:0;padding:4px 14px;background:#1b4f9c;color:#fff;border-radius:3px;font-size:16px;line-height:22px}
+.stw{position:absolute;left:0;right:0;margin:auto;bottom:max(10px,env(safe-area-inset-bottom));width:min(720px,100% - 24px - 2*env(safe-area-inset-left));box-sizing:border-box;min-height:88px;padding:18px 44px 12px 20px;background:#fff;border:3px solid #122c56;border-radius:4px;color:var(--ink);font-size:17px;line-height:27px;font-weight:700;text-align:left}
+.stn{position:absolute;top:-18px;left:14px;padding:3px 14px;background:#122c56;color:#fff;border-radius:3px;font-size:16px;line-height:22px;font-weight:800}.stn.r{left:auto;right:14px}.stn[hidden]{display:none}.stn small{margin-left:8px;font-size:12px;font-weight:700}
+.stw .un{visibility:hidden}.stw.nar{color:#4a5468}.stw .upw{color:#0b76b8}.stw .dnw{color:#c8102e}.stw>i{position:absolute;right:14px;bottom:8px;font-style:normal;font-size:16px;line-height:18px;color:#1b4f9c}.stw.ty>i{visibility:hidden}
+@media(max-height:340px){.stw{min-height:76px;padding-top:14px;padding-bottom:6px}}@media(orientation:portrait){.stp{bottom:120px;height:min(70%,100vw,640px)}.stw{min-height:150px}}@media(orientation:landscape) and (max-height:600px){#msgs{padding-left:84px}}
 @keyframes mwa{50%{transform:translateY(4px)}}
 .sched{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 2px 0 #7a4c1a40}
 .sd{border-left:2px solid var(--line);padding:4px 1px;text-align:center;color:var(--ink);line-height:1.15;font-size:13px;white-space:nowrap;overflow:hidden}
@@ -736,7 +744,7 @@ nav.bn button{font-size:12px;padding:2px}
 @media(max-width:700px){.scs{column-gap:4px}.scs i{letter-spacing:-.07em}.scs .sic{margin-right:1px}.scr{column-gap:7px}}
 @media(orientation:portrait){.scr{grid-template:"f n" auto "s s" auto "a a" auto "b b" auto/54px minmax(0,1fr)}.scs{grid-template-columns:repeat(3,minmax(0,1fr))}.scr .scb{padding:6px 4px}.scb small{display:inline;margin-left:8px}}
 :root{--vh:100dvh}body.au{--vh:calc(100dvh - 30px - env(safe-area-inset-bottom));--au:calc(30px + env(safe-area-inset-bottom))}
-body.au #modal,body.au #pdlg,body.au #msgs,body.au .mfull,body.au nav.bn{bottom:var(--au)}
+body.au #modal,body.au #pdlg,body.au #msgs,body.au #talk,body.au .mfull,body.au nav.bn{bottom:var(--au)}
 #aub{position:fixed;left:0;right:0;bottom:0;height:var(--au);padding:2px calc(6px + env(safe-area-inset-right)) calc(2px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));display:flex;gap:5px;align-items:stretch;background:#101a2c;color:#fff;z-index:35;font-size:12px}
 #aub button{padding:0 9px;font-size:12px;font-weight:800;line-height:1;border:0;border-radius:3px;background:#2b4a78;color:#fff;box-shadow:none;white-space:nowrap;min-height:0;transform:none}
 #aub .aut{position:relative;flex:1;min-width:0;display:flex;gap:8px;align-items:center;padding:0 8px;border-radius:3px;background:#1c2b45;overflow:hidden;white-space:nowrap}#aub .aut>i{position:absolute;left:0;bottom:0;height:3px;background:#4fd1ff}#aub .aut em{font-style:normal;opacity:.85;overflow:hidden;text-overflow:ellipsis}
@@ -1212,12 +1220,16 @@ async function fpRun(){
   }
   fpOn=false;
 }
+/* the figure for the pictures, with its scene */
+function poOf(g){
+  if(g.po)return g.po;const T=THREE,N=FPX*3,sc=new T.Scene(),fig=g.mkFig(0,sc,2048),cv=[N,FPX].map(n=>{const c=document.createElement('canvas');c.width=c.height=n;return c;});
+    poseFig(fig,STAND);fig.root.position.y=legH(STAND)+.035;fig.g.rotation.y=-.42;fig.sh.visible=false;fig.noclip=1;
+    const V={sc,fig,cv,cam:new T.PerspectiveCamera(13.7,1,.1,50),rt:new T.WebGLRenderTarget(N,N),px:new Uint8Array(N*N*4)};V.cam.position.set(0,1.45,4.9);
+  return g.po=V;
+}
 /* drawn at a larger size with the renderer of the match, then made smaller: smooth edges */
 function fpDraw(g,f,kit,tr){
-  const T=THREE,N=FPX*3;let V=g.po;
-  if(!V){const sc=new T.Scene(),fig=g.mkFig(0,sc,2048),cv=[N,FPX].map(n=>{const c=document.createElement('canvas');c.width=c.height=n;return c;});
-    poseFig(fig,STAND);fig.root.position.y=legH(STAND)+.035;fig.g.rotation.y=-.42;fig.sh.visible=false;
-    V=g.po={sc,fig,cv,cam:new T.PerspectiveCamera(13.7,1,.1,50),rt:new T.WebGLRenderTarget(N,N),px:new Uint8Array(N*N*4)};V.cam.position.set(0,1.45,4.9);}
+  const T=THREE,N=FPX*3,V=poOf(g);
   const up=hUp(f)??(f.hf===5?1:f.hf===28?.9:f.hf===2||f.hf===21||f.hf===10||f.hf===18||f.hf===39||f.hf===37?.6:f.hf===35?.4:.2);V.cam.fov=14.2+up*2.4;V.cam.lookAt(0,1.41+up*.065,0);V.cam.updateProjectionMatrix();/* room for what stands up */
   const r=g.r,u=[g.uL.value,g.upx.value],cc=r.getClearColor(new T.Color()).clone(),ca=r.getClearAlpha();
   figLook(V.fig,f,[kit,tr,KIT[0].sh,kit]);g.uL.value=1;g.upx.value=.01;
@@ -2274,7 +2286,7 @@ const hpA=(ps,v)=>ps.forEach(p=>p.hp=cl(p.hp+v,0,HPMAX));
    e two of the same year, m a manager, t the teacher, o a former player. when (- always): mo/nm months, not these months; g a's year; pos; per, pr personality of a, b; st starter;
    mt motivation; lw the last match, a few weeks ago at most, was won (1) or lost (0); cap captain; al a former player of ours (S.alu).
    ! key: the talk of a random event (EVS), whose effect the event itself brings.
-   Then one line for each thing said: a b m t o, p a player who gets nothing out of it, k the captain, x a stranger, n what happens. {a} {b} {p} {m} {o} {O}: names (O the school of the
+   Then one line for each thing said (a sign of TKE after the letter: the face that goes with it): a b m t o, p a player who gets nothing out of it, k the captain, x a stranger, n what happens. {a} {b} {p} {m} {o} {O}: names (O the school of the
    last match), {I} "I" of the one who speaks. = effect [>id] at the end. id: the talk (@id) that goes on with the same people some turns later (S.tk.f).
    effects (tkFx): an ability and hundreds of experience, mot, hp1, rm / card (a card less / more), yen<from><to> (hundreds); A in front: the whole team */
 const TKTX=`# kousha s -
@@ -2286,7 +2298,7 @@ a そういうこと。次の問題は自分でやってみて。
 = spi6
 # kousha s -
 n 廊下で{b}が{a}を呼び止めている。
-b {a}先輩、昨日のトスの話、もう一回聞いていいですか？
+b={a}先輩、昨日のトスの話、もう一回聞いていいですか？
 a いいよ。どこが引っかかった？
 b ボールを待つ位置です。いつも近づきすぎるみたいで。
 a 一歩引いて見てごらん。今日の練習で一緒に確かめよう。
@@ -2329,7 +2341,7 @@ b それ、もう早食いじゃないよ。
 n 結局、二人はゆっくり味わって完食した。
 = blk5 pow3
 # shokudo e -
-a 最後の焼きそばパン、{b}に取られたか…。
+a-最後の焼きそばパン、{b}に取られたか…。
 b 半分いる？ 一人だと多いし。
 a いいのか？ じゃあ、牛乳は{I}が出すよ。
 b なら交渉成立。食べたらすぐ練習だ。
@@ -2387,7 +2399,7 @@ b …ぴったりだ。壁みたいだった。
 = blk7
 # ground s -
 n {a}の後ろを、{b}が必死に追いかけている。
-b {a}先輩、ちょっと、速いです…！
+b-{a}先輩、ちょっと、速いです…！
 a 前を見て。下を向くと苦しくなるよ。
 b 前…あ、本当だ。少し楽になりました。
 a じゃあ、あそこの木まで並んで走ろう。
@@ -2402,7 +2414,7 @@ n 二人は顔を見合わせて笑い、もう一周走った。
 = sta8 spd2
 # ground e -
 n {a}と{b}が、階段ダッシュのあと座り込んでいる。
-b 足が、もう自分のじゃない…。
+b-足が、もう自分のじゃない…。
 a 先週より2本多くできた。時計、見てみろよ。
 b 本当だ。しかも、2本目より最後の方が速い。
 a じゃあ、来週はあと2本増やそう。
@@ -2411,7 +2423,7 @@ b 言うと思った。やるけどさ。
 # tosho s -
 b {a}先輩、この作戦の図、どう読むんですか？
 a 丸が選手で、矢印が動き。ほら、君はここ。
-b {I}が、おとりになってる…。
+b-{I}が、おとりになってる…。
 a おとりが本気で跳ぶから、後ろが打てるんだ。大事な役だよ。
 b 打たない人にも、仕事があるんですね。
 = tec7
@@ -2454,10 +2466,10 @@ b はいはい。明日は行くから。
 = hp3 mot
 # hoken s -
 n {a}が、{b}の足首に氷を当てている。
-b いてて…。{a}先輩、手当てに慣れてますね。
+b-いてて…。{a}先輩、手当てに慣れてますね。
 a 自分でも何度もひねったからね。着地のとき、つま先が外を向いてたよ。
 b 見てたんですか。次から、まっすぐ下りるようにします。
-a うん。痛みが引いたら、着地だけ一緒に練習しよう。
+a=うん。痛みが引いたら、着地だけ一緒に練習しよう。
 = hp3 mot
 # hoken e -
 a {b}、保健室で何してるんだ？
@@ -2469,21 +2481,21 @@ a それだ。明日から、おにぎりを一個足してみろよ。
 # ground s -
 b {a}先輩、どうして雨の次の日も走るんですか？
 a 地面がやわらかいと、足に力がいるだろ。いい練習になるんだ。
-b なるほど…うわっ、すべった！
+b-なるほど…うわっ、すべった！
 a 言い忘れてた。白い線の上は、よくすべるよ。
-b 先に言ってください！
+b-先に言ってください！
 = sta5 spd4
 # shokudo s -
 b {a}先輩って、試合の前は何を食べるんですか？
 a うどんかな。消化がいいし、体も温まる。
-b 勝つためにカツ丼、じゃないんですか？
+b=勝つためにカツ丼、じゃないんですか？
 a 一度やって、試合中にお腹が重くなったんだ。
 b 経験者の言葉ですね…。{I}もうどんにします。
 = sta5 hp1
 # kousha 1 -
 n 教室で、{a}が数学の問題集とにらみ合っている。
 m あれ、まだ残ってたんですか？
-a ここがどうしても解けなくて。気持ち悪いから、解いて帰る。
+a-ここがどうしても解けなくて。気持ち悪いから、解いて帰る。
 m 昨日のレシーブ練習と同じこと言ってますね。
 a …本当だ。あ、解けた！
 = spi6
@@ -2533,7 +2545,7 @@ a 助かる。もう一品足してくる。
 n {a}が部室で、試合の映像を何度も巻き戻している。
 a おかしいな。なんで一歩目が遅れるんだろう。
 m 横から見てると、かかとに体重が乗ってる気がします。
-a …本当だ！ これじゃ出遅れるわけだ。
+a=…本当だ！ これじゃ出遅れるわけだ。
 = spd7
 # bushitsu 1 st=1
 n {a}が、底のすり減ったシューズを見つめている。
@@ -2565,7 +2577,7 @@ n 最後の一本は、今日一番の音がした。
 = pow8 hp-1
 # taiikukan 1 pos=MB
 n {a}が、ネットの前で跳んでは首をひねっている。
-a 手は出てるのに、間を抜かれるんだよな…。
+a-手は出てるのに、間を抜かれるんだよな…。
 m 跳ぶ場所が、ボールより半歩左に見えます。
 a 半歩か。足から先に運んで…よし、真ん中！
 = blk7
@@ -2577,7 +2589,7 @@ m …入りました！ 今のは真ん中です！
 = tec7
 # taiikukan 1 pos=L
 n {a}が床に膝をついて、息を整えている。
-m すごい汗です。少し休みませんか？
+m=すごい汗です。少し休みませんか？
 a 届かないボールがあるのが悔しくて。もう少し低く構えたら…。
 n 次のボールは、指先ひとつで上がった。
 a 届いた！ 今の、見た？
@@ -2595,11 +2607,11 @@ n 日が落ちたグラウンドを、{a}が走っている。
 m 今、何周目ですか？
 a 数えるのやめた。数えると、終わりを考えちゃうから。
 m 12周目です。
-a 言わないでよ！
+a-言わないでよ！
 = sta6 spd4
 # ground 1 per=naughty,bold,hot
 n {a}が、陸上部に短距離の勝負を挑んでいる。
-a くそー、スタートなら勝てると思ったのに！
+a-くそー、スタートなら勝てると思ったのに！
 m 最初の三歩で、もう離れてましたね。
 a そこを教わってきた。もう一回行ってくる！
 = spd7 sta3
@@ -2674,7 +2686,7 @@ a うん。でも足は元気だから、フットワークだけやるよ。
 m それなら、タイマー係をします。
 = hp2 spd4
 # * 1 per=hot
-a あと一本！ あと一本だけやりたかった！
+a!あと一本！ あと一本だけやりたかった！
 m さっきも、その「あと一本」を10回聞きました。
 a じゃあ、明日は11回言うよ！
 m …ボール、多めに出しておきますね。
@@ -2711,7 +2723,7 @@ a …別に、普通だよ。
 m 昨日のブロック、みんな驚いてましたよ。
 a 普通だよ。
 m あれ、今、少し笑いました？
-a 笑ってない。…明日も止める。
+a=笑ってない。…明日も止める。
 = blk7
 # * 1 per=calm
 n {a}が、目を閉じて長く息を吐いている。
@@ -2736,7 +2748,7 @@ a うん。一番楽しいから。
 = sta4 tec3
 # * 1 per=serious
 n {a}が、きっちりたたんだジャージを抱えている。
-m それ、全員分ですか！？
+m=それ、全員分ですか！？
 a そろっていると、気持ちもそろう気がして。
 m 一人でやらないでください。私も手伝います。
 a ありがとう。じゃあ、半分お願い。
@@ -2776,7 +2788,7 @@ a かもしれない。まず、自分が一番に声を出すよ。
 m じゃあ、二番目は私が出します！
 = spi7
 # * s per=hot;pr=cool
-a {b}！ もっと熱くなれ！
+a!{b}！ もっと熱くなれ！
 b …十分、熱いです。顔に出ないだけで。
 a 本当か？ どのくらいだ？
 b {a}先輩と同じくらいです。
@@ -2784,7 +2796,7 @@ a それなら最高だ！ 試合が楽しみだな！
 = spi7 mot
 # * e per=hot;pr=cool
 a {b}、今のプレー、燃えたな！
-b 声が大きい。耳が痛い。
+b=声が大きい。耳が痛い。
 a でも、うれしかっただろ？
 b …まあ、少しは。
 a 出た、{b}の「少し」！ それ、最高ってことだろ！
@@ -2814,7 +2826,7 @@ b 一番うまいやつだ。
 a {b}、もし大会で優勝したら、最初に何をする？
 b 寝る。
 a えっ、夢がないな。
-b 前の日、絶対に眠れないから。{a}は？
+b=前の日、絶対に眠れないから。{a}は？
 a …同じだ。二人で寝坊しよう。
 = spi6 mot
 # * e -
@@ -2825,7 +2837,7 @@ a 最高のほめ言葉だな。明日の朝、早めに来られる？
 b 行く。鍵が開くより先に行く。
 = tec7
 # * s -
-b {a}先輩、一年のとき、何が一番つらかったですか？
+b={a}先輩、一年のとき、何が一番つらかったですか？
 a 外周かな。いつも最後だった。
 b えっ、今は一番前を走ってるのに？
 a 前の人の背中だけ見てたら、いつの間にかね。
@@ -2936,7 +2948,7 @@ p やってみたいです。借りてもいいですか？
 p 先生、ボールがもうつるつるなんです。
 t 知っていますよ。だから、学校に掛け合ってきました。
 p えっ、もうですか！？
-t 君たちの頑張りを話したら、すぐに通りました。
+t+君たちの頑張りを話したら、すぐに通りました。
 = yen3060
 # shokuin t -
 n 職員室で、顧問の先生が書類を見てにこにこしている。
@@ -3022,7 +3034,7 @@ n ドン、と重い音がして、ボールがコートの隅に突き刺さっ
 a {b}！ 今の、見た！？
 b 見た。というか、触れなかった。
 a 今日は10本中8本だ。最初は0本だったのに。
-b ずっと受けてきたかいがあったな。次は試合で決めろよ。
+b+ずっと受けてきたかいがあったな。次は試合で決めろよ。
 = pow5 tec3 mot
 # taiikukan e - kra
 n {a}と{b}が、目を合わせずに片付けをしている。
@@ -3066,7 +3078,7 @@ a 負けて笑えるなら、次は危ないな。
 b 来週、もう一回お願いします！
 = spd6 sta2 mot
 # * e - bra
-a 弟がバレーを始めたんだけど、サーブが届かなくて泣いてるんだ。
+a=弟がバレーを始めたんだけど、サーブが届かなくて泣いてるんだ。
 b 一歩前から打たせてみたら？ 入るとうれしいからさ。
 a なるほど。入る場所から始めればいいのか。
 b {I}も最初、半分の所から打ってたよ。
@@ -3081,7 +3093,7 @@ a 教えてたら、自分の悪い所にも気付いたよ。
 # tosho e mo=5,7,10,12,2 exa
 a 次の英語だけは、本当に自信がない…。
 b あと3日あるだろ。毎日少しずつ、全部さらおう。
-a 全部か。走り込みだと思えば…。
+a-全部か。走り込みだと思えば…。
 b じゃあ、問題を出すぞ。間違えたら腕立て5回な。
 a どっちの練習なんだ、これ。
 = sta4 spi2 >ex1
@@ -3124,7 +3136,7 @@ b 体育館は、猫は入れないだろ。
 n {a}が、{b}に古いサポーターを渡している。
 b え、これ、{a}先輩が大事にしてるやつじゃないですか。
 a もう一つあるからね。大きな試合に出たら、付けてくれ。
-b {I}、まだ試合に出られるかも、わからないのに…。
+b-{I}、まだ試合に出られるかも、わからないのに…。
 a 出るよ。ずっと見てたから、わかる。
 = spi7 >ca1
 # @ca1 * s -
@@ -3184,20 +3196,20 @@ t ええ。今の君たちにも、きっと合いますよ。
 p やってみたいです！
 ! joint
 n 強豪校に招かれて、一緒に練習することになった。
-a 向こうの選手、準備運動から動きが違う…。
+a-向こうの選手、準備運動から動きが違う…。
 b 盗めるものは、全部盗んで帰ろう。
 a うん。…もう、一つ見つけた。
 ! joint
 n 強豪校との合同練習が終わり、帰りのバスの中。
 a …全然、かなわなかったな。
-b 一つひとつを、絶対に雑にしないんだ。
+b=一つひとつを、絶対に雑にしないんだ。
 a 明日から真似しよう。まずは、準備運動から。
 b それ、賛成。
 ! cold
 m {a}くん、{b}くん、二人とも顔が赤いですよ。
 a 大丈夫、大丈夫…くしゅん！
 b うつしたの、{a}だろ…くしゅん！
-m 二人とも、今日は帰って寝てください！
+m!二人とも、今日は帰って寝てください！
 ! cold
 n {a}と{b}が、そろってせきをしている。
 a ごめん。うつしたの、自分だと思う。
@@ -3215,7 +3227,7 @@ a 実は…好きな子に告白したら、「試合、応援に行くね」っ
 m おめでとうございます！ じゃあ、絶対に勝たないと。
 a 今日は何本でも跳べる！
 ! yes
-b {a}、さっき転んだのに、なんで笑ってるんだ？
+b={a}、さっき転んだのに、なんで笑ってるんだ？
 a 聞いてくれる？ 告白、うまくいったんだ。
 b まじか！ おめでとう！
 a ありがとう。もう一本、転んでもいい。
@@ -3227,8 +3239,8 @@ a …振られた。「バレーばっかりだから」って。
 b そうか。…じゃあ、今日はとことんバレーするか。
 a うん。トス、上げてくれ。
 ! no
-a 恋って、サーブより難しいな…。
-b だめだったのか。
+a-恋って、サーブより難しいな…。
+b=だめだったのか。
 a 全力で打って、見事に返された。
 b 打たなきゃ点にならないだろ。よくやったよ。
 ! policy pow
@@ -3248,7 +3260,7 @@ p じゃあ、基本からやり直しませんか？
 k 一番地味で、一番効くやつだな。よし、それで行こう！
 ! tidyc
 m 練習メニューが増えすぎて、みんな迷ってませんか？
-p うん。何から手を付けるか、決めるだけで疲れる。
+p-うん。何から手を付けるか、決めるだけで疲れる。
 m 思い切って、一つ減らしましょう。
 ! tidyc
 m この一か月で、一度も使っていないメニューがありました。
@@ -3256,7 +3268,7 @@ p そんなに細かく記録してたの？
 m マネージャーですから。外してもいいですよね？
 ! legend
 n 体育館の入り口に、見覚えのある老人が立っている。
-m あの人、本で見たことがあります。伝説の名コーチです！
+m=あの人、本で見たことがあります。伝説の名コーチです！
 p えっ！ あの、何か教えていただけませんか！
 x ほう、いい声だ。では、一つだけ。よく聞きなさい。
 ! stranger
@@ -3297,7 +3309,7 @@ a まだきれいだ。大事に使わせてもらおう。
 ! clean
 n 部員みんなで、部室の大掃除をしている。
 a {b}の靴下が3足も出てきたぞ。
-b しかも、全部片方だけだ…。
+b-しかも、全部片方だけだ…。
 n もう片方は見つからなかったが、部室はすっきりした。
 ! clean
 m 部室の窓、やっと外が見えるようになりました。
@@ -3312,7 +3324,7 @@ const TALKS=[],TKEV={},TKID={};
       const w=r.split(' ');if(w[0][0]==='@'){q.id=w.shift().slice(1);TKID[q.id]=q;}
       q.at=w[0].split(',');q.r=w[1];q.o=w[2]==='-'?[]:w[2].split(';').map(x=>{const [k,v]=x.split('=');return [k,v.split(',')];});q.st=(w[3]||'').slice(0,2);TALKS.push(q);}
     else if(l[0]==='='){const [ef,nx]=r.split(' >');q.ef=ef;q.nx=nx;}
-    else q.L.push([l[0],r]);}}
+    else q.L.push([l[0],r,l[1]]);}}
 const tkS=()=>S.tk=S.tk||{s:[],f:[],d:[]};/* s: the talks there have been, latest last; f: the ones to be continued {i, p ids, t when}; d: the stories each player has had */
 const tkPos=()=>S.year*96+S.hw,lastM=()=>{const r=(S.mrec||[])[(S.mrec||[]).length-1];return r&&tkPos()-(r.y*96+r.hw)<=6?r:null;};
 const TKIF={mo:()=>today().m,g:c=>c.a.grade,pos:c=>c.a.pos,per:c=>c.a.per,pr:c=>c.b?c.b.per:'',st:c=>+L7().includes(c.a.id),mt:c=>motOf(c.a),lw:()=>{const r=lastM();return r?r.w:-1;},cap:c=>+(S.capt===c.a.id),al:c=>+!!c.o.al};
@@ -3324,13 +3336,19 @@ function tkFind(at,r,c){const k=tkS();
   return tkPick(TALKS.filter(q=>!q.id&&q.r===r&&(q.at.includes(at)||q.at[0]==='*'&&at!=='hoken')&&tkOk(q,c)&&!(q.st&&(k.f.length>3||k.f.some(f=>f.i.slice(0,2)===q.st)||k.d.includes(q.st+(c.a||c.m).id)))));}
 const memb=id=>P(id)||S.mgrs.find(m=>m.id===id);
 /* a former player is one of ours if there are any of the last six years */
-function tkO(){const L=(S.alu||[]).filter(a=>S.year-a.y<=6);return L.length?{name:pick(L).n,al:1}:{name:pick(SUR)};}
+function tkO(){const L=(S.alu||[]).filter(a=>S.year-a.y<=6);if(!L.length)return {name:pick(SUR),face:genFace()};const a=pick(L);return {name:a.n,face:a.f||genFace(),al:1};}
+const tkT=()=>S.adv=S.adv||{name:'顧問の先生',face:genFace(2)};/* the teacher is always the same one */
 const capOf=()=>P(S.capt)||S.players.reduce((a,b)=>b.grade*100+b.spi>a.grade*100+a.spi?b:a);
 /* how the others call somebody: the family name, or the first name when two have the same one */
 const callNm=p=>{const [f,g]=p.name.split(' ');return g&&shortNm(p)===p.name?g:f;};
 const IPRO={calm:'僕',serious:'僕'};
 const tkTx=(t,c,by)=>t.replace(/\{(\w)\}/g,(x,k)=>k==='I'?IPRO[(c[by]||{}).per]||'俺':k==='O'?(lastM()||{}).o||'':callNm(c[k]));
-const tkWho=(k,c)=>k==='t'?'顧問の先生':k==='x'?'名コーチ':k==='o'?'OBの'+callNm(c.o):k==='m'?'マネージャーの'+callNm(c.m):k==='k'?'キャプテンの'+shortNm(c.k):shortNm(c[k]);
+const tkWho=(k,c)=>k==='t'?['顧問の先生']:k==='x'?['伝説の名コーチ']:k==='o'?[callNm(c.o),'OB']:k==='m'?[callNm(c.m),'マネージャー']:[shortNm(c[k]),k==='k'?'キャプテン':c[k].grade+'年'];
+/* the face somebody makes with his words: written behind his letter (+ glad, ! eager, - sad, = calm), or else from the words themselves */
+const TKE={'+':'joy','!':'go','-':'sad','=':'n'};
+const tkEmo=(e,t)=>TKE[e]||(/ごめん|すみません|悔し|だめだった|振られ|つら|自信がない|うまくいかな|かなわなかった|もったいな|崩れた|くしゅん|痛|届きませんでした|できていない|足りない|見合っちゃう|向いてない|泣いて|限界|文句ばっかり/.test(t)?'sad':
+  /やった|ありがと|うれし|最高|すごい|おめでと|楽し|うまい|笑|大成功|いいね|いいな|さすが|よかった|助かる|宝物|面白い|お久しぶり|喜|かっこいい|好き|はい！|できた|解けた|届いた|入った/.test(t)?'joy':
+  /絶対|負けない|勝つ|勝ち|勝と|よし|次は|もう一|やろう|決まり|止めよう|打ち込|試そう|やります|頑張|挑|それで行こう|鍛え|勝負/.test(t)?'go':/！/.test(t)?'joy':'n');
 /* does what a talk brings: t the words for it, f what is left to do after it */
 const tkPs=c=>[c.a,c.b].filter(Boolean);
 function tkFx(ef,c){
@@ -3347,12 +3365,64 @@ function tkFx(ef,c){
   }
   return {t:[W.length?(ps.length?NM(ps)+'の':'')+W.join('・'):'',A.length?'全員の'+A.join('・'):''].filter(Boolean).join('・'),f};
 }
-/* shows a talk with what it brings. Gives what is left to do after it (f of tkFx) */
-async function talk(title,q,c){
-  tkSeen(q);const r=q.ef?tkFx(q.ef,c):{};if(q.nx)tkS().f.push({i:q.nx,p:(c.m&&!c.a?[c.m]:tkPs(c)).map(p=>p.id),t:tkPos()});if(q.st)tkS().d.push(q.st+(c.a||c.m).id);
+/* how they stand: by the face they make */
+const TKP=e=>
+  P_({...STAND,...(e==='joy'?{sR:-.75,eR:-2.05,aR:.32,lean:-.02,hp:-.06}:e==='go'?{sL:-.55,sR:-.7,eL:-1.75,eR:-1.85,aL:.3,aR:.3,lean:.1}:e==='sad'?{hp:.26,lean:.13,eL:-.08,eR:-.08,aL:.12,aR:.12}:{})});
+/* the pictures of somebody, one for each face in es: canvases by face. sd: the side he stands on */
+const STW=640,STH=960;
+async function stDraw(k,p,es,sd){
+  const g=init3D();if(!g||!p||!p.face)return null;const im=await faceReady(p.face);if(g.r.getContext().isContextLost())return null;
+  const T=THREE,V=poOf(g),f=V.fig,r=g.r,W=STW*1.5,H=STH*1.5,pl='abpk'.includes(k),mg=k==='m',w=pl?0:1,out={},
+    kc=pl?kitPal(KIT[0],p.pos==='L'):mg?MGK:k==='t'?['#8a9a78','#f4efe2','#4a4338','#5d4a3a']:k==='x'?['#7b2f36','#f4efe2','#2b2326','#ffffff']:[['#4d7f9c','#8c5a78','#5f8a5a','#b0764d'][p.name.charCodeAt(0)%4],'#ffffff','#39404e','#ffffff'];
+  const rt=new T.WebGLRenderTarget(W,H),px=new Uint8Array(W*H*4),cam=new T.PerspectiveCamera(19.5,STW/STH,.1,50),a=document.createElement('canvas'),u=[g.uL.value,g.upx.value],cc=r.getClearColor(new T.Color()).clone(),ca=r.getClearAlpha();a.width=W;a.height=H;
+  cam.position.set(0,1.42,4.9);cam.lookAt(0,1.24,0);FTX.set(faceSig(p.face),im);figWear(f,w);figLook(f,p.face,kc);if(pl)figNum(f,String(Math.abs(p.id)*7%19+1),kc[4]);f.g.scale.setScalar(pl?(p.h||175)/182*1.02:mg?.9:.98);f.g.rotation.y=sd?-.5:.5;g.uL.value=1;g.upx.value=.008;
+  for(const e of es){
+    const P=TKP(e);setEmo(f,e);poseFig(f,P);f.root.position.y=legH(P)+.035;
+    r.setRenderTarget(rt);r.setClearColor(0,0);r.clear();r.render(V.sc,cam);r.readRenderTargetPixels(rt,0,0,W,H,px);a.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(px.buffer),W,H),0,0);
+    const c=document.createElement('canvas'),q=c.getContext('2d');c.width=STW;c.height=STH;q.imageSmoothingQuality='high';q.setTransform(1,0,0,-1,0,STH);q.drawImage(a,0,0,STW,STH);out[e]=c;}
+  /* as the portraits need it */
+  r.setRenderTarget(null);r.setClearColor(cc,ca);[g.uL.value,g.upx.value]=u;rt.dispose();a.width=a.height=1;setEmo(f,'n');poseFig(f,STAND);f.root.position.y=legH(STAND)+.035;f.g.rotation.y=-.42;f.g.scale.setScalar(1);figWear(f,0);figNum(f,'','#ffffff');
+  return out;
+}
+/* who of a talk is on which side for each line: the first two stand there from the start; a third takes the place of the one who did not just speak */
+function stPlan(L,at=[]){
+  const sp=[...new Set(L.map(l=>l[0]).filter(k=>k!=='n'))],on=[sp[0],sp[1]];if(on[0]==='b'&&on[1]==='a'||on[0]==='m'&&on[1])on.reverse();let last=-1;
+  return L.map(([k])=>{let s=-1;if(k!=='n'){s=on.indexOf(k);if(s<0){s=last<0?1:1-last;on[s]=k;}last=s;}return {s,on:[...on]};});
+}
+/* shows a talk line by line, then what it brings: a tap completes the line or goes on, holding runs through it (MSGT). Gives what is left to do after it (f of tkFx). */
+function talk(title,q,c){
+  tkSeen(q);if(q.L.some(l=>l[0]==='t'))c.t=tkT();if(q.L.some(l=>l[0]==='x'))c.x={name:'',face:genFace(2)};
+  const r=q.ef?tkFx(q.ef,c):{};if(q.nx)tkS().f.push({i:q.nx,p:(c.m&&!c.a?[c.m]:tkPs(c)).map(p=>p.id),t:tkPos()});if(q.st)tkS().d.push(q.st+(c.a||c.m).id);
   save();render();
-  await ask(`<h2>${esc(title)}</h2><div class="tks">${q.L.map(([k,t])=>{const x=esc(tkTx(t,c,k));return k==='n'?`<p>${x}</p>`:`<p class="tkl"><b>${esc(tkWho(k,c))}</b><span>「${x}」</span></p>`;}).join('')}</div>${r.t?`<p class="eff">効果：${esc(r.t).replace(/体力-\d+/g,'<span class="dnw">$&</span>').replace(/体力\+\d+|モチベーションアップ|部費 \+[^・]+/g,'<span class="upw">$&</span>')}</p>`:''}`,[{t:'OK'}],'tkb');
-  return r.f;
+  return new Promise(done=>{
+    const L=q.L.map(([k,t,e])=>[k,tkTx(t,c,k),e]),pl=stPlan(L),n=L.length+(r.t?1:0),still=RMQ.matches,el=document.createElement('div'),back=document.activeElement;
+    el.id='talk';el.tabIndex=-1;el.setAttribute('role','dialog');el.setAttribute('aria-label',title);
+    el.innerHTML=`<div class="stp"></div><div class="stp r"></div><h2 class="stt">${esc(title)}</h2><div class="stw"><div class="stn" hidden></div><div class="stx" aria-live="polite"></div><i>▼</i></div>`;
+    const sd=[...el.querySelectorAll('.stp')],bx=el.querySelector('.stw'),nm=el.querySelector('.stn'),tx=el.querySelector('.stx'),PIC={},now=[,];let i=-1,tm=0,ty=0,held=0,end=0;
+    /* the pictures: first those of the two who stand there */
+    const need={};L.forEach(([k,t,e],j)=>{if(k!=='n'){const o=need[k]=need[k]||{s:pl[j].s,es:new Set(['n'])};o.es.add(tkEmo(e,t));}});
+    const put=j=>{const P=pl[Math.max(0,Math.min(j,L.length-1))];P.on.forEach((k,s)=>{const d=sd[s];if(!k||!PIC[k])return;
+      if(now[s]!==k){now[s]=k;d.replaceChildren(...Object.values(PIC[k]));d.classList.remove('in');void d.offsetWidth;d.classList.add('in');Object.values(PIC[k]).forEach(x=>x.classList.remove('on'));PIC[k].n.classList.add('on');}
+      const me=j<L.length&&P.s===s;if(me){const e=tkEmo(L[j][2],L[j][1]);Object.entries(PIC[k]).forEach(([x,y])=>y.classList.toggle('on',x===e));}
+      d.classList.toggle('off',j<L.length&&P.s>=0&&!me);});};
+    (async()=>{for(const [k,o] of Object.entries(need).sort((a,b)=>pl[0].on.includes(b[0])-pl[0].on.includes(a[0]))){try{const p=await stDraw(k,c[k],o.es,o.s);if(end)return;if(p){PIC[k]=p;put(i);}}catch(e){console.error(e);}await new Promise(z=>setTimeout(z,0));}})();
+    const full=()=>{clearInterval(ty);ty=0;bx.classList.remove('ty');tx.querySelectorAll('.un').forEach(x=>x.classList.remove('un'));},stop=()=>{clearTimeout(tm);tm=0;},snd=(a,v)=>{if(!S.mute){ac();sfx(a,v);}};
+    const line=()=>{const j=i,l=L[j],w=l&&l[0]!=='n'?tkWho(l[0],c):null,P=l&&pl[j];put(j);bx.classList.toggle('nar',!!l&&!w);nm.hidden=!w;
+      if(w){nm.classList.toggle('r',P.s===1);nm.innerHTML=esc(w[0])+(w[1]?`<small>${esc(w[1])}</small>`:'');const d=sd[P.s];d.classList.remove('hop');void d.offsetWidth;d.classList.add('hop');}
+      if(!l){tx.innerHTML=`効果：${esc(r.t).replace(/体力-\d+/g,'<span class="dnw">$&</span>').replace(/体力\+\d+|モチベーションアップ|部費 \+[^・]+/g,'<span class="upw">$&</span>')}`;return;}
+      const t=w?`「${l[1]}」`:l[1];if(still){tx.textContent=t;return;}
+      let m=0;const a=document.createElement('span'),b=document.createElement('span');b.className='un';b.textContent=t;tx.replaceChildren(a,b);bx.classList.add('ty');ty=setInterval(()=>{m++;a.textContent=t.slice(0,m);b.textContent=t.slice(m);if(m>=t.length)full();},24);};
+    const next=()=>{
+      if(ty){full();return;}
+      if(i>=n-1){end=1;stop();removeEventListener('blur',stop);snd('ui',.7);el.remove();Object.values(PIC).forEach(p=>Object.values(p).forEach(x=>{x.width=x.height=1;}));if(back&&back.isConnected)back.focus({preventScroll:true});done(r.f);return;}
+      if(i>=0)snd('text',1);i++;line();};
+    const run=()=>{held=1;if(i>=n-1&&!ty){stop();return;}next();tm=setTimeout(run,MSGT[1]);};
+    el.onpointerdown=e=>{held=0;if(e.button)return;stop();tm=setTimeout(run,MSGT[0]);};
+    el.onpointerup=el.onpointercancel=el.onpointerleave=stop;el.oncontextmenu=e=>e.preventDefault();addEventListener('blur',stop);
+    el.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(!e.repeat)next();};
+    el.onclick=e=>{e.stopPropagation();if(held){held=0;return;}next();};
+    document.body.append(el);el.focus({preventScroll:true});next();
+  });
 }
 function locOptions(){
   const ks=shuffle(Object.keys(LOCS)).slice(0,3);
@@ -6739,7 +6809,7 @@ const MGAP=450;let mAt=0;
 function showModal(html,btns,cls){
   mcb=btns;mAt=performance.now();
   modalEl.innerHTML=`<div class="box ${cls||''}" role="dialog" aria-modal="true">${html}<div class="row">${btns.map((b,i)=>`<button class="${b.cls||(i===0&&btns.length<4?'big':'ghost')}" data-act="mb" data-i="${i}">${b.t}</button>`).join('')}</div></div>`;
-  modalEl.hidden=false;if(/fpick|tkb/.test(cls))fit(modalEl.firstChild);else if(cls==='nws')fit(modalEl.querySelector('.nwb'));else fitRes();
+  modalEl.hidden=false;if(/fpick/.test(cls))fit(modalEl.firstChild);else if(cls==='nws')fit(modalEl.querySelector('.nwb'));else fitRes();
   modalEl.querySelector('button')?.focus({preventScroll:true});
 }
 /* ---------- the whole game by itself (自動プレイ): a year to watch ----------
@@ -6786,7 +6856,7 @@ function auAgain(){auMark();auKeep();AU.on=1;AU.ps=AU.res=0;TS.auo=0;S.tab='home
 /* back to the real game. Only when nothing is under way that would go on with S (auTick sees to that) */
 function auLeave(){
   if(!busy&&modalEl.hidden&&S.au)auKeep();auFlush();
-  clearTimeout(auT);AU.on=AU.ps=AU.quit=AU.res=0;AU.q=null;document.getElementById('msgs')?.remove();modalEl.hidden=true;modalEl.innerHTML='';mcb=[];closePlayer();
+  clearTimeout(auT);AU.on=AU.ps=AU.quit=AU.res=0;AU.q=null;document.getElementById('msgs')?.remove();document.getElementById('talk')?.remove();modalEl.hidden=true;modalEl.innerHTML='';mcb=[];closePlayer();
   S=BK;BK=null;busy=false;MP=TSEL=MSEL=CSEL=null;kitUse();TS.auo=1;auPre();render();scrollTo(0,0);
 }
 const auNext=d=>{clearTimeout(auT);auT=setTimeout(auTick,d);};
@@ -6798,7 +6868,7 @@ function auTick(){
   if(!AU.on||!S||!S.au)return;
   let d=AUS[AU.c.s][1];
   try{
-    const mo=!modalEl.hidden&&mcb.length,ms=document.getElementById('msgs');
+    const mo=!modalEl.hidden&&mcb.length,ms=document.getElementById('msgs')||document.getElementById('talk');
     if(AU.quit){if(mo||ms||!busy){auLeave();return;}auNext(50);return;}
     if(AU.ps)return;
     const k=auStep(mo,ms);d*=k;
@@ -6810,7 +6880,7 @@ function auStep(mo,ms){
   if(AU.q){const {sel,n}=AU.q,e=document.querySelector(sel);AU.q=null;
     if(e&&!e.disabled){e.classList.remove('aup');e.click();if(n>1)auWant(sel,'',n-1);AU.er=0;return .7;}
     return .1;}
-  if(ms){AU.say='練習の結果';for(let i=AU.c.s===3?6:1;i--&&ms.isConnected;)ms.click();return .4;}
+  if(ms){const tk=ms.id==='talk';AU.say=tk?'会話イベント':'練習の結果';for(let i=AU.c.s===3?8:1;i--&&ms.isConnected;)ms.click();return tk?.7:.4;}
   if(mo){
     if(AU.md!==mcb){AU.md=mcb;const q=c=>modalEl.querySelector(c);AU.say=q('.nws')?'大会のニュース':q('.mres')?'試合の結果':'できごと';return q('.nws')?2:1;}/* time to read it */
     const i=auPick();auWant(`#modal [data-act="mb"][data-i="${i}"]`,'',mcb[i]&&mcb[i].two?2:1);return .7;}
@@ -7233,7 +7303,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 
 <style>#upd{position:fixed;z-index:60;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);min-height:44px;padding:6px 18px;background:#1a2744;color:#ffd23f;border:3px solid #ffd23f;border-radius:4px;font-weight:800;font-size:15px;white-space:nowrap}</style>
-<script>(()=>{const V='34880799d6',t0=Date.now();let at=0;
+<script>(()=>{const V='b23ad4af3e',t0=Date.now();let at=0;
 const go=v=>{try{sessionStorage.setItem('upd',v)}catch(e){}location.replace('./?v='+v);};
 async function chk(){if(document.hidden||Date.now()-at<60000||document.getElementById('upd'))return;at=Date.now();
   let v;try{const r=await fetch('version.txt?'+at,{cache:'no-store'});if(!r.ok)return;v=(await r.text()).trim();}catch(e){return;}
